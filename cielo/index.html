@@ -357,7 +357,7 @@ document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>lang(b.datase
 // la musica del sito, da 2:28: parte al primo tocco; le barrette la fermano
 const A=$('a'),B=$('music');let started=false;
 const fadeIn=()=>{A.volume=0;const t0=performance.now();const f=()=>{const k=Math.min(1,(performance.now()-t0)/4500);A.volume=k*k;if(k<1)setTimeout(f,60)};f()};
-const NOD=true;const isN=()=>document.body.classList.contains('night');
+const NOD=false;const isN=()=>document.body.classList.contains('night');
 const play=()=>{if(NOD&&isN()){$('trk').textContent='♪ DREAMeSCAPE · '+(L=='en'?'coming soon':'in arrivo');return Promise.resolve()}const first=A.currentTime<1&&!A.dataset.done,st=first?(isN()?19:(ti===0?294:0)):0;
  if(first&&st){const go=()=>{try{A.currentTime=st}catch(e){}};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})}
  if(document.body.classList.contains('night')||first&&st)fadeIn();else A.volume=1;
