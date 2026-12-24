@@ -34,7 +34,7 @@ nav a:hover::before,nav a.on::before{width:36px;margin-right:14px}
 #q::placeholder{color:rgba(255,255,255,.8)}#q:focus{border-color:#fff}
 #scale{position:fixed;right:5vw;bottom:5vh;color:#fff;font-size:13px;text-align:right;pointer-events:none}
 #scale div{width:var(--w,80px);height:7px;border:2px solid #fff;border-top:0;margin:0 0 5px auto;transition:width .8s}
-#trk{background:none;border:0;color:#fff;font:inherit;opacity:.7;cursor:pointer}
+#trk{background:none;border:0;color:#fff;font:inherit;opacity:.7;cursor:pointer}#trk.wait{animation:trkw 1.6s ease-in-out infinite}@keyframes trkw{50%{opacity:.25}}
 #mus i{font-style:normal}
 #magic{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;display:none}body.night #magic{display:block}
 #night{background:none;border:0;color:#fff;font:inherit;font-size:16px;opacity:.75;cursor:pointer;padding:0 2px;transition:transform .6s}#night:hover{transform:rotate(-20deg)}
@@ -47,11 +47,11 @@ body.night{--bg:#05060b;--ac:#62e39a}
 @keyframes wipe{from{clip-path:circle(0 at var(--wx,90%) var(--wy,6%))}to{clip-path:circle(150vmax at var(--wx,90%) var(--wy,6%))}}body.night #ground .sea{background:linear-gradient(#0a0d18,#020306)}
 /* apertura: acqua all'orizzonte, la telecamera sale, le stelle si formano */
 #intro{position:fixed;inset:0;z-index:30;pointer-events:none}
-#veil{position:absolute;inset:0;background:#f6f3ee;animation:veil 2.6s ease .2s forwards}@keyframes veil{to{opacity:0}}
-body.night #veil{background:#000}
-#dusk{position:absolute;left:0;right:0;bottom:0;height:70vh;background:linear-gradient(to top,#ffd9c4 0 9%,#ffb3c4 9% 19%,#e97fb0 19% 30%,#9a6fd0 30% 42%,#5a55d8 42% 55%,rgba(36,64,216,0) 55%);animation:dusk 6.2s cubic-bezier(.55,0,.25,1) 2.4s forwards}
-body.night #dusk{background:linear-gradient(to top,#1b2550 0 10%,#10162f 10% 24%,rgba(0,0,0,0) 24%)}
-@keyframes dusk{60%{opacity:.55}to{transform:translateY(100vh);opacity:0}}
+#dusk{position:absolute;inset:0;background:linear-gradient(to bottom,#2440d8 0 16%,#5a55d8 16% 31%,#9a6fd0 31% 46%,#e97fb0 46% 62%,#ffb3c4 62% 80%,#ffd9c4 80%)}
+body.night #dusk{background:linear-gradient(to bottom,#05060b 0 16%,#0b1022 16% 31%,#121b3b 31% 46%,#1b2b52 46% 62%,#263c63 62% 80%,#34506f 80%)}
+#bluetop{position:absolute;left:0;right:0;top:0;height:16%;background:var(--bg);animation:bluegrow 2.6s cubic-bezier(.65,0,.25,1) .7s forwards}
+@keyframes bluegrow{to{height:100%}}
+#intro{animation:introfade .5s linear 3.3s forwards}@keyframes introfade{to{opacity:0}}
 #ground{position:absolute;left:0;right:0;bottom:0;height:34vh;overflow:hidden;animation:cam 6.2s cubic-bezier(.55,0,.25,1) 2.4s forwards}
 @keyframes cam{to{transform:translateY(110%)}}
 #ground .sea{position:absolute;inset:0;background:linear-gradient(#1b2ea8,#0d1866 70%,#081046)}
@@ -60,12 +60,14 @@ body.night #dusk{background:linear-gradient(to top,#1b2550 0 10%,#10162f 10% 24%
 #ground .sea:after{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,220,230,.75);box-shadow:none}
 #ground .glint{position:absolute;left:58%;top:0;width:120px;height:100%;margin-left:-60px;background:repeating-linear-gradient(to bottom,rgba(255,215,225,.0) 0 9px,rgba(255,215,225,.4) 9px 11px);-webkit-mask:linear-gradient(to bottom,#000,transparent);mask:linear-gradient(to bottom,#000,transparent);animation:glint2 2.2s ease-in-out infinite alternate}
 @keyframes glint2{from{transform:scaleX(.6);opacity:.6}to{transform:scaleX(1.2);opacity:1}}
-body.intro svg#sky{overflow:visible;animation:skyup 6.2s cubic-bezier(.55,0,.25,1) 2.4s both}@keyframes skyup{from{transform:translateY(-34vh)}to{transform:none}}
-body.intro #L0{animation:lay 3s ease 2.8s both}body.intro #L1{animation:lay 2.6s ease 3.9s both}body.intro #L2{animation:lay 2.4s ease 5s both}
-body.intro .c{animation-delay:calc(var(--ad,0s) + 6s)}
-body.intro h1{z-index:31;animation:sunset 4.6s cubic-bezier(.3,.6,.2,1) 1.4s both}
-@keyframes sunset{0%{opacity:0;transform:translateY(.35em);color:#ffd9a0}35%{opacity:1;color:#ffad7a}70%{color:#ff7f8f}100%{opacity:1;transform:none;color:var(--ac)}}
-body.intro nav,body.intro #top,body.intro #art,body.intro #mus,body.intro #scale{animation:uiin 1.4s ease 7.2s both}@keyframes uiin{from{opacity:0}to{opacity:1}}
+body.intro svg#sky{overflow:visible;animation:skyup 3.6s cubic-bezier(.3,.6,.2,1) 3s both}@keyframes skyup{from{transform:translateY(-12vh)}to{transform:none}}
+body.intro #L0{animation:lay 2.4s ease 3s both}body.intro #L1{animation:lay 2.2s ease 3.6s both}body.intro #L2{animation:lay 2s ease 4.2s both}
+body.intro .c{animation-delay:calc(var(--ad,0s) + 4.6s)}
+body.intro h1{z-index:31;animation:sunset 3.4s cubic-bezier(.3,.6,.2,1) .3s both}
+@keyframes sunset{0%{opacity:0;transform:translateY(.35em);color:#ffd9a0}35%{opacity:1;color:#ffad7a}70%{color:#ff7f8f}100%{opacity:1;transform:none;color:#f0628f}}
+@keyframes sunsetN{0%{opacity:0;transform:translateY(.35em);color:#d9ffe9}50%{opacity:1;color:#9df0c0}100%{opacity:1;transform:none;color:#62e39a}}
+body.night.intro h1{animation-name:sunsetN}
+body.intro nav,body.intro #top,body.intro #art,body.intro #mus,body.intro #scale{animation:uiin 1.2s ease 5.6s both}@keyframes uiin{from{opacity:0}to{opacity:1}}
 body.introdone #intro{display:none}#trk:hover{opacity:1}
 #top{position:fixed;right:5vw;top:6vh;display:flex;gap:26px;align-items:center;color:#fff;font-size:14px;font-weight:600}
 #lang button{background:none;border:0;color:#fff;font:inherit;opacity:.5;cursor:pointer;padding:4px 2px}#lang button.on{opacity:1}
@@ -76,6 +78,7 @@ body.introdone #intro{display:none}#trk:hover{opacity:1}
 #works{position:fixed;left:calc(6vw + 190px);bottom:calc(8vh + 4px);opacity:0;pointer-events:none;transition:opacity .4s}body.list #works{opacity:1;pointer-events:auto}#qb{transition:opacity .4s}body.list #qb{opacity:0;pointer-events:none}#works a{display:block;color:#fff;font-size:17px;line-height:1.75;cursor:pointer}#works a:hover{color:var(--ac)}body.in #works{opacity:0;pointer-events:none}
 #back{position:fixed;left:6vw;top:6vh;color:#fff;font-size:17px;font-weight:600;background:none;border:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s;padding:10px 0}
 #info{position:fixed;left:6vw;bottom:8vh;max-width:34ch;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
+#nav2{display:flex;gap:10px;margin-bottom:14px}body.phone #nav2{justify-content:center}#nav2 button{width:38px;height:38px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:background .2s,color .2s}#nav2 button:hover{background:#fff;color:var(--bg)}
 #info h2{font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.02em;color:var(--ac)}
 #dl{color:inherit;text-decoration:none;white-space:nowrap}#dl h2{display:inline}#dl:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 #info p{font-size:17px;margin-top:12px;line-height:1.45}
@@ -119,7 +122,8 @@ body.warp #L2 .dr{animation:warp2 1.2s cubic-bezier(.3,.6,.2,1),drift2 110s line
 .c{opacity:0;animation:appear 1.6s ease var(--ad,0s) forwards}@keyframes appear{to{opacity:1}}.c.dim{animation:none;opacity:.12}
 .c.zoom .satg{opacity:0;animation:appear .8s ease var(--sd,0s) forwards}
 #shoot{stroke:url(#sg);stroke-width:1.6;stroke-linecap:round;fill:none;opacity:0;vector-effect:non-scaling-stroke}#shoot.go{animation:shoot 1.1s ease-out}@keyframes shoot{0%{opacity:0;stroke-dashoffset:1}15%{opacity:1}100%{opacity:0;stroke-dashoffset:-1}}
-@media (prefers-reduced-motion:reduce){#intro{display:none}#L0,#L1,#L2{opacity:1!important}.lay .dr,.halo,.halo .spk,#torch,#ripples,.shoot,#sat{animation:none!important}#torch,#ripples,#sat{display:none}.c.redraw line{animation:none!important}.dust.tw,#dust,.c .main,.c circle.st,.c,.c.zoom .satg,#shoot.go{animation:none!important;opacity:1}#shoot{display:none}}
+body.phone .c.pend{opacity:0!important;translate:0 60px;animation:none!important}body.phone .c.vis{opacity:1;translate:none;animation:none!important;transition:opacity 1s ease,translate 1.1s cubic-bezier(.2,.7,.2,1)}body.phone .c.vis.dim{opacity:.12}
+@media (prefers-reduced-motion:reduce){body.phone .c.pend{opacity:1!important;translate:none}#intro{display:none}#L0,#L1,#L2{opacity:1!important}.lay .dr,.halo,.halo .spk,#torch,#ripples,.shoot,#sat{animation:none!important}#torch,#ripples,#sat{display:none}.c.redraw line{animation:none!important}.dust.tw,#dust,.c .main,.c circle.st,.c,.c.zoom .satg,#shoot.go{animation:none!important;opacity:1}#shoot{display:none}}
 #pfl .im{background:#f4f1ea;padding:14px;box-sizing:border-box;border-radius:2px;box-shadow:0 18px 40px rgba(0,0,30,.35);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}#pfl .im img{object-position:center}
 #pfl .tile:hover .im,#pfl .tile:focus-visible .im{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 30px 60px rgba(0,0,30,.45)}#pfl .tile:hover .im img{transform:none}
 body.phone #pfl .im{padding:9px}
@@ -136,7 +140,7 @@ body.phone #pfl .im{padding:9px}
 #proj h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:10px}#proj .ppl a,#proj .ppl span{display:block;color:#fff;font-size:19px;line-height:1.7;text-decoration:none}#proj .ppl a:hover{color:var(--ac)}
 #proj .x{position:fixed;right:5vw;top:6vh;background:none;border:0;color:#fff;font-size:17px;font-weight:600;cursor:pointer}
 .btn{display:inline-block;margin-top:34px;padding:13px 22px;border:2px solid #fff;border-radius:40px;color:#fff;font-size:16px;font-weight:600;text-decoration:none}.btn:hover{background:#fff;color:var(--bg)}.btn.off{opacity:.45;cursor:default;margin:26px 0 0}.btn.off:hover{background:none;color:#fff}
-body.phone{overflow-y:auto;overflow-x:hidden}body.phone svg{position:absolute;top:0;left:0;width:100%}body.phone.in{overflow-y:auto}body.phone.in svg{position:fixed;height:100%}
+body.phone{overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}body.phone svg{position:absolute;top:0;left:0;width:100%}body.phone.in{overflow-y:auto}body.phone.in svg{position:fixed;height:100%}
 body.phone h1{position:absolute}body.phone nav{position:fixed;left:0;right:0;bottom:0;padding:18px 6vw 16px;background:linear-gradient(transparent,var(--bg) 22%);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
 body.phone nav #qb{flex-basis:100%;width:100%}body.phone nav a{font-size:18px}body.phone #scale{display:none}body.phone #info{bottom:5vh;left:6vw;right:6vw;max-width:none;text-align:center}body.phone #proj{text-align:center}body.phone #proj .df{margin:0 auto;text-align:left}
 #bio{position:fixed;inset:0;background:var(--bg);color:#fff;opacity:0;pointer-events:none;transition:opacity .6s;overflow:auto;padding:12vh 6vw 10vh;z-index:5;user-select:text}
@@ -151,13 +155,13 @@ body.in h1,body.in nav{opacity:0;pointer-events:none}
 body.in #back,body.in #info{opacity:1;pointer-events:auto}
 @media (max-width:760px){h1{font-size:46px;top:5vh}#top{top:5vh}}
 </style></head><body>
-<svg id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"><rect class="bgr" x="-5000" y="-5000" width="11600" height="11000"/><defs><radialGradient id="sglowb"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset=".35" stop-color="#9fb8ff" stop-opacity=".18"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></radialGradient><linearGradient id="spk" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="sglow"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="#dfe8ff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="mwg"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".6" stop-color="#cfdcff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="sg" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><g id="dustp"><g id="dust"><g id="L0" class="lay"><g class="dr"></g></g><g id="L1" class="lay"><g class="dr"></g></g><g id="L2" class="lay"><g class="dr"></g></g></g></g><g id="cons"></g><g id="horizon"></g><line id="shoot" pathLength="1" stroke-dasharray=".35 1"/><line id="shoot2" class="shoot" pathLength="1" stroke-dasharray=".35 1"/><circle id="sat" r="1.1" fill="#fff" opacity="0"/><g id="ripples"></g></svg><div id="torch"></div><canvas id="magic"></canvas><div id="intro"><div id="veil"></div><div id="dusk"></div></div>
+<svg id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"><rect class="bgr" x="-5000" y="-5000" width="11600" height="11000"/><defs><radialGradient id="sglowb"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset=".35" stop-color="#9fb8ff" stop-opacity=".18"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></radialGradient><linearGradient id="spk" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="sglow"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="#dfe8ff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="mwg"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".6" stop-color="#cfdcff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="sg" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><g id="dustp"><g id="dust"><g id="L0" class="lay"><g class="dr"></g></g><g id="L1" class="lay"><g class="dr"></g></g><g id="L2" class="lay"><g class="dr"></g></g></g></g><g id="cons"></g><g id="horizon"></g><line id="shoot" pathLength="1" stroke-dasharray=".35 1"/><line id="shoot2" class="shoot" pathLength="1" stroke-dasharray=".35 1"/><circle id="sat" r="1.1" fill="#fff" opacity="0"/><g id="ripples"></g></svg><div id="torch"></div><canvas id="magic"></canvas><div id="intro"><div id="dusk"></div><div id="bluetop"></div></div>
 <h1 id="name" title="bio">laurence<br>who</h1><a id="art" href="https://www.instagram.com/sime1art/" target="_blank" rel="noopener"><span data-t="art">disegni di</span> Simone Pinna ↗</a><span id="mus"><span data-t="mus">musica:</span> <i id="musn">Dreams Are Forever</i></span>
 <nav><div id="qb"><input id="q" autocomplete="off"><button id="music" aria-label="musica">♪</button></div>
 <a data-k="bio" data-bg="#2440d8" data-n="#05060b"></a><a data-k="opere" data-bg="#1d2f9e" data-n="#060a1e"></a><a data-k="portfolio" data-bg="#2a52e8" data-n="#0a0f2c"></a><a data-k="video" data-bg="#b1305e" data-n="#1e0711"></a><a data-k="contatti" data-bg="#16191b" data-n="#000000"></a></nav>
-<div id="pf" class="ov"><button class="x">×</button><div class="w"><h2>portfolio</h2><a id="cvb" class="btn" href="cv/laurence-who-cv-it.pdf" target="_blank" rel="noopener"></a><div id="pfl"></div></div></div><div id="vd" class="ov"><button class="x">×</button><div class="w"><h2 id="vdh">video</h2><p id="vsoon"></p><div id="vplay"></div><div id="vgrid"></div></div></div><div id="ct" class="ov"><button class="x">×</button><div class="w"><h2 id="cth"></h2><form id="cf" novalidate><input id="cfn" name="name" autocomplete="name"><input id="cfe" name="email" type="email" autocomplete="email"><textarea id="cfm" name="message" rows="5"></textarea><div class="row"><button type="submit" id="cfs" class="btn"></button><span id="cfst" role="status"></span></div></form><a class="big" href="mailto:laurence@laurencewho.com">laurence@laurencewho.com</a><a href="https://www.instagram.com/laurencewhoooooooooooooooooooo/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@laurencewho" target="_blank" rel="noopener">YouTube ↗</a><a href="https://laurencewho.com/press/" target="_blank" rel="noopener" id="ctp"></a><a href="https://laurencewho.com/shorts/" target="_blank" rel="noopener">shorts ↗</a></div></div><div id="proj"><div class="w"><h2></h2><p class="d"></p><h3 id="pplh"></h3><div class="ppl"></div><div class="btns"></div></div><div id="doc"></div></div><div id="top"><button id="trk" title="cambia brano">♪ Dreams Are Forever</button><button id="night" title="notte" aria-label="modalità notte">☾</button><div id="lang"><button data-l="it" class="on">IT</button> / <button data-l="en">EN</button></div></div>
+<div id="pf" class="ov"><button class="x">×</button><div class="w"><h2>portfolio</h2><a id="cvb" class="btn" href="cv/laurence-who-cv-it.pdf" target="_blank" rel="noopener"></a><div id="pfl"></div></div></div><div id="vd" class="ov"><button class="x">×</button><div class="w"><h2 id="vdh">video</h2><p id="vsoon"></p><div id="vplay"></div><div id="vgrid"></div></div></div><div id="ct" class="ov"><button class="x">×</button><div class="w"><h2 id="cth"></h2><form id="cf" novalidate><input id="cfn" name="name" autocomplete="name"><input id="cfe" name="email" type="email" autocomplete="email"><textarea id="cfm" name="message" rows="5"></textarea><div class="row"><button type="submit" id="cfs" class="btn"></button><span id="cfst" role="status"></span></div></form><a class="big" href="mailto:laurence@laurencewho.com">laurence@laurencewho.com</a><a href="https://www.instagram.com/laurencewhoooooooooooooooooooo/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@laurencewho" target="_blank" rel="noopener">YouTube ↗</a><a href="https://laurencewho.com/press/" target="_blank" rel="noopener" id="ctp"></a><a href="https://laurencewho.com/shorts/" target="_blank" rel="noopener">shorts ↗</a></div></div><div id="proj"><div class="w"><h2></h2><p class="d"></p><h3 id="pplh"></h3><div class="ppl"></div><div class="btns"></div></div><div id="doc"></div></div><div id="top"><button id="trk" class="wait" title="cambia brano">♪ Dreams Are Forever</button><button id="night" title="notte" aria-label="modalità notte">☾</button><div id="lang"><button data-l="it" class="on">IT</button> / <button data-l="en">EN</button></div></div>
 <button id="back"></button>
-<div id="info"><a id="dl" href="#"><h2></h2></a><p></p><a id="down" href="#"></a></div>
+<div id="info"><div id="nav2"><button id="pv" aria-label="costellazione precedente">‹</button><button id="nx" aria-label="costellazione successiva">›</button></div><a id="dl" href="#"><h2></h2></a><p></p><a id="down" href="#"></a></div>
 <div id="scale"><div></div><span id="sc"></span></div>
 <div id="bio"><button class="x">×</button><div class="w"><h2>laurence who</h2><p class="k"><em id="pos"></em>/ˈlɒrəns huː/</p><ol><li id="b1"></li><li id="b2"></li></ol><img class="sig" src="img/firma.webp" alt="firma"><h3 id="tlh"></h3><dl id="tl"></dl></div></div>
 <audio id="a" preload="none" data-st="0"></audio><script>if(new URLSearchParams(location.search).get("brano")=="waking"){document.getElementById("a").src="img/waking.mp3";document.getElementById("a").dataset.st="0"}</script>
@@ -216,7 +220,7 @@ let NIGHT=false;try{NIGHT=localStorage.getItem('lw-night')==='1'}catch(e){}if(/n
 {let seen=false;try{seen=sessionStorage.getItem('lw-intro')==='1'}catch(e){}
  const skip=(location.search.length>1&&!/intro=1/.test(location.search))||seen||matchMedia('(prefers-reduced-motion:reduce)').matches;
  if(skip)document.body.classList.add('introdone');else{document.body.classList.add('intro');try{sessionStorage.setItem('lw-intro','1')}catch(e){}
-  const end=()=>{document.body.classList.remove('intro');document.body.classList.add('introdone')};const T=setTimeout(end,9600);
+  const end=()=>{document.body.classList.remove('intro');document.body.classList.add('introdone')};const T=setTimeout(end,7600);
   // un tocco, la rotella o un tasto saltano l'apertura
   const sk=()=>{clearTimeout(T);end();removeEventListener('wheel',sk);removeEventListener('keydown',sk);removeEventListener('pointerdown',sk2)};const sk2=e=>{setTimeout(sk,0)};
   setTimeout(()=>{addEventListener('wheel',sk,{passive:true});addEventListener('keydown',sk);addEventListener('pointerdown',sk2)},600)}}
@@ -314,6 +318,19 @@ const SH=$('shoot');function shoot(){if(!document.body.classList.contains('in')&
   const c=document.createElementNS(NS,'circle');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.style.setProperty('--rr',(80*u)+'px');RP.appendChild(c);
   for(let i=0;i<9;i++){const a=i/9*6.28+Math.random()*.5,d=(28+Math.random()*40)*u,p=document.createElementNS(NS,'circle');p.setAttribute('class','sp');p.setAttribute('cx',q.x);p.setAttribute('cy',q.y);p.setAttribute('r',(.6+Math.random()*.9)*u);p.style.setProperty('--dx',(Math.cos(a)*d)+'px');p.style.setProperty('--dy',(Math.sin(a)*d)+'px');RP.appendChild(p)}
   setTimeout(()=>RP.innerHTML='',1700)})}
+// da una costellazione all'altra
+{const step=d=>{if(!cur)return;const i=C.indexOf(cur),j=(i+d+C.length)%C.length;document.body.scrollTop=0;enter(j)};let lock=0;const go=d=>{if(Date.now()-lock<900)return;lock=Date.now();step(d)};
+ $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+ addEventListener('keydown',e=>{if(!document.body.classList.contains('in')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+ addEventListener('wheel',e=>{if(!document.body.classList.contains('in')||document.body.scrollTop>innerHeight*.5)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>12)go(e.deltaX>0?1:-1)},{passive:true});
+ let sx=null,sy=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null||!document.body.classList.contains('in')||document.body.scrollTop>innerHeight*.5)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true})}
+// telefono: ogni costellazione entra quando arriva sullo schermo
+if(PH){let q=0;const chk=()=>{const H=innerHeight;C.forEach(g=>{if(!g.classList.contains('pend'))return;const r=g.getBoundingClientRect();if(r.top<H*.82&&r.bottom>0){g.classList.remove('pend');const d=(q++)*220;setTimeout(()=>g.classList.add('vis'),d);setTimeout(()=>{q=Math.max(0,q-1)},d+50)}})};
+ C.forEach(g=>g.classList.add('pend'));const go=()=>requestAnimationFrame(chk);document.body.addEventListener('scroll',go,{passive:true});addEventListener('scroll',go,{passive:true,capture:true});addEventListener('resize',go);
+ setTimeout(chk,document.body.classList.contains('intro')?4600:300);setTimeout(chk,5200);
+ // sicurezza: se qualcosa non scatta, dopo un po' le mostro comunque
+ setTimeout(()=>C.forEach(g=>{if(g.classList.contains('pend')&&g.getBoundingClientRect().top<innerHeight){g.classList.remove('pend');g.classList.add('vis')}}),9000)}
 // passando su una costellazione le sue linee si ridisegnano
 C.forEach(g=>{g.querySelectorAll('line').forEach(l=>{const L=Math.hypot(l.x2.baseVal.value-l.x1.baseVal.value,l.y2.baseVal.value-l.y1.baseVal.value);l.style.setProperty('--len',(L*1.3).toFixed(1))});
  g.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||g.classList.contains('redraw'))return;g.classList.add('redraw');setTimeout(()=>g.classList.remove('redraw'),950)})});
@@ -362,7 +379,8 @@ const play=()=>{if(NOD&&isN()){$('trk').textContent='♪ DREAMeSCAPE · '+(L=='e
  if(first&&st){const go=()=>{try{A.currentTime=st}catch(e){}};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})}
  if(document.body.classList.contains('night')||first&&st)fadeIn();else A.volume=1;
  return A.play().then(()=>{B.classList.add('on')}).catch(()=>{})};
-addEventListener('pointerdown',e=>{if(!started&&!e.target.closest('#music')){started=true;play()}});
+const kick=e=>{if(started||e.target&&e.target.closest&&e.target.closest('#music,#trk,#night'))return;started=true;play().then(()=>{if(A.paused)started=false;else $('trk').classList.remove('wait')})};
+['pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,kick,{passive:true}));
 const TR=[['dream/forever.mp3','Dreams Are Forever',[294,19]]].concat(['Hypnagogia','REM','Night Terror','Sleep Paralysis','Somnambulist','Escape Velocity','Lucid','Déjà Rêve','Oneiroi','False Awakening','Dream Double','Waking','Hypnopompia','Oneironaut','Incubus'].map((n,i)=>['dream/'+String(i+1).padStart(2,'0')+'.mp3',n,0]));let ti=isN()?1+Math.floor(Math.random()*(TR.length-1)):0;A.src=TR[ti][0];$('trk').textContent='♪ '+TR[ti][1];if(NOD&&isN())$('trk').textContent='♪ DREAMeSCAPE · in arrivo';$('trk').textContent='♪ '+TR[ti][1];
 A.addEventListener('ended',()=>{if(!isN()){A.dataset.done='1';A.currentTime=0;A.volume=1;A.play();return}delete A.dataset.done;ti=isN()?ti%(TR.length-1)+1:(ti+1)%TR.length;A.src=TR[ti][0];$('trk').textContent='♪ '+TR[ti][1];play()});
 window.musTxt=()=>{const n=isN(),t=T[L]||T.it;$('mus').firstChild.textContent=n?t.musD:t.mus;$('musn').textContent=n?'DREAMeSCAPE':'Dreams Are Forever'};window.musTxt();
@@ -384,6 +402,8 @@ if(q.get('pf'))$('pf').classList.add('on');if(q.get('peek'))setTimeout(()=>{cons
 if(q.get('bio'))$('bio').classList.add('on');
 if(q.get('in')){show(+q.get('in'));setVB(box(+q.get('in')))}
 if(q.get('trail'))setTimeout(()=>{for(let i=0;i<14;i++)setTimeout(()=>window._magic(500+i*40,520-i*12),i*40)},3000);
+if(q.get('dbh'))setTimeout(()=>{const h=$('name'),c=getComputedStyle(h),r=h.getBoundingClientRect(),el=document.elementFromPoint(r.left+20,r.top+20);document.title='DBH '+c.opacity+' '+c.color+' z'+c.zIndex+' '+c.animationName+' top:'+(el&&(el.id||el.tagName))+' cls:'+document.body.className},+q.get('dbh'));
+if(q.get('dbs'))setTimeout(()=>{const B=document.body;B.scrollTop=600;setTimeout(()=>{document.title='DBS '+B.scrollHeight+'/'+B.clientHeight+' st:'+B.scrollTop+' vis:'+C.map(g=>g.classList.contains('vis')?1:g.classList.contains('pend')?0:'-').join('')},1500)},3000);
 if(q.get('dbi'))setTimeout(()=>{const d=getComputedStyle(document.getElementById('dusk'));document.title='DBI '+d.opacity+' '+d.transform+' '+d.animationName},+q.get('dbi'));
 if(q.get('dbg'))setTimeout(async()=>{const w=ms=>new Promise(x=>setTimeout(x,ms)),B0=document.body,r=[];C[0].dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(1300);r.push(B0.className,B0.scrollHeight,B0.clientHeight,getComputedStyle(B0).overflowY);const ev=new WheelEvent('wheel',{deltaY:120,cancelable:true,bubbles:true});document.dispatchEvent(ev);r.push('dp'+ev.defaultPrevented);await w(1300);r.push(B0.scrollTop);B0.scrollTop=300;r.push('set'+B0.scrollTop);document.title='DBG '+r.join(' ')},1500);
 if(q.get('dbg'))setTimeout(()=>{const c=document.querySelector('.c');document.title='DBG '+sky.getAttribute('viewBox')+' h'+sky.clientHeight+' w'+sky.clientWidth+' op'+getComputedStyle(c).opacity+' L2:'+getComputedStyle($('L2')).opacity+' tr:'+$('L2').getAttribute('transform')+' cls:'+document.body.className},6000);
