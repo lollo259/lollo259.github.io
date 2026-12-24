@@ -1,8 +1,8 @@
 {
  "name": "Laurence Who",
  "short_name": "Laurence Who",
- "start_url": "./",
- "scope": "./",
+ "start_url": "/",
+ "scope": "/",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#2440d8",
