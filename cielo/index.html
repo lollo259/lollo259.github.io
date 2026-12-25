@@ -224,8 +224,211 @@ body.phone nav #qb{flex-basis:100%;width:100%}body.phone nav a{font-size:18px}bo
 body.in h1,body.in nav{opacity:0;pointer-events:none}
 body.in #back,body.in #info{opacity:1;pointer-events:auto}
 @media (max-width:760px){h1{font-size:46px;top:5vh}#top{top:5vh}}
+#c3{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:0}body.in #c3{touch-action:pan-y}#c3.hand{cursor:pointer}#c3.grabbing{cursor:grabbing}#sky,#scale{opacity:0!important;pointer-events:none!important}
+#bio .cov,#bio #tl,#bio #tlh,#bio #b2,#bio .sig{display:none!important}
+#bio{overflow-x:hidden}#bio .w ol{list-style:none;padding:0!important;margin:0!important}#bio .w ol li{margin:0!important;padding:0!important}#bio .w ol li::before{content:none!important;display:none!important}
+#bio .g{--cs:min(44vw,86vh);display:grid;grid-template-columns:var(--cs) var(--cs);grid-template-rows:var(--cs) var(--cs);row-gap:calc(var(--cs)*.12);justify-content:center}
+#bio .w{max-width:none!important;width:var(--cs);grid-column:1;grid-row:1/3;padding:0 3vw 0 0;font-size:17px;align-self:start}
+#bio .w h2{font-size:61px!important}#bio .w .k{font-size:14px!important;margin:.9em 0 1.4em!important}
+#bio .w li{font-size:1em!important;line-height:1.5!important;margin-bottom:1.1em}
+#bio .w .sig{width:7em!important;margin:.4em 0 0 2.2em!important}
+#bio .w .cvl{display:inline-block;margin:1.4em 0 0;font-size:15px;color:#fff;font-weight:700;border-bottom:2px solid var(--ac);text-decoration:none;padding-bottom:2px}
+#bio .cell{width:var(--cs);height:var(--cs);position:relative}#bio .cell img{display:block}
+#bio .sky{grid-column:2;grid-row:1}#bio .sky img,#bio .pascoli img{width:100%;height:100%}
+#bio .river{display:contents}#bio .fiume{grid-column:1;grid-row:2}#bio .pascoli{grid-column:2;grid-row:2}
+#bio .fiume img{position:absolute;left:0;top:57.76%;width:100%;transform:translateX(-10.46%) scale(1.2751);transform-origin:100% 40.34%}
+#bio .pascoli img{transform:translateX(-10.46%) scale(1.2751);transform-origin:0 74.96%}
+body.phone #bio .g{--cs:88vw;grid-template-columns:1fr;grid-template-rows:none;justify-items:center}
+body.phone #bio .w{grid-row:auto;padding:0 7vw 4vh;width:auto;box-sizing:border-box}body.phone #bio .w h2{font-size:12vw!important}body.phone #bio .sky{grid-column:1;grid-row:auto}
+body.phone #bio .river{display:flex;width:100vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 6vw}body.phone #bio .g{row-gap:0}body.phone #bio .river .cell{flex:none}
 </style></head><body>
-<svg id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"><rect class="bgr" x="-5000" y="-5000" width="11600" height="11000"/><defs><radialGradient id="sglowb"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset=".35" stop-color="#9fb8ff" stop-opacity=".18"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></radialGradient><linearGradient id="spk" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="sglow"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="#dfe8ff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="mwg"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".6" stop-color="#cfdcff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="sg" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><g id="dustp"><g id="dust"><g id="L0" class="lay"><g class="dr"></g></g><g id="L1" class="lay"><g class="dr"></g></g><g id="L2" class="lay"><g class="dr"></g></g></g></g><g id="cons"></g><g id="horizon"></g><line id="shoot" pathLength="1" stroke-dasharray=".35 1"/><line id="shoot2" class="shoot" pathLength="1" stroke-dasharray=".35 1"/><circle id="sat" r="1.1" fill="#fff" opacity="0"/><g id="ripples"></g></svg><div id="torch"></div><canvas id="magic"></canvas><div id="intro"><div id="dusk"></div><div id="bluetop"></div><div id="words"><b></b><b>multidisciplinary</b><b>creative</b><b>producer</b><b>laurence who</b><b></b></div><p id="tap" data-t="tap"></p></div>
+<canvas id="c3"></canvas><script>(()=>{
+const drawHemis=()=>{},fitBio=()=>{};
+
+const W=[{"t": "…a lapide ad astra", "d": ["per pianoforte, contrabbasso, arpa, danzatrice e scultura", "for piano, double bass, harp, dancer and sculpture"], "p": ["Stefano Sciascia", "Lorenzo Flori", "Milica Horvat", "Marta Chiusso", "Andrew Quinn"], "dos": "lapide", "cell": [610, 40, 242, 306], "pg": {"it": {"n": 9, "c": ["#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8"]}, "en": {"n": 9, "c": ["#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8", "#e5dac8"]}}, "s": [[713.6, 58.7, 2.4], [726.0, 56.8, 2.9], [698.7, 97.8, 3.4], [742.2, 95.3, 2.4], [702.4, 221.1, 2.9], [740.3, 221.1, 3.4], [682.5, 297.8, 2.4], [765.2, 299.7, 2.9], [722.9, 320.8, 0.6], [824.8, 216.5, 2.4], [635.3, 323.6, 2.9], [778.2, 256.8, 3.4]], "l": [[0, 2], [2, 4], [4, 6], [6, 8], [8, 7], [7, 5], [5, 3], [3, 1], [0, 1], [9, 11], [11, 7], [6, 10]], "img": ["water", 610.5, 42.5, 241.0, 301.0], "main": 8, "lal": [9], "id": "lapide"}, {"t": "Rapsodia in Viola", "d": ["per viola e fiori", "for viola and flowers"], "p": ["Duo Morpheus", "Milena Petković"], "dos": "viola", "cell": [852, 40, 242, 306], "pg": {"it": {"n": 1, "c": ["#f5f1e8"]}, "en": {"n": 1, "c": ["#f5f1e8"]}}, "s": [[1022.1, 133.5, 0.03], [975.7, 158.5, 4.34], [1003.6, 103.7, 4.59], [934.2, 282.3, 3.52], [918.3, 173.5, 4.22], [868.9, 277.6, 3.25]], "l": [[1, 2], [1, 0], [1, 4], [1, 3], [2, 0], [5, 3]], "main": 0, "id": "viola"}, {"t": "Freeland", "d": ["installazione per violino, violoncello, pianoforte e pittura", "installation for violin, cello, piano and painting"], "p": ["Tijana Drinić", "Emanuele F. Ruzzier"], "dos": "freeland", "cell": [1094, 40, 242, 306], "pg": {"it": {"n": 5, "c": ["#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff"]}, "en": {"n": 5, "c": ["#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff"]}}, "s": [[1178.7, 167.5, 1.25], [1218.2, 213.9, 2.23], [1179.6, 271.0, 2.48], [1264.1, 150.8, 2.86], [1263.5, 245.0, 3.89], [1110.9, 306.9, 3.21], [1256.1, 79.1, 3.76]], "l": [[5, 2], [2, 1], [1, 3], [1, 0], [1, 4], [3, 6]], "main": 0, "id": "freeland"}, {"t": "Modern Times", "d": ["per due pianoforti", "for two pianos"], "p": ["Duo En Blanc Et Noir", "Matteo Di Bella"], "dos": "modern", "cell": [610, 346, 242, 306], "pg": {"it": {"n": 4, "c": ["#000000", "#101010", "#070707", "#efeee9"]}, "en": {"n": 4, "c": ["#000000", "#101010", "#070707", "#efeee9"]}}, "s": [[629.0, 414.6, 1.16], [675.9, 367.4, 1.58], [663.1, 471.0, 4.06], [727.7, 423.1, 4.41], [679.1, 533.7, 3.5], [778.0, 516.7, 3.06], [645.4, 630.6, 3.58]], "l": [[5, 3], [3, 1], [1, 0], [0, 2], [2, 4], [4, 6]], "main": 0, "id": "modern"}, {"t": "Asombros", "d": ["concerto per mago ed ensemble", "concerto for magician and ensemble"], "p": [["Diego Allegri", "https://www.instagram.com/diegoallegri/"], "Nicolò Tosin", "Isacco Lenhardt", "Gabinete radiofónico de ilusiones", "Trio Ives", "Duo Morpheus"], "dos": "asombros", "cell": [731, 652, 242, 306], "pg": {"it": {"n": 1, "c": ["#0c0c0c"]}, "en": {"n": 1, "c": ["#0c0c0c"]}}, "s": [[869.2, 891.6, 0.18], [847.6, 854.2, 3.35], [825.7, 837.3, 2.25], [826.7, 782.3, 1.64], [808.8, 838.2, 1.69], [765.5, 795.1, 0.45], [812.5, 770.9, 3.39], [901.1, 754.5, 4.64], [798.8, 861.5, 1.74], [747.9, 778.6, 4.12], [876.5, 718.4, 4.06]], "l": [[9, 5], [5, 6], [5, 8], [3, 7], [3, 2], [3, 6], [7, 10], [0, 1], [1, 2], [2, 4], [8, 4]], "main": 0, "id": "asombros"}, {"t": "Be Water", "d": ["cortometraggio per illustratore, pianoforte, voce barocca e narratore", "short film for illustrator, piano, baroque voice and narrator"], "p": [["Simone Pinna", "https://www.instagram.com/sime1art/"], "Evita Bertolini", "Isacco Lenhardt"], "dos": "water", "cell": [852, 346, 242, 306], "pg": {"en": {"n": 7, "c": ["#000000", "#000000", "#696969", "#000000", "#000000", "#000000", "#000000"]}}, "s": [[903.3, 432.3, 2.4], [1043.9, 433.2, 2.9], [929.6, 474.7, 3.4], [1017.6, 477.2, 2.4], [978.7, 465.4, 0.6], [897.4, 513.7, 3.4], [1047.3, 511.1, 2.4], [936.3, 508.6, 2.9], [974.4, 544.1, 3.4], [967.7, 556.8, 2.4]], "l": [[0, 2], [2, 4], [4, 3], [3, 1], [0, 5], [5, 7], [7, 2], [1, 6], [6, 8], [7, 8], [8, 9]], "img": ["mare", 852.5, 425.6, 241.0, 146.9], "main": 4, "lab": {"0": 0, "2": 1, "3": 2, "9": 3}, "id": "water"}, {"t": "Il Quadrante delle emozioni", "d": ["libro d’arte", "art book"], "p": [["Simone Pinna", "https://www.instagram.com/sime1art/"], ["leggi il libro", "https://laurencewho.com/square/"]], "dos": "", "cell": [1094, 346, 242, 306], "pg": {}, "def": [["Un quadrato in cui collocare le emozioni: l’arte come incontro di quattro domini, l’artista, l’opera, il pubblico e il luogo, e la bolla che si forma dove si toccano.", "Lo squared circle, il ring del wrestling: il cerchio diventato quadrato, dove le emozioni diventano un luogo e le storie restano."], ["A square in which to place the emotions: art as the meeting of four domains, the artist, the work, the audience and the place, and the bubble that forms where they touch.", "The squared circle, the wrestling ring: the circle turned square, where emotions become a place and the stories remain."]], "s": [[1190.9, 396.9, 0.6], [1206.4, 420.7, 2.9], [1232.2, 412.9, 3.4], [1246.9, 426.7, 2.4], [1289.9, 462.0, 2.9], [1141.0, 446.5, 3.4], [1125.5, 468.9, 2.4], [1146.1, 498.1, 2.9], [1131.5, 502.6, 3.4], [1305.4, 501.6, 2.4], [1250.3, 501.6, 2.9], [1168.5, 517.9, 3.4], [1280.4, 548.1, 2.4], [1240.8, 567.9, 2.9]], "l": [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [5, 6], [6, 7], [7, 8], [7, 9], [2, 10], [10, 12], [12, 13], [13, 11], [11, 7]], "img": ["quadrante", 1094.5, 350.1, 241.0, 297.9], "main": 0, "id": "libro"}, {"t": "The Planets", "d": ["per due pianoforti e video", "for two pianos and video"], "p": ["Duo En Blanc Et Noir", "Lorenzo Bosich", "Andrew Quinn"], "dos": "planets", "cell": [973, 652, 242, 306], "pg": {"en": {"n": 6, "c": ["#010101", "#040406", "#040406", "#040406", "#040406", "#040406"]}}, "s": [[1047.3, 787.4, 1.06], [1038.9, 790.3, 2.82], [1088.6, 783.1, 2.9], [989.9, 862.9, 2.29], [1129.3, 732.8, 2.29], [1008.3, 926.2, 3], [1108.1, 683.8, 2.56], [1143.1, 756.1, 2.89]], "l": [[7, 4], [4, 6], [4, 2], [2, 0], [0, 1], [1, 3], [3, 5]], "main": 0, "id": "planets"}];
+const $=id=>document.getElementById(id),cv=$('c3'),cx=cv.getContext('2d');
+const PH=matchMedia('(max-width:760px)').matches;if(PH)document.body.classList.add('phone');
+const q=new URLSearchParams(location.search);
+const isN=()=>document.body.classList.contains('night');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
+const IMG={};W.forEach(w=>{if(w.img&&!IMG[w.img[0]]){const im=new Image();im.src='i3/'+w.img[0]+'.webp';IMG[w.img[0]]=im}});
+// Il cielo è una sfera intorno a te. Le costellazioni stanno tutte nell'emisfero davanti:
+// ogni stella è sul raggio che dalla telecamera passa per il suo punto del disegno, a una distanza sua.
+// L'emisfero dietro è ancora da completare: solo stelle e Via Lattea.
+const D0=1000,VW=1600,VH=1000;
+// ogni costellazione ha il suo posto nel cielo (azimut, altezza in gradi), lontane come in un cielo vero:
+// davanti ne vedi una o due, le altre le trovi girando la cupola
+const POS=[[0,6],[-62,-28],[60,-32],[-66,40],[62,38],[-102,2],[102,-4],[4,-64]];
+const DIRS=W.map((w,i)=>{const [az,al]=POS[i%POS.length].map(v=>v*Math.PI/180),f=[Math.sin(az)*Math.cos(al),-Math.sin(al),Math.cos(az)*Math.cos(al)],r=[Math.cos(az),0,-Math.sin(az)],dn=[f[1]*r[2]-f[2]*r[1],f[2]*r[0]-f[0]*r[2],f[0]*r[1]-f[1]*r[0]];return {az,al,f,r,dn}});
+const SC=1.25;
+const CS=W.map((w,i)=>{const S=w.s,xs=S.map(v=>v[0]),ys=S.map(v=>v[1]),cxw=(Math.min(...xs)+Math.max(...xs))/2,cyw=(Math.min(...ys)+Math.max(...ys))/2,B=DIRS[i];
+ return S.map((v,j)=>{const d=D0*(0.86+rnd()*0.3),lx=(v[0]-cxw)*SC/D0,ly=(v[1]-cyw)*SC/D0;
+  return {p:[0,1,2].map(k=>(B.f[k]+B.r[k]*lx+B.dn[k]*ly)*d),m:v[2],main:j===w.main}})});
+const TC=['#cfdcff','#e4ecff','#ffffff','#ffffff','#fff4e0','#ffe2bf','#ffd0a8'];
+const C0=[0,0,0];
+const BG=[];const sph=()=>{const z=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-z*z);return [r*Math.cos(a),r*Math.sin(a),z]};
+const NB=PH?16000:26000;
+for(let i=0;i<NB;i++){const u=sph(),R=1600+Math.pow(rnd(),.6)*12000,mag=6.5-Math.pow(rnd(),3.4)*6;
+ BG.push([C0[0]+u[0]*R,C0[1]+u[1]*R,C0[2]+u[2]*R,Math.pow(10,-.2*(mag-4)),Math.min(.85,Math.pow(10,-.4*(mag-5))*.5+.14),TC[Math.floor(rnd()*TC.length)],rnd()*6.28])}
+// Via Lattea: un cerchio massimo che davanti ha la stessa inclinazione del sito
+const MWang=.42,MF=[0,0,1],MD=[Math.cos(MWang),Math.sin(MWang),0],MN=[MF[1]*MD[2]-MF[2]*MD[1],MF[2]*MD[0]-MF[0]*MD[2],MF[0]*MD[1]-MF[1]*MD[0]];
+const mwDir=(t,o)=>{const c=Math.cos(t),s=Math.sin(t),v=[c*MF[0]+s*MD[0]+o*MN[0],c*MF[1]+s*MD[1]+o*MN[1],c*MF[2]+s*MD[2]+o*MN[2]],L=Math.hypot(v[0],v[1],v[2]);return [v[0]/L,v[1]/L,v[2]/L]};
+const MW=[];{const CL=[];for(let k=0;k<70;k++)CL.push([rnd()*6.283,gauss()*.05,.03+rnd()*.1,.4+rnd()*1.6]);
+ const LN=[];for(let k=0;k<11;k++)LN.push([rnd()*6.283,gauss()*.02,.12+rnd()*.25,.006+rnd()*.015]);
+ const tw=CL.reduce((a,c)=>a+c[3],0),N=PH?16000:20000;
+ for(let k=0;k<N;k++){let t,o;if(rnd()<.62){let r=rnd()*tw,c=CL[0];for(const qq of CL){r-=qq[3];if(r<=0){c=qq;break}}t=c[0]+gauss()*c[2];o=c[1]+gauss()*c[2]*.55}else{t=rnd()*6.283;o=gauss()*.15*(1+.4*Math.sin(t*6))}
+  if(LN.some(l=>{const dt=Math.abs(((t-l[0])%6.283+9.425)%6.283-3.1415);return dt<l[2]&&Math.abs(o-l[1])<l[3]&&rnd()<.88}))continue;
+  const u=mwDir(t,o),R=2600+rnd()*5000,m=Math.pow(rnd(),2);MW.push([t,o]);BG.push([C0[0]+u[0]*R,C0[1]+u[1]*R,C0[2]+u[2]*R,.55+m*.9,.3+m*.55,'#eef2ff',0])}}
+// deep field: livelli sempre più fini di stelle e galassie, generati sulla sfera a celle; più zoomi, più livelli compaiono
+const hsh=(a,b,c)=>{let h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296};
+const GC=['#fff3dc','#ffe0b0','#ffd2a0','#e8eeff','#cfdcff','#ffffff','#ffc6a8'];
+// telecamera
+let cur=null,fly=null,spin=0,dyaw=0,dpit=0,vx=0,vy=0,sv=0,lastTouch=-1e9;
+const cam={x:0,y:0,z:0,yaw:0,pitch:0},tgt={x:0,y:0,z:0};let home={x:0,y:0,z:0};
+let Wd=0,Hd=0,dpr=1,F=1,F0=1,ZM=1,zt=1,scrollY=0;
+const maxScroll=()=>0;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);Wd=innerWidth;Hd=innerHeight;cv.width=Wd*dpr;cv.height=Hd*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ F0=PH?D0*Wd/760:D0*Math.min(Wd/VW,Hd/VH)*1.02;F=F0*ZM;home={x:0,y:0,z:0};if(cur==null){tgt.x=home.x;tgt.y=home.y+scrollY;tgt.z=home.z}};
+size();Object.assign(cam,tgt);
+addEventListener('resize',()=>{size();if(!!document.querySelector('#bio.on,.ov.on')){drawHemis();fitBio()}});
+const P=[0,0,0];
+const project=(p,out)=>{const x=p[0]-cam.x,y=p[1]-cam.y,z=p[2]-cam.z;
+ const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),x1=x*cy-z*sy,z1=x*sy+z*cy;const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),y1=y*cp-z1*sp,z2=y*sp+z1*cp;
+ if(z2<20)return false;out[0]=Wd/2+x1*F/z2;out[1]=Hd/2+y1*F/z2;out[2]=z2;return true};
+let mx=0,my=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/Wd-.5;my=e.clientY/Hd-.5}});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-1,Math.min(1,e.gamma/25))*.5;my=Math.max(-1,Math.min(1,(e.beta-45)/25))*.5},{passive:true});
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function goTo(T,ms){fly={from:{x:tgt.x,y:tgt.y,z:tgt.z,yaw:dyaw,pitch:dpit},to:T,t0:performance.now(),ms}}
+function centroid(i){const S=CS[i],B=DIRS[i];let d=0;S.forEach(s=>{d+=s.p[0]*B.f[0]+s.p[1]*B.f[1]+s.p[2]*B.f[2]});d/=S.length;let R=0;S.forEach(s=>{const k=s.p[0]*B.f[0]+s.p[1]*B.f[1]+s.p[2]*B.f[2],x=s.p[0]*B.r[0]+s.p[1]*B.r[1]+s.p[2]*B.r[2],y=s.p[0]*B.dn[0]+s.p[1]*B.dn[1]+s.p[2]*B.dn[2];R=Math.max(R,Math.hypot(x*d/k,y*d/k))});return {d,R}}
+const CEN=W.map((w,i)=>centroid(i));
+const imA=W.map(()=>0);
+const nearAng=a=>{let v=a;while(v-dyaw>Math.PI)v-=2*Math.PI;while(v-dyaw<-Math.PI)v+=2*Math.PI;return v};
+function enter(i){cur=i;zt=1;focusZ=1;const c=CEN[i],B=DIRS[i],fill=PH?.36:.30,dist=c.R*F/(fill*Math.min(Wd,Hd)),back=c.d-dist,sx=PH?0:-c.R*.35,sy=PH?c.R*.25:0;
+ vx=vy=0;goTo({x:B.f[0]*back+B.r[0]*sx+B.dn[0]*sy,y:B.f[1]*back+B.r[1]*sx+B.dn[1]*sy,z:B.f[2]*back+B.r[2]*sx+B.dn[2]*sy,yaw:nearAng(B.az),pitch:B.al},1900)}
+let focusZ=1;
+function focus(i){cur=i;focusZ=ZM;window.L2&&L2.show(i,1)}
+function unfocus(){cur=null;window.L2&&L2.leave(1)}
+function leave(){cur=null;goTo({x:0,y:0,z:0},1700)}
+// trascinare gira la cupola in ogni direzione; sul telefono, su e giù col dito scorre
+let downAt=null,drag=false,lastX=0,lastY=0,lastT=0,axis=null;
+cv.addEventListener('pointerdown',e=>{if(PT.size>=1&&e.isPrimary===false)return;downAt=[e.clientX,e.clientY];lastX=e.clientX;lastY=e.clientY;lastT=performance.now();drag=true;axis=null;vx=vy=0;sv=0});
+addEventListener('pointermove',e=>{if(!drag||!downAt)return;const now=performance.now(),dxp=e.clientX-lastX,dyp=e.clientY-lastY;
+ if(PT.size>=2)return;if(!axis&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>8)axis='turn';
+ if(axis)cv.classList.add('grabbing');
+ const el=Math.max(8,now-lastT)/1000;
+ if(axis==='turn'){const k=1.15/Math.min(Wd,Hd)/ZM;dyaw-=dxp*k;dpit=Math.max(-1.35,Math.min(1.35,dpit+dyp*k));vx=-dxp*k/el;vy=dyp*k/el}
+ else if(axis==='scroll'){scrollY=Math.max(0,Math.min(maxScroll(),scrollY-dyp*D0/F));tgt.y=home.y+scrollY;sv=-dyp*D0/F/el}
+ lastX=e.clientX;lastY=e.clientY;lastT=now;lastTouch=now});
+addEventListener('pointerup',e=>{const was=axis;drag=false;cv.classList.remove('grabbing');axis=null;
+ if(!downAt)return;const moved=Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1]);downAt=null;if(was||moved>10||e.target!==cv){if(!was)sv=0;return}
+ sv=0;const u=pickLink(e.clientX,e.clientY);if(u){open(u,'_blank','noopener');return}
+ const i=pick(e.clientX,e.clientY);if(i>=0&&i!==cur)L2.enter(i);else if(i<0&&cur!=null)L2.leave()});
+addEventListener('wheel',e=>{if(!!document.querySelector('#bio.on,.ov.on'))return;if(document.body.classList.contains('in')&&!e.ctrlKey)return;e.preventDefault();zt=Math.max(.45,Math.min(80,zt*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015))));if(!e.ctrlKey&&e.deltaX)dyaw-=e.deltaX*.002/ZM;lastTouch=performance.now()},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zt=Math.min(80,zt*1.25);if(e.key==='-'||e.key==='_')zt=Math.max(.45,zt/1.25)});
+// pizzico con due dita
+const PT=new Map();let pinch0=0,z0=1;
+cv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const [a,b]=[...PT.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=zt;downAt=null;drag=false}});
+addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2&&pinch0){const [a,b]=[...PT.values()];zt=Math.max(.45,Math.min(80,z0*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0))}});
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,e=>{PT.delete(e.pointerId);if(PT.size<2)pinch0=0}));
+const ANC={'mare':{3:1,2:2}};
+const LAB=W.map(w=>{const S=w.s,items=w.p.map(t=>Array.isArray(t)?{t:t[0],u:t[1]}:{t});const order=S.map((v,j)=>j).filter(j=>j!==w.main).sort((a,b)=>S[a][2]-S[b][2]);
+ const lab={},used=[w.main];let n=0;const fx=w.img&&ANC[w.img[0]];if(fx){for(const j in fx){lab[j]=items[fx[j]];used.push(+j)}items.forEach((it,ii)=>{if(!Object.values(fx).includes(ii)&&!Object.values(lab).includes(it)){const jj=order.find(j=>!(j in lab)&&!used.some(u=>Math.hypot(S[u][0]-S[j][0],S[u][1]-S[j][1])<26));if(jj!=null){lab[jj]=it;used.push(jj)}}});n=items.length}order.forEach(j=>{if(n<items.length&&!used.some(u=>Math.hypot(S[u][0]-S[j][0],S[u][1]-S[j][1])<26)){lab[j]=items[n++];used.push(j)}});return lab});
+let hover=-1;
+function pick(x,y){let best=-1,bd=1e9;CS.forEach((S,i)=>S.forEach(s=>{if(!project(s.p,P))return;const d=Math.hypot(P[0]-x,P[1]-y);if(d<bd){bd=d;best=i}}));return bd<(PH?46:38)?best:-1}
+function pickLink(x,y){if(cur==null)return null;let r=null;CS[cur].forEach((s,j)=>{const L=LAB[cur][j];if(!L||!L.u||!project(s.p,P))return;if(Math.hypot(P[0]-x,P[1]-y)<30)r=L.u});return r}
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||drag)return;hover=cur==null?pick(e.clientX,e.clientY):-1;cv.classList.toggle('hand',hover>=0||!!pickLink(e.clientX,e.clientY))});
+// galassie disegnate una volta sola, a puntini fitti: ellittiche, spirali, di taglio, irregolari
+const GS=[];{const mk=(type,seedG)=>{const c=document.createElement('canvas'),S=128;c.width=c.height=S;const g=c.getContext('2d');let z=seedG;const r=()=>{z=(z*16807)%2147483647;return (z-1)/2147483646};
+  const gs=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};const dot=(x,y,a,col,sz)=>{g.globalAlpha=a;g.fillStyle=col;g.fillRect(S/2+x*S/2,S/2+y*S/2,sz,sz)};
+  if(type===0){const col=['#ffe6c0','#ffd9a8','#fff1d8'][Math.floor(r()*3)],e=.45+r()*.5;for(let i=0;i<2600;i++){const rr=Math.pow(r(),2.2)*.9,t=r()*6.283;dot(Math.cos(t)*rr,Math.sin(t)*rr*e,.08+(1-rr)*.35,col,1.2)}}
+  else if(type===1){const arms=2+Math.floor(r()*2),tw=2.2+r()*1.6,e=.35+r()*.6;for(let i=0;i<900;i++){const rr=Math.pow(r(),2.5)*.32,t=r()*6.283;dot(Math.cos(t)*rr,Math.sin(t)*rr*e,.25+(1-rr)*.4,'#ffe2b8',1.2)}
+   for(let i=0;i<3200;i++){const a=Math.floor(r()*arms),t=r()*tw,rr=.12+t/tw*.8,th=t*1.9+a*6.283/arms+gs()*.18;const blue=r()<.7;dot(Math.cos(th)*rr+gs()*.03,(Math.sin(th)*rr+gs()*.03)*e,.06+r()*.22*(1-rr*.6),blue?(r()<.5?'#cfdcff':'#e6ecff'):'#ffd4c8',1.1)}}
+  else if(type===2){const col='#ffeacc';for(let i=0;i<2600;i++){const x=gs()*.38,y=gs()*.045*(1+.5*Math.exp(-x*x*20));if(Math.abs(y)<.012&&Math.abs(x)<.32&&r()<.8)continue;dot(x,y,.1+Math.exp(-x*x*8)*.35,r()<.3?'#d8e2ff':col,1.1)}}
+  else{for(let k=0;k<5;k++){const cx0=gs()*.3,cy0=gs()*.25,sp=.06+r()*.12;for(let i=0;i<500;i++)dot(cx0+gs()*sp,cy0+gs()*sp,.08+r()*.25,r()<.7?'#d4e0ff':'#ffd9e6',1.1)}}
+  return c};
+ let sd=12345;for(let i=0;i<40;i++){const type=i<12?0:i<26?1:i<33?2:3;GS.push({c:mk(type,sd+=7919),type})}}
+function drawDeep(){const L0=Math.log2(ZM*1.5/1.7);if(L0<=0)return;const o=[0,0,0];
+ const v=[Math.sin(cam.yaw)*Math.cos(-cam.pitch),-Math.sin(-cam.pitch),Math.cos(cam.yaw)*Math.cos(-cam.pitch)],lon0=Math.atan2(v[0],v[2]),lat0=Math.asin(-v[1]),half=Math.atan(Math.hypot(Wd,Hd)/2/F)*1.1;
+ const per=Math.max(3,Math.round(12*QL));
+ for(let k=0;k<14;k++){const al=Math.min(1,L0-k);if(al<=0)break;const sk=.06/Math.pow(2,k),cl=Math.max(.15,Math.cos(Math.min(1.45,Math.abs(lat0)+half)));
+  const a0=Math.floor((lat0-half)/sk),a1=Math.floor((lat0+half)/sk),b0=Math.floor((lon0-half/cl)/sk),b1=Math.floor((lon0+half/cl)/sk);if((a1-a0+1)*(b1-b0+1)>5000)continue;
+  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){
+   for(let n=0;n<per;n++){const r1=hsh(a,b,k*32+n),r2=hsh(b,a,k*32+n+7),r3=hsh(a+b,k,n+31);const lat=(a+r1)*sk,lon=(b+r2)*sk,cl2=Math.cos(lat);
+    const P=[cl2*Math.sin(lon)*20000,-Math.sin(lat)*20000,cl2*Math.cos(lon)*20000];if(!project(P,o)||o[0]<-60||o[0]>Wd+60||o[1]<-60||o[1]>Hd+60)continue;
+    if(n===0&&k>=1&&r3<.45){// galassia
+     const G=GS[Math.floor(r1*GS.length)],R=sk*(.05+Math.pow(r2,2.2)*.3)*F,rot=r3*97,squash=G.type===2?1:.55+hsh(b,k,a)*.45;if(R<1.2){cx.globalAlpha=al*.6;cx.fillStyle='#ffe8cc';cx.fillRect(o[0],o[1],1,1);continue}
+     cx.save();cx.globalAlpha=al*Math.min(1,.55+R/40);cx.translate(o[0],o[1]);cx.rotate(rot);cx.scale(1,squash);cx.drawImage(G.c,-R,-R,R*2,R*2);cx.restore()}
+    else if(r3>.985&&k>=1){// stella brillante con le punte, come nelle foto dei telescopi
+     const L=4+r1*10;cx.globalAlpha=al*.9;cx.fillStyle=TC[Math.floor(r2*TC.length)];cx.fillRect(o[0]-1,o[1]-1,2.2,2.2);cx.globalAlpha=al*.45;cx.fillRect(o[0]-L,o[1]-.3,L*2,.7);cx.fillRect(o[0]-.3,o[1]-L,.7,L*2)}
+    else{cx.globalAlpha=al*(.18+r3*.62);cx.fillStyle=TC[Math.floor(r1*TC.length)];const sz=.55+r3*r3*1.1;cx.fillRect(o[0],o[1],sz,sz)}}}}
+ cx.globalAlpha=1}
+// affine che porta le coordinate del disegno sulle stelle viste ora
+function fitAff(src,dst,wt){if(src.length<3)return null;let a=[[0,0,0],[0,0,0],[0,0,0]],bx=[0,0,0],by=[0,0,0];
+ src.forEach((v,k)=>{const r=[v[0],v[1],1],q=wt?wt[k]:1;for(let m=0;m<3;m++){for(let n=0;n<3;n++)a[m][n]+=q*r[m]*r[n];bx[m]+=q*r[m]*dst[k][0];by[m]+=q*r[m]*dst[k][1]}});
+ const det=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+ const D=det(a);if(Math.abs(D)<1e-9)return null;const sol=b=>[0,1,2].map(c=>det(a.map((row,ri)=>row.map((x,ci)=>ci===c?b[ri]:x)))/D);
+ const X=sol(bx),Y=sol(by);return [X[0],X[1],X[2],Y[0],Y[1],Y[2]]}
+// piano del disegno nello spazio: dalle coordinate del disegno al mondo, stimato dalle stelle (le stelle ancora pesano di più)
+function fitN(src,dst,wt){const a=[[0,0,0],[0,0,0],[0,0,0]],B=dst[0].map(()=>[0,0,0]);src.forEach((v,k)=>{const r=[v[0],v[1],1],q=wt[k];for(let m=0;m<3;m++){for(let n=0;n<3;n++)a[m][n]+=q*r[m]*r[n];B.forEach((bb,o)=>bb[m]+=q*r[m]*dst[k][o])}});
+ const det=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);const D=det(a);if(Math.abs(D)<1e-9)return null;
+ return B.map(b=>[0,1,2].map(c=>det(a.map((row,ri)=>row.map((x,ci)=>ci===c?b[ri]:x)))/D))}
+const PLANE=W.map((w,i)=>{if(!w.img)return null;const an=ANC[w.img[0]]||{};return fitN(w.s,CS[i].map(st=>st.p),w.s.map((v,j)=>j in an?400:1))});
+// per le stelle ancora: stanno esattamente sul foglio
+W.forEach((w,i)=>{const an=w.img&&ANC[w.img[0]],PL=PLANE[i];if(!an||!PL)return;for(const j in an){const v=w.s[j];CS[i][j].p=[0,1,2].map(k=>PL[k][0]*v[0]+PL[k][1]*v[1]+PL[k][2])}});
+let tPrev=performance.now(),lastSig='',avgMs=0,QL=1,imgReady=0;
+Object.values(IMG).forEach(im=>im.addEventListener('load',()=>imgReady++));
+function frame(t){const dt=Math.min(.05,(t-tPrev)/1000);tPrev=t;
+ if(fly){const k=Math.min(1,(t-fly.t0)/fly.ms),e=ease(k);for(const key of ['x','y','z'])tgt[key]=fly.from[key]+(fly.to[key]-fly.from[key])*e;if(fly.to.yaw!=null){dyaw=fly.from.yaw+(fly.to.yaw-fly.from.yaw)*e;dpit=fly.from.pitch+(fly.to.pitch-fly.from.pitch)*e}if(k>=1)fly=null}
+ if(!fly&&!!!document.querySelector('#bio.on,.ov.on')){
+  if(ZM>1.7){let bi=-1,bd=1e9;CS.forEach((S,j)=>{const c=[0,0,0];let n=0,sx=0,sy=0;S.forEach(st=>{if(project(st.p,c)){sx+=c[0];sy+=c[1];n++}});if(!n)return;const d=Math.hypot(sx/n-Wd/2,sy/n-Hd/2);if(d<bd){bd=d;bi=j}});
+   if(bi>=0&&bd<Math.min(Wd,Hd)*.28&&bi!==cur)focus(bi)}
+  if(cur!=null&&ZM<focusZ*.55)unfocus()}
+ if(!drag){if(Math.abs(vx)+Math.abs(vy)>.0005){dyaw+=vx*dt;dpit=Math.max(-1.35,Math.min(1.35,dpit+vy*dt));const f=Math.pow(.06,dt);vx*=f;vy*=f}
+  if(sv){scrollY=Math.max(0,Math.min(maxScroll(),scrollY+sv*dt));tgt.y=home.y+scrollY;sv*=Math.pow(.04,dt);if(Math.abs(sv)<1)sv=0}
+  }
+ if(!RM)spin+=dt;
+ ZM+=(zt-ZM)*Math.min(1,dt*8);F=F0*ZM;
+ // anche da fermo la telecamera respira: le stelle vicine si spostano più di quelle lontane
+ const bx=0,by=0;
+ const ox=0,oy=0;
+ const sw=dyaw,sp=-dpit;
+ const L=1-Math.pow(.001,dt);cam.x+=(tgt.x+ox-cam.x)*L;cam.y+=(tgt.y+oy-cam.y)*L;cam.z+=(tgt.z-cam.z)*L;cam.yaw+=(sw-cam.yaw)*L;cam.pitch+=(sp-cam.pitch)*L;
+ const sig=[cam.x,cam.y,cam.z,cam.yaw,cam.pitch,ZM].map(v=>v.toFixed(4)).join()+'|'+cur+'|'+hover+'|'+isN()+'|'+imA.map(v=>v.toFixed(2)).join()+'|'+Wd+'x'+Hd+'|'+imgReady;
+ if(sig===lastSig){requestAnimationFrame(frame);return}lastSig=sig;const t0=performance.now();
+ cx.clearRect(0,0,Wd,Hd);
+ const tw=t/1000;
+ const stp=QL>.7?1:QL>.45?2:3;for(let i=0;i<BG.length;i+=stp){const b=BG[i];if(!project(b,P))continue;if(P[0]<-4||P[0]>Wd+4||P[1]<-4||P[1]>Hd+4)continue;
+  const s=Math.min(2.8,b[3]*Math.sqrt(D0/P[2])*.95+.6);let a=Math.min(1,b[4]*Math.min(1,2600/P[2]+.5));cx.globalAlpha=a;cx.fillStyle=b[5];
+  if(s>2.2){cx.beginPath();cx.arc(P[0],P[1],s/2,0,6.283);cx.fill()}else cx.fillRect(P[0]-s/2,P[1]-s/2,s,s)}
+ // i disegni di Simone: compaiono quando entri nella costellazione
+ W.forEach((w,i)=>{if(!w.img)return;imA[i]+=((cur===i?1:0)-imA[i])*Math.min(1,dt*(cur===i?1.6:.55));if(imA[i]<.01)return;const im=IMG[w.img[0]],PL=PLANE[i];if(!im||!im.complete||!im.naturalWidth||!PL)return;
+  const [n,ix,iy,iw,ih]=w.img,N=10,G=[];for(let a=0;a<=N;a++){G.push([]);for(let b=0;b<=N;b++){const X=ix+iw*b/N,Y=iy+ih*a/N,o=[0,0,0];G[a].push(project([PL[0][0]*X+PL[0][1]*Y+PL[0][2],PL[1][0]*X+PL[1][1]*Y+PL[1][2],PL[2][0]*X+PL[2][1]*Y+PL[2][2]],o)?o:null)}}
+  cx.save();cx.globalAlpha=imA[i]*.85;if(isN()&&n!=='quadrante')cx.filter='brightness(0) invert(.88)';const sw=im.naturalWidth/N,sh=im.naturalHeight/N;
+  for(let a=0;a<N;a++)for(let b=0;b<N;b++){const A=G[a][b],B=G[a][b+1],C=G[a+1][b];if(!A||!B||!C||!G[a+1][b+1])continue;
+   if(Math.max(Math.abs(B[0]-A[0]),Math.abs(C[1]-A[1]),Math.abs(B[1]-A[1]),Math.abs(C[0]-A[0]))>Wd*1.5)continue;
+   cx.setTransform(dpr*(B[0]-A[0])/sw,dpr*(B[1]-A[1])/sw,dpr*(C[0]-A[0])/sh,dpr*(C[1]-A[1])/sh,dpr*A[0],dpr*A[1]);cx.drawImage(im,b*sw,a*sh,sw+.6,sh+.6,0,0,sw+.6,sh+.6)}
+  cx.restore()});
+ drawDeep();
+ const ac=isN()?'#62e39a':'#f0628f';
+ CS.forEach((S,i)=>{const w=W[i],dim=false,on=cur===i||hover===i;
+  const Pp=S.map(s=>{const o=[0,0,0];return project(s.p,o)?o:null});
+  if(!Pp.some(p=>p&&p[0]>-300&&p[0]<Wd+300&&p[1]>-300&&p[1]<Hd+300))return;
+  cx.globalAlpha=on?.85:.6;cx.strokeStyle='#fff';cx.lineWidth=1;cx.beginPath();
+  w.l.forEach(([a,b])=>{const A=Pp[a],B=Pp[b];if(!A||!B)return;cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1])});cx.stroke();
+  S.forEach((s,j)=>{const A=Pp[j];if(!A)return;const anc=w.img&&ANC[w.img[0]]&&(j in ANC[w.img[0]]);const r=Math.max(anc?3.2:.9,(s.main?4.2:1+s.m*.55)*D0/A[2]*(cur===i?1.25:1)*(anc?1.6:1));cx.globalAlpha=dim?.15:1;cx.fillStyle=s.main?ac:'#fff';cx.beginPath();cx.arc(A[0],A[1],Math.min(r,PH?(cur===i?6:4.5):(cur===i?9:7)),0,6.283);cx.fill()});
+  const m=Pp[w.main];if(m&&!dim&&cur!==i){cx.globalAlpha=1;cx.fillStyle='#fff';cx.font='600 '+(PH?13:14)+'px Helvetica Neue,Helvetica,Arial,sans-serif';cx.textBaseline='middle';cx.textAlign='left';cx.fillText(w.t,m[0]+11,m[1])}
+  if(cur===i){const Lb=LAB[i];cx.font='400 '+(PH?13:15)+'px Helvetica Neue,Helvetica,Arial,sans-serif';cx.textBaseline='middle';
+   for(const j in Lb){const A=Pp[j];if(!A)continue;const left=(w.lal||[]).includes(+j);cx.globalAlpha=1;cx.fillStyle='#fff';cx.textAlign=left?'right':'left';const tx=A[0]+(left?-10:10);cx.fillText(Lb[j].t,tx,A[1]);
+    if(Lb[j].u){const twd=cx.measureText(Lb[j].t).width;cx.fillRect(left?tx-twd:tx,A[1]+9,twd,1)}}cx.textAlign='left'}});
+ cx.globalAlpha=1;const ms=performance.now()-t0;avgMs=avgMs*.9+ms*.1;if(avgMs>22&&QL>.35)QL*=.8;else if(avgMs<9&&QL<1)QL=Math.min(1,QL*1.05);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+window.S3={enter:i=>enter(i),leave:()=>leave()};
+})();
+</script><svg id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"><rect class="bgr" x="-5000" y="-5000" width="11600" height="11000"/><defs><radialGradient id="sglowb"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset=".35" stop-color="#9fb8ff" stop-opacity=".18"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></radialGradient><linearGradient id="spk" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="sglow"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="#dfe8ff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="mwg"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".6" stop-color="#cfdcff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="sg" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><g id="dustp"><g id="dust"><g id="L0" class="lay"><g class="dr"></g></g><g id="L1" class="lay"><g class="dr"></g></g><g id="L2" class="lay"><g class="dr"></g></g></g></g><g id="cons"></g><g id="horizon"></g><line id="shoot" pathLength="1" stroke-dasharray=".35 1"/><line id="shoot2" class="shoot" pathLength="1" stroke-dasharray=".35 1"/><circle id="sat" r="1.1" fill="#fff" opacity="0"/><g id="ripples"></g></svg><div id="torch"></div><canvas id="magic"></canvas><div id="intro"><div id="dusk"></div><div id="bluetop"></div><div id="words"><b></b><b>multidisciplinary</b><b>creative</b><b>producer</b><b>laurence who</b><b></b></div><p id="tap" data-t="tap"></p></div>
 <h1 id="name" title="bio">laurence<br>who</h1><a id="art" href="https://www.instagram.com/sime1art/" target="_blank" rel="noopener"><span data-t="art">disegni di</span> Simone Pinna</a><span id="mus"><span data-t="mus">musica:</span> <i id="musn">Dreams Are Forever</i></span>
 <nav><div id="qb"><input id="q" autocomplete="off"><button id="music" class="wait" aria-label="musica">♪</button></div>
 <div class="tabs"><a data-k="bio" data-bg="#2440d8" data-n="#05060b"></a><a data-k="opere" data-bg="#1d2f9e" data-n="#060a1e"></a><a data-k="portfolio" data-bg="#2a52e8" data-n="#0a0f2c"></a><a data-k="video" data-bg="#b1305e" data-n="#1e0711"></a><a data-k="contatti" data-bg="#16191b" data-n="#000000"></a><button id="sbtn" type="button"><span data-t="cerca"></span></button></div><button id="sx" type="button" aria-label="chiudi la ricerca">×</button></nav><div id="shade"></div>
@@ -233,7 +436,7 @@ body.in #back,body.in #info{opacity:1;pointer-events:auto}
 <button id="back"></button>
 <div id="info"><div id="nav2"><button id="pv" aria-label="costellazione precedente">‹</button><button id="nx" aria-label="costellazione successiva">›</button></div><a id="dl" href="#"><h2></h2></a><p></p><a id="down" href="#"></a></div>
 <div id="scale"><div></div><span id="sc"></span></div>
-<div id="bio"><button class="x">×</button><div class="w"><h2>laurence who</h2><p class="k"><em id="pos"></em>/ˈlɒrəns huː/</p><ol><li id="b1"></li><li id="b2"></li></ol><img class="sig" src="img/firma.webp" alt="firma"><h3 id="tlh"></h3><dl id="tl"></dl></div></div>
+<div id="bio"><button class="x">×</button><div class="g"><div class="w"><h2>laurence who</h2><p class="k"><em id="pos"></em>/ˈlɒrəns huː/</p><ol><li id="b1"></li><li id="b2"></li></ol><a class="cvl" id="bcv" target="_blank" rel="noopener" href="cv/laurence-who-cv-it.pdf">scarica il CV</a><br><img class="sig" src="img/firma.webp" alt="firma"><h3 id="tlh" hidden></h3><dl id="tl" hidden></dl></div><div class="cell sky"><img src="i3/fogne.webp" alt="Pascoli nel cielo visti dalle Fogne" loading="lazy"></div><div class="river"><div class="cell fiume"><img src="i3/fiume.webp" alt="Il fiume che esce dalla diga" loading="lazy"></div><div class="cell pascoli"><img src="i3/pascoli.webp" alt="I Pascoli nel cielo visti dall'alto" loading="lazy"></div></div></div></div>
 <audio id="a" preload="none" data-st="0"></audio><script>if(/rafpoly=1/.test(location.search))window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16);if(new URLSearchParams(location.search).get("brano")=="waking"){document.getElementById("a").src="img/waking.mp3";document.getElementById("a").dataset.st="0"}</script>
 <script>
 {
@@ -329,10 +532,10 @@ function setVB(v){vb=v;sky.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' 
 function fly(to,ms=1200){const from=vb.slice(),t0=performance.now();const step=t=>{let p=Math.min(1,(t-t0)/ms);p=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
  setVB(from.map((f,i)=>f+(to[i]-f)*p));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 const box=i=>{const a=innerHeight/innerWidth,b=W[i].bx,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2+(PH?b[3]*.25:0),wid=Math.max(b[2]*(PH?1.25:1.9),b[3]*(PH?1.6:1.9)/a,PH?280:420);return [cx-wid*(PH?.5:.66),cy-wid*a/2,wid,wid*a]};
-function show(i){cur=C[i];document.body.classList.add('in');fitSky();proj(i);document.body.classList.remove('atlas');C.forEach(x=>{x.classList.toggle('dim',x!==cur);x.classList.toggle('zoom',x===cur)});document.body.classList.add('in');
+function show(i,q3){if(!q3&&window.S3)S3.enter(i);cur=C[i];document.body.classList.add('in');fitSky();proj(i);document.body.classList.remove('atlas');C.forEach(x=>{x.classList.toggle('dim',x!==cur);x.classList.toggle('zoom',x===cur)});document.body.classList.add('in');
  $('info').querySelector('h2').textContent=W[i].t;$('info').querySelector('p').textContent=W[i].d[L=='it'?0:1]}
 function enter(i){show(i);fly(box(i));note(D[i]);setTimeout(()=>note(D[i+2]),180)}
-function leave(){document.body.scrollTop=0;cur=null;C.forEach(x=>x.classList.remove('dim','zoom'));document.body.classList.remove('in');fitSky();fly(HOME)}
+function leave(q3){if(!q3&&window.S3)S3.leave();document.body.scrollTop=0;cur=null;C.forEach(x=>x.classList.remove('dim','zoom'));document.body.classList.remove('in');fitSky();fly(HOME)}
 function proj(i){const w=W[i],P=$('proj');P.scrollTop=0;P.querySelector('h2').textContent=w.t;P.querySelector('.d').innerHTML=w.def?`<ol class="df">${w.def[L=='it'?0:1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:esc(w.d[L=='it'?0:1]);
  P.querySelector('.ppl').innerHTML=w.p.map(t=>Array.isArray(t)?`<a href="${esc(t[1])}" target="_blank" rel="noopener">${esc(t[0])}</a>`:`<span>${esc(t)}</span>`).join('');
  const dl=w.pg[L]?L:'en',G=w.pg[dl];P.classList.toggle('hasdoc',!!G);$('doc').innerHTML=G?`<a class="dlf" href="https://laurencewho.com/dossiers/${w.dos}-${dl}.pdf" target="_blank" rel="noopener">${T[L].dos}</a>`+G.c.map((c,k)=>`<section class="pg"><img width="1240" height="1754" ${k<2?'':'loading="lazy" '}decoding="async" src="dos/${w.dos}-${dl}-${k+1}.webp" alt="dossier ${k+1}"></section>`).join(''):'';
@@ -341,7 +544,7 @@ const down=e=>{e.preventDefault();if(cur){const B0=document.body,y0=B0.scrollTop
 $('ct').querySelector('.x').onclick=()=>$('ct').classList.remove('on');
 C.forEach((g,i)=>{g.addEventListener('mouseenter',()=>{if(!cur)note(D[i%D.length])});
  g.addEventListener('click',e=>{if(cur===g){if(e.target.closest('.satg'))note(D[(i+3)%D.length]);return}e.preventDefault();enter(i)})});
-$('back').onclick=leave;addEventListener('keydown',e=>{if(e.key==='Escape'){['bio','pf','ct','vd'].forEach(k=>$(k).classList.remove('on'));leave()}});
+$('back').onclick=()=>leave();window.L2={enter,leave,show};addEventListener('keydown',e=>{if(e.key==='Escape'){['bio','pf','ct','vd'].forEach(k=>$(k).classList.remove('on'));leave()}});
 const bioOpen=()=>{$('bio').classList.add('on');note(D[0]);setTimeout(()=>note(D[4]),200)};
 $('name').onclick=bioOpen;$('bio').querySelector('.x').onclick=()=>$('bio').classList.remove('on');
 document.querySelectorAll('nav a').forEach((a,i)=>{a.onmouseenter=()=>{document.body.style.setProperty('--bg',document.body.classList.contains('night')?a.dataset.n:a.dataset.bg);note(D[i*2])};
@@ -541,4 +744,9 @@ if(q.get('test'))setTimeout(async()=>{window.requestAnimationFrame=f=>setTimeout
  }catch(e){r.push('ERR '+e.message)}document.title='TEST '+r.join(' | ')},1500);
 if(q.get('y'))setTimeout(()=>{document.body.scrollTop=+q.get('y')*innerHeight},2500);
 }
-</script></body></html>
+</script><script>(()=>{const B=document.getElementById('bio'),PH=document.body.classList.contains('phone');
+function fit(){const w=B.querySelector('.w'),cv=document.getElementById('cvb'),bc=document.getElementById('bcv');if(cv&&bc){bc.textContent=cv.textContent||'scarica il CV';bc.href=cv.href}
+ if(PH){w.querySelector('ol').style.fontSize='';const rv=B.querySelector('.river'),pc=B.querySelector('.pascoli');rv.scrollLeft=0;rv.scrollLeft=pc.getBoundingClientRect().left-rv.getBoundingClientRect().left-innerWidth*.06;return}
+ const cs=B.querySelector('.sky').getBoundingClientRect().height,lim=cs*(1+.12+.530-.04);const t=w.querySelector('ol');let lo=10,hi=60;for(let k=0;k<16;k++){const m=(lo+hi)/2;t.style.fontSize=m+'px';if(w.scrollHeight>lim)hi=m;else lo=m}t.style.fontSize=lo+'px'}
+new MutationObserver(()=>{if(B.classList.contains('on'))requestAnimationFrame(fit)}).observe(B,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',()=>{if(B.classList.contains('on'))fit()});document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(B.classList.contains('on'))fit()},50)))})()</script></body></html>
