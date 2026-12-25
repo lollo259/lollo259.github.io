@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2440d8">
+<title>Laurence Who · albero di famiglia</title>
+<meta name="claude:search" content="Un cielo stellato in 3D su fondo blu con un albero genealogico a forma di Yggdrasil, l'albero del mondo: ogni stella è una persona, al centro la pupilla, le linee di discendenza sono fibre a puntini avvolte da gas colorato. Si trascina per girare la cupola, si zooma per leggere i nomi e si tocca una stella per vederne la scheda. Somiglia a un planetario o a una mappa delle costellazioni.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#2440d8;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+body{--ac:#f0628f}
+body.night{background:#05060b;--ac:#62e39a}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#c.hand{cursor:pointer}canvas#c.grabbing{cursor:grabbing}
+h1{position:fixed;left:6vw;top:7vh;font-size:clamp(44px,7.5vw,128px);line-height:.9;color:var(--ac);font-weight:700;letter-spacing:-.03em;transition:opacity .6s;cursor:pointer;user-select:none}
+#info{position:fixed;left:6vw;bottom:8vh;max-width:40ch;opacity:0;transition:opacity .6s;pointer-events:none}
+#info h2{font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.02em;color:var(--ac)}
+#info p{font-size:17px;margin-top:12px;line-height:1.45}
+body.in #info{opacity:1}body.in h1{opacity:0;pointer-events:none}
+#back{position:fixed;left:6vw;top:6vh;background:none;border:0;color:#fff;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s;padding:10px 0}
+body.in #back{opacity:1;pointer-events:auto}
+#top{position:fixed;right:5vw;top:6vh;display:flex;gap:22px;align-items:center;z-index:12}
+#links{background:none;border:0;color:#fff;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;padding:10px 0}#links[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+#all{background:none;border:0;color:#fff;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;padding:10px 0}
+#night{width:34px;height:34px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+#night svg{width:22px;height:22px;display:block}
+#night .sun{display:none}body.night #night .sun{display:block}body.night #night .moon{display:none}
+body.phone h1{left:0;right:0;text-align:center;font-size:46px;top:calc(env(safe-area-inset-top) + 4.5vh + 44px)}
+body.phone #top{left:0;right:0;justify-content:center;top:calc(env(safe-area-inset-top) + 4.5vh)}
+body.phone #info{left:6vw;right:6vw;max-width:none;text-align:center;bottom:calc(env(safe-area-inset-bottom) + 5vh)}
+body.phone #back{left:4vw;top:calc(env(safe-area-inset-top) + 3.5vh)}
+body.phone.in #top{opacity:0;pointer-events:none}
+#bio{position:fixed;inset:0;background:#2440d8;z-index:10;display:grid;grid-template-columns:var(--cs) var(--cs);grid-template-rows:var(--cs) var(--cs);justify-content:center;--cs:min(44vw,86vh);gap:0;padding:10vh 0 8vh;opacity:0;pointer-events:none;transition:opacity .6s;overflow:auto}
+body.night #bio{background:#05060b}
+body.bio #bio{opacity:1;pointer-events:auto}
+#bio .cv{font-size:17px;width:var(--cs);padding:0 3vw 0 2vw;align-self:start;grid-column:1;grid-row:1/3;position:relative;z-index:1}#bio .sky{grid-column:2;grid-row:1}#bio .sky img{width:100%;height:100%;display:block}#bio .fiume{grid-column:1;grid-row:2}#bio .pascoli{grid-column:2;grid-row:2}#bio .cell{width:var(--cs);height:var(--cs);position:relative}#bio .river{display:contents}body.phone #bio .river{display:flex;height:var(--cs);min-height:var(--cs)}body.phone #bio .cv{grid-row:auto}body.phone #bio .sky{grid-column:1;grid-row:auto}#bio .fiume img{position:absolute;left:0;top:57.76%;width:100%}#bio .pascoli img{width:100%;height:100%;display:block}
+#bio .cv h2{font-size:3.6em;line-height:.9;letter-spacing:-.03em;color:var(--ac)}
+#bio .cv .ph{font-size:.85em;opacity:.75;margin:14px 0 26px}
+#bio .cv ol{list-style:none;counter-reset:d}
+#bio .cv li{counter-increment:d;display:grid;grid-template-columns:2.2em 1fr;font-size:1em;line-height:1.5;margin-bottom:1.1em}
+#bio .cv li::before{content:counter(d) '.';font-weight:700;color:var(--ac)}
+#bio .cv a.dl{display:inline-block;margin:0 0 26px;color:#fff;font-weight:700;font-size:1em;border-bottom:2px solid var(--ac);text-decoration:none;padding-bottom:2px}
+
+#bio canvas{display:block;width:88%;height:88%;margin:6%}
+#bx{position:fixed;left:6vw;top:5vh;z-index:11;background:none;border:0;color:#fff;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;padding:10px 0;opacity:0;pointer-events:none}
+body.bio #bx{opacity:1;pointer-events:auto}body.bio #bx{background:#2440d8;padding:10px 14px;margin-left:-14px}body.night.bio #bx{background:#05060b}
+body.phone #bio{grid-template-columns:1fr;grid-template-rows:none;--cs:92vw;padding:calc(env(safe-area-inset-top) + 11vh) 0 8vh;text-align:center;justify-items:center}body.phone #bio .cv{padding:0 0 4vh}body.phone #bio .river{grid-column:1;width:100vw;overflow-x:auto;padding:0 4vw;scrollbar-width:none}body.phone #bio .river .cell{flex:none}
+body.phone #bio .cv li{text-align:left}
+
+body.phone #bx{left:4vw;top:calc(env(safe-area-inset-top) + 3.5vh)}
+body.phone.bio #top{opacity:0;pointer-events:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<h1 id="who" title="torna al cielo">laurence<br>who</h1>
+<button id="back">il cielo</button>
+<div id="top"><button id="links" aria-pressed="true">rami</button><button id="all">l'albero intero</button><button id="night" aria-label="notte"><svg class="moon" viewBox="0 0 24 24"><path fill="#fff" d="M15.2 2.2a9.8 9.8 0 1 0 6.6 16.9A8.3 8.3 0 0 1 15.2 2.2z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.2" fill="#62e39a"/><path stroke="#62e39a" stroke-width="2.2" stroke-linecap="round" d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg></button></div>
+<div id="info"><h2></h2><p></p></div>
+<div id="bio"><div class="cv"><h2>laurence who</h2><div class="ph">/ˈlɒr.əns huː/ · sostantivo</div><ol id="defs"></ol><a class="dl" href="https://laurencewho.com/cielo/cv/laurence-who-cv-it.pdf" target="_blank" rel="noopener">scarica il CV</a></div>
+<div class="cell sky"><img src="img/fogne.webp" alt="Pascoli nel cielo visti dalle Fogne" loading="lazy"></div><div class="river"><div class="cell fiume"><img src="img/fiume.webp" alt="Il fiume che esce dalla diga" loading="lazy"></div><div class="cell pascoli"><img src="img/pascoli.webp" alt="I Pascoli nel cielo visti dall'alto" loading="lazy"></div></div></div>
+<button id="bx">il cielo</button>
+<script src="stelle.js?v=5"></script>
+<script>
+if(/rafpoly=1/.test(location.search))window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16);
+const W=[{"t":"…a lapide ad astra","d":["per pianoforte, contrabbasso, arpa, danzatrice e scultura","for piano, double bass, harp, dancer and sculpture"],"p":["Stefano Sciascia","Lorenzo Flori","Milica Horvat","Marta Chiusso","Andrew Quinn"],"s":[[713.6,58.7,2.4],[726.0,56.8,2.9],[698.7,97.8,3.4],[742.2,95.3,2.4],[702.4,221.1,2.9],[740.3,221.1,3.4],[682.5,297.8,2.4],[765.2,299.7,2.9],[722.9,320.8,0.6],[824.8,216.5,2.4],[635.3,323.6,2.9],[778.2,256.8,3.4]],"l":[[0,2],[2,4],[4,6],[6,8],[8,7],[7,5],[5,3],[3,1],[0,1],[9,11],[11,7],[6,10]],"main":8,"lal":[9],"img":["water",610.5,42.5,241.0,301.0]},{"t":"Rapsodia in Viola","d":["per viola e fiori","for viola and flowers"],"p":["Duo Morpheus","Milena Petković"],"s":[[1022.1,133.5,0.03],[975.7,158.5,4.34],[1003.6,103.7,4.59],[934.2,282.3,3.52],[918.3,173.5,4.22],[868.9,277.6,3.25]],"l":[[1,2],[1,0],[1,4],[1,3],[2,0],[5,3]],"main":0},{"t":"Freeland","d":["installazione per violino, violoncello, pianoforte e pittura","installation for violin, cello, piano and painting"],"p":["Tijana Drinić","Emanuele F. Ruzzier"],"s":[[1178.7,167.5,1.25],[1218.2,213.9,2.23],[1179.6,271.0,2.48],[1264.1,150.8,2.86],[1263.5,245.0,3.89],[1110.9,306.9,3.21],[1256.1,79.1,3.76]],"l":[[5,2],[2,1],[1,3],[1,0],[1,4],[3,6]],"main":0},{"t":"Modern Times","d":["per due pianoforti","for two pianos"],"p":["Duo En Blanc Et Noir","Matteo Di Bella"],"s":[[629.0,414.6,1.16],[675.9,367.4,1.58],[663.1,471.0,4.06],[727.7,423.1,4.41],[679.1,533.7,3.5],[778.0,516.7,3.06],[645.4,630.6,3.58]],"l":[[5,3],[3,1],[1,0],[0,2],[2,4],[4,6]],"main":0},{"t":"Asombros","d":["concerto per mago ed ensemble","concerto for magician and ensemble"],"p":[["Diego Allegri","https://www.instagram.com/diegoallegri/"],"Nicolò Tosin","Isacco Lenhardt","Gabinete radiofónico de ilusiones","Trio Ives","Duo Morpheus"],"s":[[869.2,891.6,0.18],[847.6,854.2,3.35],[825.7,837.3,2.25],[826.7,782.3,1.64],[808.8,838.2,1.69],[765.5,795.1,0.45],[812.5,770.9,3.39],[901.1,754.5,4.64],[798.8,861.5,1.74],[747.9,778.6,4.12],[876.5,718.4,4.06]],"l":[[9,5],[5,6],[5,8],[3,7],[3,2],[3,6],[7,10],[0,1],[1,2],[2,4],[8,4]],"main":0},{"t":"Be Water","d":["cortometraggio per illustratore, pianoforte, voce barocca e narratore","short film for illustrator, piano, baroque voice and narrator"],"p":[["Simone Pinna","https://www.instagram.com/sime1art/"],"Evita Bertolini","Isacco Lenhardt"],"s":[[903.3,432.3,2.4],[1043.9,433.2,2.9],[929.6,474.7,3.4],[1017.6,477.2,2.4],[978.7,465.4,0.6],[897.4,513.7,3.4],[1047.3,511.1,2.4],[936.3,508.6,2.9],[974.4,544.1,3.4],[967.7,556.8,2.4]],"l":[[0,2],[2,4],[4,3],[3,1],[0,5],[5,7],[7,2],[1,6],[6,8],[7,8],[8,9]],"main":4,"img":["mare",852.5,425.6,241.0,146.9]},{"t":"Il Quadrante delle emozioni","d":["libro d’arte","art book"],"p":[["Simone Pinna","https://www.instagram.com/sime1art/"],["leggi il libro","https://laurencewho.com/square/"]],"s":[[1190.9,396.9,0.6],[1206.4,420.7,2.9],[1232.2,412.9,3.4],[1246.9,426.7,2.4],[1289.9,462.0,2.9],[1141.0,446.5,3.4],[1125.5,468.9,2.4],[1146.1,498.1,2.9],[1131.5,502.6,3.4],[1305.4,501.6,2.4],[1250.3,501.6,2.9],[1168.5,517.9,3.4],[1280.4,548.1,2.4],[1240.8,567.9,2.9]],"l":[[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[7,8],[7,9],[2,10],[10,12],[12,13],[13,11],[11,7]],"main":0,"img":["quadrante",1094.5,350.1,241.0,297.9]},{"t":"The Planets","d":["per due pianoforti e video","for two pianos and video"],"p":["Duo En Blanc Et Noir","Lorenzo Bosich","Andrew Quinn"],"s":[[1047.3,787.4,1.06],[1038.9,790.3,2.82],[1088.6,783.1,2.9],[989.9,862.9,2.29],[1129.3,732.8,2.29],[1008.3,926.2,3],[1108.1,683.8,2.56],[1143.1,756.1,2.89]],"l":[[7,4],[4,6],[4,2],[2,0],[0,1],[1,3],[3,5]],"main":0}],BIO={"it": ["Un’identità nata e costruita dalla moltitudine di persone che formano l’artista, dagli archivi di migliaia di antenati alle stelle del presente che illuminano il futuro. Artista eclettico e discepolo delle mani, vede l’Arte come l’espressione di un’unica architettura delle emozioni. Per questo crea progetti che contengono più forme d’arte, concepite come modi diversi di esprimere le stesse emozioni.", "Laurence Who è un artista, autore di Asombros (un concerto per mago ed ensemble, creato in collaborazione con gli illusionisti Diego Allegri e Nicolò Tosin) e della saga Il Grande Silenzio (creata in collaborazione con più di cinquanta artisti, tra cui l’artista multimediale Andrew Quinn, l’architetto Alfonso Firmani, lo scultore Calogero Condello e molti altri). Ha scritto musica per Luca Trabucco, Stefano Sciascia, Duo LaRoi, Duo En Blanc Et Noir, Trio Ives, Duo Morpheus e molti altri, tra cui i cortometraggi Crisalide e Invisibili di Valentina Ercolini. Scrive musica da camera politonale, opere post-minimaliste, canzoni, produzioni hip-hop e lo-fi, musica elettroacustica, improvvisazioni, composizioni ibride ed esercizi di arte concettuale. In passato ha scritto notizie e approfondimenti sul wrestling professionistico. Si è diplomato con il massimo dei voti, la lode e la menzione d’onore sia in Pianoforte sia in Musica da Camera, ed è stato riconosciuto tra i Giovani di Pregio del Comune di Udine. Esegue principalmente musica “libera” (musica americana e repertorio di nicchia), utilizzando in particolare la scultura Marilyn dal catalogo dello scultore Franco Maschio per eseguire la Concord Sonata di Charles Ives e il suo brano per trio Somewhere In My Heart, anche se il suo brano simbolo è la Rhapsody in Blue di George Gershwin. Lorenzo Ritacco ha iniziato a studiare pianoforte nel 2006 con Federica Repini alla Fondazione Bon. Il suo braccio destro non si distende completamente ed è ruotato verso l’interno, un dettaglio che in seguito avrebbe avuto il suo peso. Nel 2011 è entrato al Conservatorio di Udine, dove ha proseguito gli studi con Fabiana Barbini dal 2012 e con Massimiliano Ferrati dal 2013. Nel 2015 si è iscritto al Liceo Artistico “G. Sello” e l’anno seguente ha iniziato a seguire il wrestling professionistico, di cui presto avrebbe scritto notizie e approfondimenti. Nel 2017 ha completato il corso di base a Udine e vi ha iniziato il triennio con Luca Trabucco, mentre al liceo iniziava l’indirizzo Architettura e ambiente. Nel 2018 è stato nominato tra i Giovani di Pregio del Comune di Udine e ha scritto le prime bozze di quello che sarebbe diventato Il Grande Silenzio; nel 2019 ha iniziato a scrivere quello che sarebbe diventato Asombros. Nel 2020 si è diplomato al liceo con un progetto finale intitolato T.O.E. Museum (Theory of Everything Museum) e, all’ultimo anno del triennio, ha lasciato Udine per seguire Trabucco al Conservatorio di Trieste, dove nel 2021 lo ha concluso con il massimo dei voti e un programma di diploma interamente dedicato a Gershwin, tra cui due valzer in do e la Rhapsody in Blue. Nel 2022 si è iscritto al corso di Musica da Camera al Conservatorio di Trieste. Nel 2023 ha scritto il primo vero capitolo de Il Grande Silenzio e, nonostante un infortunio al braccio e alla mano destra, il 13 luglio si è diplomato al Biennio di Pianoforte con il massimo dei voti e la menzione d’onore; nella seconda metà dell’anno ha iniziato un corso di pianoforte contemporaneo a Pinerolo con Emanuele Arciuli. Nel 2024, con il Duo En Blanc Et Noir, ha vinto il primo premio e il premio della critica al Premio Argento, oltre al Premio Lilian Caraian. L’11 settembre ha debuttato con il suo trio all’Auditorium Rai FVG di Trieste; l’infortunio si è ripresentato la mattina seguente e, dopo un secondo concerto con il trio il 14 settembre, ha smesso del tutto di suonare e si è allontanato dal conservatorio per circa un anno. Nel 2025 ha vinto il premio assoluto platino al concorso WTPA Finland con il Duo En Blanc Et Noir, ad agosto ha pubblicato il suo primo libro, Figli del Silenzio, e nella seconda metà dell’anno ha concepito l’identità Laurence Who. Nel marzo 2026 si è diplomato in Musica da Camera con il massimo dei voti e la menzione d’onore, ha fondato ufficialmente Laurence Who e ha riunito un ampio insieme di progetti maturati nel tempo (opere da concerto, collaborazioni cameristiche, un libro d’arte e un film sperimentale dal vivo) in un unico corpus di lavoro attivo."], "en": ["An identity born and built from the multitude of people who form the artist, from the records of thousands of ancestors to the stars of the present that illuminate the future. An eclectic artist and disciple of the hands, he sees Art as the expression of a single architecture of emotions. Consequently, he creates projects that contain multiple forms of art, conceived as different ways of expressing the same emotions.", "Laurence Who is an artist, author of Asombros (a concerto for magician and ensemble, created in collaboration with illusionists Diego Allegri and Nicolò Tosin) and of the saga The Great Silence (created in collaboration with more than fifty artists, including multimedia artist Andrew Quinn, architect Alfonso Firmani, sculptor Calogero Condello, and many others). He has written music for Luca Trabucco, Stefano Sciascia, Duo LaRoi, Duo En Blanc Et Noir, Trio Ives, Duo Morpheus, and many others, including the short films Crisalide and Invisibili by Valentina Ercolini. He writes polytonal chamber music, post-minimalist operas, songs, hip-hop and lo-fi productions, electroacoustic music, improvisations, hybrid compositions, and conceptual art exercises. In the past, he wrote news reports and in-depth articles about professional wrestling. He graduated with the highest marks, honours, and an honorary mention in both Piano and Chamber Music, and was recognised among the Young People of Distinction of the Municipality of Udine. He mainly performs “free” music (American music and niche repertoire), using in particular the sculpture Marilyn from the catalogue of sculptor Franco Maschio to perform Charles Ives’s Concord Sonata and his own trio piece Somewhere In My Heart, although his signature piece is George Gershwin’s Rhapsody in Blue. Lorenzo Ritacco began studying piano in 2006 with Federica Repini at the Fondazione Bon. His right arm cannot fully extend and turns inward, a detail that would later matter. In 2011 he entered the Conservatorio di Udine, where he continued his studies with Fabiana Barbini from 2012 and with Massimiliano Ferrati from 2013. In 2015 he enrolled at the Liceo Artistico “G. Sello”, and the following year he began following professional wrestling, which he would soon cover in news reports and features. In 2017 he completed his core studies in Udine and began the triennio there with Luca Trabucco, while starting the Architettura e ambiente section of the liceo. In 2018 he was named among the Giovani di Pregio of the Comune di Udine and wrote the first drafts of what would become The Great Silence; in 2019 he began writing what would become Asombros. In 2020 he finished high school with a final project titled T.O.E. Museum (Theory of Everything Museum) and, in the final year of the triennio, left Udine to follow Trabucco to the Conservatorio di Trieste, where he completed it in 2021 with top marks and a graduation programme devoted entirely to Gershwin, including two waltzes in C and Rhapsody in Blue. In 2022 he enrolled in the Chamber Music degree at the Conservatorio di Trieste. In 2023 he wrote the first actual chapter of The Great Silence and, despite an injury to his right arm and hand, graduated from the Biennio in Pianoforte on 13 July with top marks and honourable mention; in the second half of the year he began a course in contemporary piano in Pinerolo with Emanuele Arciuli. In 2024, with Duo En Blanc Et Noir, he won first prize and the critics’ prize at the Premio Argento, as well as the Premio Lilian Caraian. On 11 September he made his debut with his trio at the Auditorium Rai FVG in Trieste; the injury returned the next morning, and after a second concert with the trio on 14 September he stopped playing entirely and stepped away from the conservatory for about a year. In 2025 he won the absolute platinum prize at the WTPA Finland competition with Duo En Blanc Et Noir, published his first book, Children of Silence, in August, and in the second half of the year conceived the Laurence Who identity. In March 2026 he graduated in Chamber Music with top marks and honourable mention, formally established Laurence Who, and brought together a wide group of long-developing projects (concert works, chamber collaborations, an art book and a live experimental film) into a single active body of work."]};
+const $=id=>document.getElementById(id),cv=$('c'),cx=cv.getContext('2d');
+const PH=matchMedia('(max-width:760px)').matches;if(PH)document.body.classList.add('phone');
+const q=new URLSearchParams(location.search);
+if(q.get('night'))document.body.classList.add('night');
+const isN=()=>document.body.classList.contains('night');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
+const IMG={};W.forEach(w=>{if(w.img&&!IMG[w.img[0]]){const im=new Image();im.src='img/'+w.img[0]+'.webp';IMG[w.img[0]]=im}});
+// Il cielo è una sfera intorno a te. Le costellazioni stanno tutte nell'emisfero davanti:
+// ogni stella è sul raggio che dalla telecamera passa per il suo punto del disegno, a una distanza sua.
+// L'emisfero dietro è ancora da completare: solo stelle e Via Lattea.
+const D0=1000,VW=1600,VH=1000;
+// ogni costellazione ha il suo posto nel cielo (azimut, altezza in gradi), lontane come in un cielo vero:
+// davanti ne vedi una o due, le altre le trovi girando la cupola
+const POS=[[0,6],[-62,-28],[60,-32],[-66,40],[62,38],[-102,2],[102,-4],[4,-64]];
+const DIRS=W.map((w,i)=>{const [az,al]=POS[i%POS.length].map(v=>v*Math.PI/180),f=[Math.sin(az)*Math.cos(al),-Math.sin(al),Math.cos(az)*Math.cos(al)],r=[Math.cos(az),0,-Math.sin(az)],dn=[f[1]*r[2]-f[2]*r[1],f[2]*r[0]-f[0]*r[2],f[0]*r[1]-f[1]*r[0]];return {az,al,f,r,dn}});
+const SC=1.25;
+const CS=W.map((w,i)=>{const S=w.s,xs=S.map(v=>v[0]),ys=S.map(v=>v[1]),cxw=(Math.min(...xs)+Math.max(...xs))/2,cyw=(Math.min(...ys)+Math.max(...ys))/2,B=DIRS[i];
+ return S.map((v,j)=>{const d=D0*(0.86+rnd()*0.3),lx=(v[0]-cxw)*SC/D0,ly=(v[1]-cyw)*SC/D0;
+  return {p:[0,1,2].map(k=>(B.f[k]+B.r[k]*lx+B.dn[k]*ly)*d),m:v[2],main:j===w.main}})});
+const TC=['#cfdcff','#e4ecff','#ffffff','#ffffff','#fff4e0','#ffe2bf','#ffd0a8'];
+const C0=[0,0,0];
+const BG=[];const sph=()=>{const z=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-z*z);return [r*Math.cos(a),r*Math.sin(a),z]};
+const LOW=PH||matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&innerWidth<1400);
+const NB=PH?16000:26000;
+for(let i=0;i<NB;i++){const u=sph(),R=1600+Math.pow(rnd(),.6)*12000,mag=6.5-Math.pow(rnd(),3.4)*6;
+ BG.push([C0[0]+u[0]*R,C0[1]+u[1]*R,C0[2]+u[2]*R,Math.pow(10,-.2*(mag-4)),Math.min(.85,Math.pow(10,-.4*(mag-5))*.5+.14),TC[Math.floor(rnd()*TC.length)],rnd()*6.28])}
+// Via Lattea: un cerchio massimo che davanti ha la stessa inclinazione del sito
+const MWang=.42,MF=[0,0,1],MD=[Math.cos(MWang),Math.sin(MWang),0],MN=[MF[1]*MD[2]-MF[2]*MD[1],MF[2]*MD[0]-MF[0]*MD[2],MF[0]*MD[1]-MF[1]*MD[0]];
+const mwDir=(t,o)=>{const c=Math.cos(t),s=Math.sin(t),v=[c*MF[0]+s*MD[0]+o*MN[0],c*MF[1]+s*MD[1]+o*MN[1],c*MF[2]+s*MD[2]+o*MN[2]],L=Math.hypot(v[0],v[1],v[2]);return [v[0]/L,v[1]/L,v[2]/L]};
+const MW=[];{const CL=[];for(let k=0;k<70;k++)CL.push([rnd()*6.283,gauss()*.05,.03+rnd()*.1,.4+rnd()*1.6]);
+ const LN=[];for(let k=0;k<11;k++)LN.push([rnd()*6.283,gauss()*.02,.12+rnd()*.25,.006+rnd()*.015]);
+ const tw=CL.reduce((a,c)=>a+c[3],0),N=PH?16000:20000;
+ for(let k=0;k<N;k++){let t,o;if(rnd()<.62){let r=rnd()*tw,c=CL[0];for(const qq of CL){r-=qq[3];if(r<=0){c=qq;break}}t=c[0]+gauss()*c[2];o=c[1]+gauss()*c[2]*.55}else{t=rnd()*6.283;o=gauss()*.15*(1+.4*Math.sin(t*6))}
+  if(LN.some(l=>{const dt=Math.abs(((t-l[0])%6.283+9.425)%6.283-3.1415);return dt<l[2]&&Math.abs(o-l[1])<l[3]&&rnd()<.88}))continue;
+  const u=mwDir(t,o),R=2600+rnd()*5000,m=Math.pow(rnd(),2);MW.push([t,o]);BG.push([C0[0]+u[0]*R,C0[1]+u[1]*R,C0[2]+u[2]*R,.55+m*.9,.3+m*.55,'#eef2ff',0])}}
+// deep field: livelli sempre più fini di stelle e galassie, generati sulla sfera a celle; più zoomi, più livelli compaiono
+// ---- Yggdrasil: tu sei il tronco; la chioma sono i tuoi antenati, le radici le tue opere e ispirazioni ----
+// il tronco sta davanti alla vista d'apertura; la chioma si allarga sopra di te, le radici corrono sotto, verso il cielo delle opere
+const X0=0,Z0=-2600,YB=900,YC=-1400,RC=3900,HC=4000,YGB=[X0,YB,Z0],YGC=[X0,YC,Z0],NC=YGC;
+const fh=(i,k)=>{let h=(i*374761393+k*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296};
+const PUP=.13;
+// ---- la chioma in 3D: ogni antenato riceve una porzione di cielo sopra il tronco e la divide tra i suoi due genitori ----
+// così i rami si aprono in tutte le direzioni, come una chioma tonda; più generazioni, più lontano dal tronco
+const FP=(()=>{const n=FAM.s.length,P=new Array(n),YP={};FAM.l.forEach(([a,b])=>{(YP[b]=YP[b]||[]).push(a)});
+ const sz=new Float64Array(n).fill(-1),vis=new Uint8Array(n),S=i=>{if(sz[i]>=0)return sz[i];if(vis[i])return 1;vis[i]=1;let s=1;for(const p of YP[i]||[])s+=S(p);return sz[i]=Math.min(s,1e9)};
+ const TMX=1.4,cT=1-Math.cos(TMX),rad=(s,i)=>{const g=Math.max(0,s[6]),f0=g<=3?Math.max(.012,g*.05):Math.max(.16,Math.pow(s[10],1.2));return RC*(.1+.9*Math.min(1,f0))*(1+(fh(i,2)-.5)*.08)};
+ // il quadrato delle porzioni viene steso sulla cupola senza strappi (mappa concentrica): ogni ramo resta dalla parte dei suoi antenati e i rami non si incrociano
+ const at=(a,b,r)=>{const x=2*a-1,y=2*b-1;let q=0,ph=0;if(x||y){if(Math.abs(x)>Math.abs(y)){q=x;ph=Math.PI/4*(y/x)}else{q=y;ph=Math.PI/2-Math.PI/4*(x/y)}}const sg=q<0?-1:1,ct=1-q*q*cT,st=Math.sqrt(Math.max(0,1-ct*ct));return [X0+st*Math.cos(ph)*sg*r,YC-ct*r*.9,Z0+st*Math.sin(ph)*sg*r]};
+ P[FAM.r]=YGC.slice();const Q=[[FAM.r,0,1,0,1,0]];
+ while(Q.length){const [i,a0,a1,b0,b1,d]=Q.shift(),ps=(YP[i]||[]).filter(p=>!P[p]);if(!ps.length)continue;const w=ps.map(p=>Math.pow(S(p),.6)),tw=w.reduce((x,y)=>x+y,0);let acc=0;
+  const alongA=(a1-a0)>=(b1-b0);
+  ps.forEach((p,k)=>{const f0=acc/tw,f1=(acc+w[k])/tw;acc+=w[k];const R=alongA?[a0+(a1-a0)*f0,a0+(a1-a0)*f1,b0,b1]:[a0,a1,b0+(b1-b0)*f0,b0+(b1-b0)*f1];
+   const j=(fh(p,30)-.5)*.25;P[p]=at((R[0]+R[1])/2+(R[1]-R[0])*j,(R[2]+R[3])/2+(R[3]-R[2])*j*.6,rad(FAM.s[p],p));
+    // le prime generazioni seguono un po' la direzione del figlio: i rami si aprono piano invece di scattare di lato
+    {const g=Math.max(0,FAM.s[p][6]),k=[0,.55,.45,.35,.25,.15,.08][g]||0;if(k){const B=YGC,v=[P[p][0]-B[0],P[p][1]-B[1],P[p][2]-B[2]],r=Math.hypot(...v),q=[P[i][0]-B[0],P[i][1]-B[1],P[i][2]-B[2]],rq=Math.hypot(...q),d0=rq>1?q.map(x=>x/rq):[0,-1,0],d=v.map((x,m)=>x/r*(1-k)+d0[m]*k),dl=Math.hypot(...d);P[p]=[B[0]+d[0]/dl*r,B[1]+d[1]/dl*r,B[2]+d[2]/dl*r]}}
+    Q.push([p,...R,d+1])})}
+ // i parenti (fratelli, cugini, figli) come foglie vicino al loro antenato più simile
+ const BKT={};FAM.s.forEach((s,i)=>{if(P[i]&&(s[4]||i===FAM.r)){const g=Math.max(0,s[6]);(BKT[g]=BKT[g]||[]).push(i)}});
+ const A0=FAM.s.map(s=>Math.atan2(s[1],s[0]));for(const g in BKT)BKT[g].sort((x,y)=>A0[x]-A0[y]);
+ FAM.s.forEach((s,i)=>{if(P[i])return;const g=Math.max(0,s[6]);let L=BKT[g]||BKT[g-1]||BKT[g+1]||BKT[0];let lo=0,hi=L.length-1;while(lo<hi){const m=(lo+hi)>>1;if(A0[L[m]]<A0[i])lo=m+1;else hi=m}
+  const j=L[lo],c=P[j],u=fh(i,31)*6.283,v=Math.acos(2*fh(i,32)-1),r=110+fh(i,33)*240;P[i]=[c[0]+Math.sin(v)*Math.cos(u)*r,c[1]+Math.cos(v)*r*.8,c[2]+Math.sin(v)*Math.sin(u)*r]});
+ return P})();
+
+
+FAM.s.forEach((s,i)=>{const p=FP[i],c=s[5];BG.push([p[0],p[1],p[2],c>=3?3.2:c==2?2.4:1.7,c>=3?1:c==2?.9:.72,s[9]?'#ffe08a':s[4]?'#ffd0e0':'#ffffff',0])});
+BG.sort((a,b)=>a[5]<b[5]?-1:a[5]>b[5]?1:0);
+const gv=document.createElement('canvas');
+let GL=null,GU=null,GN=0;if(!/nogl=1/.test(location.search))try{GL=gv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:/gldbg/.test(location.search)})}catch(e){}
+if(GL){const sh=(t,src)=>{const o=GL.createShader(t);GL.shaderSource(o,src);GL.compileShader(o);return o};
+ const pr=GL.createProgram();
+ GL.attachShader(pr,sh(GL.VERTEX_SHADER,`precision highp float;attribute vec3 p;attribute vec2 m;attribute vec3 c;uniform vec3 C;uniform vec4 R;uniform vec4 V;varying vec4 col;varying float sz;
+void main(){vec3 d=p-C;float x1=d.x*R.x-d.z*R.y,z1=d.x*R.y+d.z*R.x,y1=d.y*R.z-z1*R.w,z2=d.y*R.w+z1*R.z;
+ if(z2<20.){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;return;}
+ float s=min(2.8,m.x*sqrt(${D0}./z2)*.95+.6),a=min(1.,m.y*min(1.,2600./z2+.5));
+ gl_Position=vec4(x1*V.x/z2/(V.y*.5),-y1*V.x/z2/(V.z*.5),0.,1.);float px=s*V.w;if(px<1.){a*=px*px;px=1.;}gl_PointSize=px;sz=s;col=vec4(c,a);}`));
+ GL.attachShader(pr,sh(GL.FRAGMENT_SHADER,`precision mediump float;varying vec4 col;varying float sz;void main(){if(sz>2.2&&length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(col.rgb*col.a,col.a);}`));
+ GL.linkProgram(pr);if(!GL.getProgramParameter(pr,GL.LINK_STATUS)){GL=null}else{GL.useProgram(pr);
+  const hx=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+  const A=new Float32Array(BG.length*8);BG.forEach((b,i)=>{const c=hx(b[5]);A.set([b[0],b[1],b[2],b[3],b[4],c[0],c[1],c[2]],i*8)});GN=BG.length;
+  const bf=GL.createBuffer();GL.bindBuffer(GL.ARRAY_BUFFER,bf);GL.bufferData(GL.ARRAY_BUFFER,A,GL.STATIC_DRAW);
+  [['p',3,0],['m',2,12],['c',3,20]].forEach(([n,k,o])=>{const l=GL.getAttribLocation(pr,n);GL.enableVertexAttribArray(l);GL.vertexAttribPointer(l,k,GL.FLOAT,false,32,o)});
+  GU={C:GL.getUniformLocation(pr,'C'),R:GL.getUniformLocation(pr,'R'),V:GL.getUniformLocation(pr,'V')};
+  GL.enable(GL.BLEND);GL.blendFunc(GL.ONE,GL.ONE_MINUS_SRC_ALPHA);GL.clearColor(0,0,0,0)}}
+function glStars(){GL.clear(GL.COLOR_BUFFER_BIT);GL.uniform3f(GU.C,cam.x,cam.y,cam.z);GL.uniform4f(GU.R,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));GL.uniform4f(GU.V,F,Wd,Hd,dpr);GL.drawArrays(GL.POINTS,0,GN)}
+const hsh=(a,b,c)=>{let h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296};
+const GC=['#fff3dc','#ffe0b0','#ffd2a0','#e8eeff','#cfdcff','#ffffff','#ffc6a8'];
+// telecamera
+let cur=null,fly=null,spin=0,dyaw=0,dpit=0,vx=0,vy=0,sv=0,lastTouch=-1e9;
+const cam={x:0,y:0,z:0,yaw:0,pitch:0},tgt={x:0,y:0,z:0};let home={x:0,y:0,z:0};var VIEW={x:0,y:-1500,z:matchMedia('(max-width:760px)').matches?-21000:-12800};
+let Wd=0,Hd=0,dpr=1,F=1,F0=1,ZM=1,zt=1,scrollY=0;
+const maxScroll=()=>0;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);Wd=innerWidth;Hd=innerHeight;cv.width=Wd*dpr;cv.height=Hd*dpr;if(GL){gv.width=Wd*dpr;gv.height=Hd*dpr;GL.viewport(0,0,gv.width,gv.height)}cx.setTransform(dpr,0,0,dpr,0,0);
+ F0=PH?D0*Wd/760:D0*Math.min(Wd/VW,Hd/VH)*1.02;F=F0*ZM;home={...VIEW};if(cur==null){tgt.x=home.x;tgt.y=home.y+scrollY;tgt.z=home.z}};
+size();// all'apertura vedi tutto Yggdrasil da fuori, mentre cresce
+Object.assign(tgt,{x:0,y:-1500,z:-12800});Object.assign(cam,tgt);dyaw=0;dpit=-Math.atan2(350,10200);cam.yaw=0;cam.pitch=-dpit;
+addEventListener('resize',()=>{size();if(document.body.classList.contains('bio')){drawHemis();fitBio()}});
+const P=[0,0,0];
+const project=(p,out)=>{const x=p[0]-cam.x,y=p[1]-cam.y,z=p[2]-cam.z;
+ const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),x1=x*cy-z*sy,z1=x*sy+z*cy;const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),y1=y*cp-z1*sp,z2=y*sp+z1*cp;
+ if(z2<20)return false;out[0]=Wd/2+x1*F/z2;out[1]=Hd/2+y1*F/z2;out[2]=z2;return true};
+let mx=0,my=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/Wd-.5;my=e.clientY/Hd-.5}});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-1,Math.min(1,e.gamma/25))*.5;my=Math.max(-1,Math.min(1,(e.beta-45)/25))*.5},{passive:true});
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function goTo(T,ms){fly={from:{x:tgt.x,y:tgt.y,z:tgt.z,yaw:dyaw,pitch:dpit},to:T,t0:performance.now(),ms}}
+function centroid(i){const S=CS[i],B=DIRS[i];let d=0;S.forEach(s=>{d+=s.p[0]*B.f[0]+s.p[1]*B.f[1]+s.p[2]*B.f[2]});d/=S.length;let R=0;S.forEach(s=>{const k=s.p[0]*B.f[0]+s.p[1]*B.f[1]+s.p[2]*B.f[2],x=s.p[0]*B.r[0]+s.p[1]*B.r[1]+s.p[2]*B.r[2],y=s.p[0]*B.dn[0]+s.p[1]*B.dn[1]+s.p[2]*B.dn[2];R=Math.max(R,Math.hypot(x*d/k,y*d/k))});return {d,R}}
+const CEN=W.map((w,i)=>centroid(i));
+const imA=W.map(()=>0);
+const nearAng=a=>{let v=a;while(v-dyaw>Math.PI)v-=2*Math.PI;while(v-dyaw<-Math.PI)v+=2*Math.PI;return v};
+function enter(i){cur=i;zt=1;focusZ=1;document.body.classList.add('in');const c=CEN[i],B=DIRS[i],fill=PH?.36:.30,dist=c.R*F/(fill*Math.min(Wd,Hd)),back=c.d-dist,sx=PH?0:-c.R*.35,sy=PH?c.R*.25:0;
+ vx=vy=0;goTo({x:B.f[0]*back+B.r[0]*sx+B.dn[0]*sy,y:B.f[1]*back+B.r[1]*sx+B.dn[1]*sy,z:B.f[2]*back+B.r[2]*sx+B.dn[2]*sy,yaw:nearAng(B.az),pitch:B.al},1900);
+ document.querySelector('#info h2').textContent=W[i].t;document.querySelector('#info p').textContent=W[i].d[0]}
+let focusZ=1;
+function focus(i){cur=i;focusZ=ZM;document.body.classList.add('in');document.querySelector('#info h2').textContent=W[i].t;document.querySelector('#info p').textContent=W[i].d[0]}
+function unfocus(){cur=null;document.body.classList.remove('in')}
+function leave(){cur=null;document.body.classList.remove('in');goTo({x:0,y:0,z:0},1700)}
+$('back').onclick=()=>{if(famSel>=0||Math.hypot(cam.x,cam.y,cam.z)>200)famHome();else leave()};
+$('all').onclick=famAll;
+$('links').onclick=()=>{showLinks=!showLinks;$('links').setAttribute('aria-pressed',showLinks);lastSig=''};
+$('night').onclick=()=>{document.body.classList.toggle('night');document.querySelector('meta[name=theme-color]').content=isN()?'#05060b':'#2440d8';if(document.body.classList.contains('bio'))drawHemis()};
+// trascinare gira la cupola in ogni direzione; sul telefono, su e giù col dito scorre
+let downAt=null,drag=false,lastX=0,lastY=0,lastT=0,axis=null;
+cv.addEventListener('pointerdown',e=>{if(PT.size>=1&&e.isPrimary===false)return;downAt=[e.clientX,e.clientY];lastX=e.clientX;lastY=e.clientY;lastT=performance.now();drag=true;axis=null;vx=vy=0;sv=0});
+addEventListener('pointermove',e=>{if(!drag||!downAt)return;const now=performance.now(),dxp=e.clientX-lastX,dyp=e.clientY-lastY;
+ if(PT.size>=2)return;if(!axis&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>8)axis='turn';
+ if(axis)cv.classList.add('grabbing');
+ const el=Math.max(8,now-lastT)/1000;
+ if(axis==='turn'){const k=1.15/Math.min(Wd,Hd)/ZM;dyaw-=dxp*k;dpit=Math.max(-1.35,Math.min(1.35,dpit+dyp*k));vx=-dxp*k/el;vy=dyp*k/el}
+ else if(axis==='scroll'){scrollY=Math.max(0,Math.min(maxScroll(),scrollY-dyp*D0/F));tgt.y=home.y+scrollY;sv=-dyp*D0/F/el}
+ lastX=e.clientX;lastY=e.clientY;lastT=now;lastTouch=now});
+addEventListener('pointerup',e=>{const was=axis;drag=false;cv.classList.remove('grabbing');axis=null;
+ if(!downAt)return;const moved=Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1]);downAt=null;if(was||moved>10||e.target!==cv){if(!was)sv=0;return}
+ sv=0;const u=pickLink(e.clientX,e.clientY);if(u){open(u,'_blank','noopener');return}
+ const i=pick(e.clientX,e.clientY);if(i>=0&&i!==cur){famSel=-1;enter(i)}else if(i<0){const ii=insPick(e.clientX,e.clientY);if(ii>=0){showIns(ii);return}const f=famPick(e.clientX,e.clientY);if(f>=0){insSel=-1;showFam(f)}else if(insSel>=0){insSel=-1;document.body.classList.remove('in')}else if(famSel>=0){famSel=-1;document.body.classList.remove('in')}else if(cur!=null)leave()}});
+addEventListener('wheel',e=>{if(document.body.classList.contains('bio'))return;e.preventDefault();zt=Math.max(.45,Math.min(80,zt*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015))));if(!e.ctrlKey&&e.deltaX)dyaw-=e.deltaX*.002/ZM;lastTouch=performance.now()},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zt=Math.min(80,zt*1.25);if(e.key==='-'||e.key==='_')zt=Math.max(.45,zt/1.25)});
+// pizzico con due dita
+const PT=new Map();let pinch0=0,z0=1;
+cv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const [a,b]=[...PT.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=zt;downAt=null;drag=false}});
+addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2&&pinch0){const [a,b]=[...PT.values()];zt=Math.max(.45,Math.min(80,z0*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0))}});
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,e=>{PT.delete(e.pointerId);if(PT.size<2)pinch0=0}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('bio'))closeBio();else if(cur!=null)leave()}});
+const ANC={'mare':{3:1,2:2}};
+const LAB=W.map(w=>{const S=w.s,items=w.p.map(t=>Array.isArray(t)?{t:t[0],u:t[1]}:{t});const order=S.map((v,j)=>j).filter(j=>j!==w.main).sort((a,b)=>S[a][2]-S[b][2]);
+ const lab={},used=[w.main];let n=0;const fx=w.img&&ANC[w.img[0]];if(fx){for(const j in fx){lab[j]=items[fx[j]];used.push(+j)}items.forEach((it,ii)=>{if(!Object.values(fx).includes(ii)&&!Object.values(lab).includes(it)){const jj=order.find(j=>!(j in lab)&&!used.some(u=>Math.hypot(S[u][0]-S[j][0],S[u][1]-S[j][1])<26));if(jj!=null){lab[jj]=it;used.push(jj)}}});n=items.length}order.forEach(j=>{if(n<items.length&&!used.some(u=>Math.hypot(S[u][0]-S[j][0],S[u][1]-S[j][1])<26)){lab[j]=items[n++];used.push(j)}});return lab});
+let hover=-1;
+function pick(x,y){let best=-1,bd=1e9;CS.forEach((S,i)=>S.forEach(s=>{if(!project(s.p,P))return;const d=Math.hypot(P[0]-x,P[1]-y);if(d<bd){bd=d;best=i}}));return bd<(PH?46:38)?best:-1}
+function pickLink(x,y){if(cur==null)return null;let r=null;CS[cur].forEach((s,j)=>{const L=LAB[cur][j];if(!L||!L.u||!project(s.p,P))return;if(Math.hypot(P[0]-x,P[1]-y)<30)r=L.u});return r}
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||drag)return;hover=cur==null?pick(e.clientX,e.clientY):-1;cv.classList.toggle('hand',hover>=0||!!pickLink(e.clientX,e.clientY))});
+// galassie disegnate una volta sola, a puntini fitti: ellittiche, spirali, di taglio, irregolari
+const GS=[];{const mk=(type,seedG)=>{const c=document.createElement('canvas'),S=128;c.width=c.height=S;const g=c.getContext('2d');let z=seedG;const r=()=>{z=(z*16807)%2147483647;return (z-1)/2147483646};
+  const gs=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};const dot=(x,y,a,col,sz)=>{g.globalAlpha=a;g.fillStyle=col;g.fillRect(S/2+x*S/2,S/2+y*S/2,sz,sz)};
+  if(type===0){const col=['#ffe6c0','#ffd9a8','#fff1d8'][Math.floor(r()*3)],e=.45+r()*.5;for(let i=0;i<2600;i++){const rr=Math.pow(r(),2.2)*.9,t=r()*6.283;dot(Math.cos(t)*rr,Math.sin(t)*rr*e,.08+(1-rr)*.35,col,1.2)}}
+  else if(type===1){const arms=2+Math.floor(r()*2),tw=2.2+r()*1.6,e=.35+r()*.6;for(let i=0;i<900;i++){const rr=Math.pow(r(),2.5)*.32,t=r()*6.283;dot(Math.cos(t)*rr,Math.sin(t)*rr*e,.25+(1-rr)*.4,'#ffe2b8',1.2)}
+   for(let i=0;i<3200;i++){const a=Math.floor(r()*arms),t=r()*tw,rr=.12+t/tw*.8,th=t*1.9+a*6.283/arms+gs()*.18;const blue=r()<.7;dot(Math.cos(th)*rr+gs()*.03,(Math.sin(th)*rr+gs()*.03)*e,.06+r()*.22*(1-rr*.6),blue?(r()<.5?'#cfdcff':'#e6ecff'):'#ffd4c8',1.1)}}
+  else if(type===2){const col='#ffeacc';for(let i=0;i<2600;i++){const x=gs()*.38,y=gs()*.045*(1+.5*Math.exp(-x*x*20));if(Math.abs(y)<.012&&Math.abs(x)<.32&&r()<.8)continue;dot(x,y,.1+Math.exp(-x*x*8)*.35,r()<.3?'#d8e2ff':col,1.1)}}
+  else{for(let k=0;k<5;k++){const cx0=gs()*.3,cy0=gs()*.25,sp=.06+r()*.12;for(let i=0;i<500;i++)dot(cx0+gs()*sp,cy0+gs()*sp,.08+r()*.25,r()<.7?'#d4e0ff':'#ffd9e6',1.1)}}
+  return c};
+ let sd=12345;for(let i=0;i<40;i++){const type=i<12?0:i<26?1:i<33?2:3;GS.push({c:mk(type,sd+=7919),type})}}
+function drawDeep(){const L0=Math.log2(ZM*1.5/1.7);if(L0<=0)return;const o=[0,0,0];
+ const v=[Math.sin(cam.yaw)*Math.cos(-cam.pitch),-Math.sin(-cam.pitch),Math.cos(cam.yaw)*Math.cos(-cam.pitch)],lon0=Math.atan2(v[0],v[2]),lat0=Math.asin(-v[1]),half=Math.atan(Math.hypot(Wd,Hd)/2/F)*1.1;
+ const per=Math.max(3,Math.round(12*QL));
+ for(let k=0;k<14;k++){const al=Math.min(1,L0-k);if(al<=0)break;const sk=.06/Math.pow(2,k),cl=Math.max(.15,Math.cos(Math.min(1.45,Math.abs(lat0)+half)));
+  const a0=Math.floor((lat0-half)/sk),a1=Math.floor((lat0+half)/sk),b0=Math.floor((lon0-half/cl)/sk),b1=Math.floor((lon0+half/cl)/sk);if((a1-a0+1)*(b1-b0+1)>5000)continue;
+  for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){
+   for(let n=0;n<per;n++){const r1=hsh(a,b,k*32+n),r2=hsh(b,a,k*32+n+7),r3=hsh(a+b,k,n+31);const lat=(a+r1)*sk,lon=(b+r2)*sk,cl2=Math.cos(lat);
+    const P=[cl2*Math.sin(lon)*20000,-Math.sin(lat)*20000,cl2*Math.cos(lon)*20000];if(!project(P,o)||o[0]<-60||o[0]>Wd+60||o[1]<-60||o[1]>Hd+60)continue;
+    if(n===0&&k>=1&&r3<.45){// galassia
+     const G=GS[Math.floor(r1*GS.length)],R=sk*(.05+Math.pow(r2,2.2)*.3)*F,rot=r3*97,squash=G.type===2?1:.55+hsh(b,k,a)*.45;if(R<1.2){cx.globalAlpha=al*.6;cx.fillStyle='#ffe8cc';cx.fillRect(o[0],o[1],1,1);continue}
+     cx.save();cx.globalAlpha=al*Math.min(1,.55+R/40);cx.translate(o[0],o[1]);cx.rotate(rot);cx.scale(1,squash);cx.drawImage(G.c,-R,-R,R*2,R*2);cx.restore()}
+    else if(r3>.985&&k>=1){// stella brillante con le punte, come nelle foto dei telescopi
+     const L=4+r1*10;cx.globalAlpha=al*.9;cx.fillStyle=TC[Math.floor(r2*TC.length)];cx.fillRect(o[0]-1,o[1]-1,2.2,2.2);cx.globalAlpha=al*.45;cx.fillRect(o[0]-L,o[1]-.3,L*2,.7);cx.fillRect(o[0]-.3,o[1]-L,.7,L*2)}
+    else{cx.globalAlpha=al*(.18+r3*.62);cx.fillStyle=TC[Math.floor(r1*TC.length)];const sz=.55+r3*r3*1.1;cx.fillRect(o[0],o[1],sz,sz)}}}}
+ cx.globalAlpha=1}
+// affine che porta le coordinate del disegno sulle stelle viste ora
+function fitAff(src,dst,wt){if(src.length<3)return null;let a=[[0,0,0],[0,0,0],[0,0,0]],bx=[0,0,0],by=[0,0,0];
+ src.forEach((v,k)=>{const r=[v[0],v[1],1],q=wt?wt[k]:1;for(let m=0;m<3;m++){for(let n=0;n<3;n++)a[m][n]+=q*r[m]*r[n];bx[m]+=q*r[m]*dst[k][0];by[m]+=q*r[m]*dst[k][1]}});
+ const det=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+ const D=det(a);if(Math.abs(D)<1e-9)return null;const sol=b=>[0,1,2].map(c=>det(a.map((row,ri)=>row.map((x,ci)=>ci===c?b[ri]:x)))/D);
+ const X=sol(bx),Y=sol(by);return [X[0],X[1],X[2],Y[0],Y[1],Y[2]]}
+// piano del disegno nello spazio: dalle coordinate del disegno al mondo, stimato dalle stelle (le stelle ancora pesano di più)
+function fitN(src,dst,wt){const a=[[0,0,0],[0,0,0],[0,0,0]],B=dst[0].map(()=>[0,0,0]);src.forEach((v,k)=>{const r=[v[0],v[1],1],q=wt[k];for(let m=0;m<3;m++){for(let n=0;n<3;n++)a[m][n]+=q*r[m]*r[n];B.forEach((bb,o)=>bb[m]+=q*r[m]*dst[k][o])}});
+ const det=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);const D=det(a);if(Math.abs(D)<1e-9)return null;
+ return B.map(b=>[0,1,2].map(c=>det(a.map((row,ri)=>row.map((x,ci)=>ci===c?b[ri]:x)))/D))}
+const PLANE=W.map((w,i)=>{if(!w.img)return null;const an=ANC[w.img[0]]||{};return fitN(w.s,CS[i].map(st=>st.p),w.s.map((v,j)=>j in an?400:1))});
+// per le stelle ancora: stanno esattamente sul foglio
+W.forEach((w,i)=>{const an=w.img&&ANC[w.img[0]],PL=PLANE[i];if(!an||!PL)return;for(const j in an){const v=w.s[j];CS[i][j].p=[0,1,2].map(k=>PL[k][0]*v[0]+PL[k][1]*v[1]+PL[k][2])}});
+const NIM=new Map();function nightImg(im){let c=NIM.get(im);if(c)return c;c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#e0e0e0';g.fillRect(0,0,c.width,c.height);NIM.set(im,c);return c}
+let tLD=0,avgIv=16,tPrev=performance.now(),lastSig='',avgMs=0,QL=1,imgReady=0;
+Object.values(IMG).forEach(im=>im.addEventListener('load',()=>imgReady++));
+// ---- la nebulosa: stelle, gas, nomi ----
+const FPP=new Float32Array(FAM.s.length*3);let famSel=-1,showLinks=true;
+const PAR={};FAM.l.forEach(([a,b])=>{(PAR[b]=PAR[b]||[]).push(a)});
+const FBASE=FAM.s.map((s,i)=>i===FAM.r?-99:s[9]?2.2:(s[4]?0:2.5)+Math.max(0,s[6])*.9-s[5]*.2);
+const yearOf=s=>s[8]||Math.round(2001-28*Math.max(0,s[6]));
+function famTxt(i){const s=FAM.s[i],g=s[6],c=['','ipotesi','probabile','confermato','documentato'][s[5]];
+ if(i===FAM.r)return 'tu: il tronco di Yggdrasil';if(s[9])return 'cane'+(s[8]?' · '+s[8]:'');
+ const rel=s[4]?(g===1?'genitore':g===2?'nonno o nonna':g===3?'bisnonno o bisnonna':'antenato diretto, '+g+' generazioni fa'):'parente';
+ return (s[8]?s[8]+' · ':'')+rel+' · legame '+c}
+// il gas: nuvole morbide intorno alle stelle e lungo i legami, colorate per epoca, che si muovono piano
+const GAS=[];{const col=y=>y>=1900?[1,.55,.35]:y>=1750?[1,.4,.6]:y>=1550?[.85,.35,.95]:y>=1300?[.45,.45,1]:[.25,.8,1];
+ FAM.s.forEach((s,i)=>{if(!s[4]&&fh(i,5)>.35)return;const p=FP[i],y=yearOf(s),c=col(y),k=Math.max(0,s[6]),am=y<1400?.45:1;
+  for(let n=0;n<(s[4]?2:1);n++){const j=n*31+i;GAS.push([p[0]+(fh(j,6)-.5)*260,p[1]+(fh(j,7)-.5)*260,p[2]+(fh(j,8)-.5)*260,140+k*9+fh(j,9)*160,...c,(.007+fh(j,10)*.008)*am,fh(j,11)])}});
+ FAM.l.forEach(([a,b],n)=>{const A=FP[a],B=FP[b],c=col(yearOf(FAM.s[a]));for(const t of [.33,.66]){const j=n*7+t*100|0;
+  GAS.push([A[0]+(B[0]-A[0])*t+(fh(j,12)-.5)*120,A[1]+(B[1]-A[1])*t+(fh(j,13)-.5)*120,A[2]+(B[2]-A[2])*t+(fh(j,14)-.5)*120,110+fh(j,15)*120,...c,.006,fh(j,16)])}});
+ // il nucleo: dove sei tu, più caldo e luminoso
+ for(let n=0;n<40;n++)GAS.push([NC[0]+(fh(n,20)-.5)*500,NC[1]+(fh(n,21)-.5)*500,NC[2]+(fh(n,22)-.5)*500,220+fh(n,23)*260,1,.5,.75,.035,fh(n,24)])}
+const gc=document.createElement('canvas');let G2=null,G2U=null;
+try{G2=gc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false})}catch(e){}
+if(G2){const sh=(t,src)=>{const o=G2.createShader(t);G2.shaderSource(o,src);G2.compileShader(o);return o},pr=G2.createProgram();
+ G2.attachShader(pr,sh(G2.VERTEX_SHADER,`precision highp float;attribute vec3 p;attribute vec4 c;attribute vec2 s;uniform vec3 C;uniform vec4 R;uniform vec4 V;uniform float T;varying vec4 col;varying float ph;
+void main(){vec3 q=p+vec3(sin(T*.11+s.y*40.),cos(T*.09+s.y*27.),sin(T*.07+s.y*33.))*70.;vec3 d=q-C;float x1=d.x*R.x-d.z*R.y,z1=d.x*R.y+d.z*R.x,y1=d.y*R.z-z1*R.w,z2=d.y*R.w+z1*R.z;
+ if(z2<40.){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;return;}
+ float px=s.x*2.*V.x/z2*V.w,a=c.a*smoothstep(80.,700.,z2);if(px>600.){a*=sqrt(600./px);px=600.;}if(px<2.){a*=px*.5;px=2.;}
+ gl_Position=vec4(x1*V.x/z2/(V.y*.5),-y1*V.x/z2/(V.z*.5),0.,1.);gl_PointSize=px;col=vec4(c.rgb,a);ph=s.y;}`));
+ G2.attachShader(pr,sh(G2.FRAGMENT_SHADER,`precision mediump float;varying vec4 col;varying float ph;uniform highp float T;
+void main(){vec2 u=gl_PointCoord-.5;float r=length(u)*2.;if(r>1.)discard;
+ float w=.6+.4*sin(u.x*7.+ph*50.+T*.25)*sin(u.y*6.-ph*31.+T*.2)+.2*sin((u.x+u.y)*13.+ph*90.);
+ float f=exp(-r*r*3.2)*(1.-r)*w;gl_FragColor=vec4(col.rgb*col.a*f,col.a*f);}`));
+ G2.linkProgram(pr);if(!G2.getProgramParameter(pr,G2.LINK_STATUS))G2=null;else{G2.useProgram(pr);
+  const A=new Float32Array(GAS.length*9);GAS.forEach((g,i)=>A.set([g[0],g[1],g[2],g[4],g[5],g[6],g[7],g[3],g[8]],i*9));
+  const bf=G2.createBuffer();G2.bindBuffer(G2.ARRAY_BUFFER,bf);G2.bufferData(G2.ARRAY_BUFFER,A,G2.STATIC_DRAW);
+  [['p',3,0],['c',4,12],['s',2,28]].forEach(([n,k,o])=>{const l=G2.getAttribLocation(pr,n);G2.enableVertexAttribArray(l);G2.vertexAttribPointer(l,k,G2.FLOAT,false,36,o)});
+  G2U={C:G2.getUniformLocation(pr,'C'),R:G2.getUniformLocation(pr,'R'),V:G2.getUniformLocation(pr,'V'),T:G2.getUniformLocation(pr,'T')};
+  G2.enable(G2.BLEND);G2.blendFunc(G2.ONE,G2.ONE);G2.clearColor(0,0,0,0)}}
+function drawGas(t){if(!G2)return;if(gc.width!==cv.width||gc.height!==cv.height){gc.width=cv.width;gc.height=cv.height;G2.viewport(0,0,gc.width,gc.height)}
+ G2.clear(G2.COLOR_BUFFER_BIT);G2.uniform3f(G2U.C,cam.x,cam.y,cam.z);G2.uniform4f(G2U.R,Math.cos(cam.yaw),Math.sin(cam.yaw),Math.cos(cam.pitch),Math.sin(cam.pitch));
+ G2.uniform4f(G2U.V,F,Wd,Hd,dpr);G2.uniform1f(G2U.T,RM?0:t/1000);G2.drawArrays(G2.POINTS,0,GAS.length);
+ cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=1;cx.drawImage(gc,0,0,Wd,Hd);cx.restore()}
+// volare dentro la nebulosa fino a una persona, e tornare a vederla tutta
+function lookFrom(Q,P){const u=[P[0]-Q[0],P[1]-Q[1],P[2]-Q[2]],h=Math.hypot(u[0],u[2]);return {yaw:nearAng(Math.atan2(u[0],u[2])),pitch:Math.max(-1.35,Math.min(1.35,-Math.atan2(u[1],h)))}}
+function showFam(i,fly){famSel=i;const s=FAM.s[i];document.querySelector('#info h2').textContent=s[7]+(s[9]?' 🐾':'');document.querySelector('#info p').textContent=famTxt(i);document.body.classList.add('in');
+ if(fly===false)return;const P=FP[i],c=[cam.x,cam.y,cam.z],u=[P[0]-c[0],P[1]-c[1],P[2]-c[2]],L=Math.hypot(...u)||1,k=Math.max(0,(L-650)/L),Q=[c[0]+u[0]*k,c[1]+u[1]*k,c[2]+u[2]*k];
+ zt=1;vx=vy=0;VIEW={x:Q[0],y:Q[1],z:Q[2]};goTo({x:Q[0],y:Q[1],z:Q[2],...lookFrom(Q,P)},1800)}
+function famAll(){famSel=-1;insSel=-1;cur=null;document.body.classList.remove('in');zt=1;vx=vy=0;const Q=[0,-1500,-12800];VIEW={x:Q[0],y:Q[1],z:Q[2]};goTo({x:Q[0],y:Q[1],z:Q[2],...lookFrom(Q,[0,-1150,-2600])},2400)}
+// tornare al centro, dentro la cupola, a guardare la pupilla
+function famHome(){famSel=-1;cur=null;document.body.classList.remove('in');zt=1;vx=vy=0;VIEW={x:0,y:0,z:0};goTo({x:0,y:0,z:0,...lookFrom([0,0,0],[0,-900,-2600])},1800)}
+function famPick(x,y){let b=-1,bd=1e9;for(let i=0;i<FAM.s.length;i++){if(FPP[i*3+2]<=0)continue;const d=Math.hypot(FPP[i*3]-x,FPP[i*3+1]-y)+FPP[i*3+2]/4000;if(d<bd){bd=d;b=i}}return bd<(PH?24:18)?b:-1}
+function drawFam(t){const n=FAM.s.length,o=[0,0,0];
+ for(let i=0;i<n;i++){if(project(FP[i],o)){FPP[i*3]=o[0];FPP[i*3+1]=o[1];FPP[i*3+2]=o[2]}else FPP[i*3+2]=-1}
+ // ---- i rami: ogni legame genitore-figlio è un ramo che sale e si piega verso l'esterno; più antenati porta, più è spesso ----
+ const age=RM?99:(t-(YT0||(YT0=t)))/1000,gr=(a,b)=>Math.max(0,Math.min(1,(age-a)/b)),o1=[0,0,0],o2=[0,0,0],o3=[0,0,0],ink=isN()?'#bff5d6':'#ffe8f1',rootInk=isN()?'#ffe2a8':'#ffd7b8';
+ const qd=(P0,P1,P2,u,path)=>{let A=P0,C=P1,B=P2;if(u<1){const m=(x,y,k)=>[x[0]+(y[0]-x[0])*k,x[1]+(y[1]-x[1])*k,x[2]+(y[2]-x[2])*k],c1=m(P0,P1,u);B=m(c1,m(P1,P2,u),u);C=c1}
+  if(!project(A,o1)||!project(C,o2)||!project(B,o3))return false;if((o1[0]<-50&&o3[0]<-50)||(o1[0]>Wd+50&&o3[0]>Wd+50)||(o1[1]<-50&&o3[1]<-50)||(o1[1]>Hd+50&&o3[1]>Hd+50))return false;
+  path.moveTo(o1[0],o1[1]);path.quadraticCurveTo(o2[0],o2[1],o3[0],o3[1]);return true};
+ if(showLinks){cx.save();cx.lineCap='round';cx.lineJoin='round';
+  // l'albero è fatto di fili: ogni ramo grosso è un fascio di fibre che si attorcigliano, e si separano dove il ramo si divide
+  const TBK=new Map(),bk=(col,px)=>{const k=col+'|'+Math.round(px*4);let e=TBK.get(k);if(!e){e={p:new Path2D,px:Math.round(px*4)/4,col};TBK.set(k,e)}return e.p};
+  // curve a quattro punti: ogni pezzo esce nella direzione in cui arriva quello prima, così rami e radici scorrono senza spigoli
+  const o4=[0,0,0],nr=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+  const cq=(A,Ta,B,Tb,u,path)=>{const L=Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2])*.38;let P0=A,P1=[A[0]+Ta[0]*L,A[1]+Ta[1]*L,A[2]+Ta[2]*L],P2=[B[0]-Tb[0]*L,B[1]-Tb[1]*L,B[2]-Tb[2]*L],P3=B;
+   if(u<1){const m=(x,y)=>[x[0]+(y[0]-x[0])*u,x[1]+(y[1]-x[1])*u,x[2]+(y[2]-x[2])*u],a=m(P0,P1),b=m(P1,P2),c=m(P2,P3),d=m(a,b),e=m(b,c),f=m(d,e);P1=a;P2=d;P3=f}
+   if(!project(P0,o1)||!project(P1,o2)||!project(P2,o3)||!project(P3,o4))return false;if((o1[0]<-60&&o4[0]<-60)||(o1[0]>Wd+60&&o4[0]>Wd+60)||(o1[1]<-60&&o4[1]<-60)||(o1[1]>Hd+60&&o4[1]>Hd+60))return false;
+   path.moveTo(o1[0],o1[1]);path.bezierCurveTo(o2[0],o2[1],o3[0],o3[1],o4[0],o4[1]);return true};
+  const fib=(col,P0,Ta,P2,Tb,u,w0,w1,seed,px)=>{if(px<2.4)return cq(P0,Ta,P2,Tb,u,bk(col,Math.max(.45,px)));const n=Math.min(9,Math.ceil(px/1.5)),lw=Math.max(.55,Math.min(1.6,px/n*1.25)),P=bk(col,lw);
+   for(let k=0;k<n;k++){const a=fh(seed,k*3+90)*6.283,b=Math.acos(2*fh(seed,k*3+91)-1),d=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)],j=.35+.65*fh(seed,k*3+92);
+    cq([P0[0]+d[0]*w0*.5*j,P0[1]+d[1]*w0*.5*j,P0[2]+d[2]*w0*.5*j],Ta,[P2[0]+d[0]*w1*.5*j,P2[1]+d[1]*w1*.5*j,P2[2]+d[2]*w1*.5*j],Tb,u,P)}};
+  // il tronco: tanti fili che salgono girando su se stessi e poi si aprono nei rami e nelle radici
+  const TR=v=>(215+95*Math.pow(1-v,2.2))*(1-.42*v),TP=v=>[X0+Math.sin(v*Math.PI)*140-v*40,YB+(YC-YB)*v,Z0+Math.sin(v*Math.PI*.7)*60];
+  const cub=(A,Ta,B,Tb,path)=>cq(A,Ta,B,Tb,1,path);
+  {const u=gr(.4,.9),N=40,P=bk('t',1.05),Q=bk('t',.6);
+   for(let k=0;k<TFIB.length;k++){const f=TFIB[k],path=k%3?Q:P,X=v=>{const c=TP(v),r=TR(v)*f.jr,a=f.ph+v*f.sp*Math.PI;return [c[0]+Math.cos(a)*r,c[1],c[2]+Math.sin(a)*r]};let st=false;
+    for(let j=0;j<=N*u;j++){const Y=X(j/N);if(!project(Y,o1)){st=false;continue}st?path.lineTo(o1[0],o1[1]):path.moveTo(o1[0],o1[1]);st=true}
+    if(u<1)continue;
+    // in alto: il filo continua lungo i rami, restando dalla sua parte del fascio
+    {let A=X(1),Ta=nr(X(1).map((x,i)=>x-X(.97)[i]));const a1=f.ph+f.sp*Math.PI,dd=[Math.cos(a1),0,Math.sin(a1)];
+     for(const L of f.up){if(gr(1.4+L.g*.13,.4)<1)break;const we=L.w*(L.b===FAM.r?.6:.42)*f.jr,B=[FP[L.a][0]+dd[0]*we,FP[L.a][1],FP[L.a][2]+dd[2]*we],Tb=L.tb;
+      if(!cub(A,Ta,B,Tb,path))break;A=B;Ta=Tb}}
+    // in basso: continua nelle radici
+    {let A=X(0),Ta=nr(X(0).map((x,i)=>x-X(.03)[i]));const dd=[Math.cos(f.ph),0,Math.sin(f.ph)];
+     for(const R of f.dn){if(gr(R.d*.22,.45)<1)break;const we=(R.A===YGB?TR(0)*.95:R.w*.6)*f.jr,B=[R.B[0]+dd[0]*we,R.B[1],R.B[2]+dd[2]*we],Tb=R.tb;
+      if(!cub(A,Ta,B,Tb,path))break;A=B;Ta=Tb}}}}
+  // le radici, che crescono per prime
+  RSEG.forEach((R,n)=>{const u=gr(R.d*.22,.45);if(u<=0||R.A===YGB)return;if(!project(R.A,o1))return;fib('r',R.A,R.ta,R.B,R.tb,u,R.w*1.7,R.w*1.1,n+7000,Math.min(40,R.w*F/o1[2]))});
+  // i rami, generazione dopo generazione
+  for(let n=0;n<LK.length;n++){const L=LK[n],u=gr(1.4+L.g*.13,.4);if(u<=0||L.b===FAM.r)continue;if(!project(FP[L.b],o1))continue;fib('b'+Math.min(3,L.c),FP[L.b],L.ta,FP[L.a],L.tb,u,L.w,L.w*.72,n,Math.min(40,L.w*F/o1[2]))}
+  const colr=c=>c==='r'?rootInk:ink,alp=c=>(famSel>=0?.4:1)*(c==='b1'?.35:c==='b2'?.55:c==='t'?.8:.78);
+  for(const e of TBK.values()){cx.strokeStyle=colr(e.col);cx.globalAlpha=alp(e.col)*(e.px<1?.8:1);cx.lineWidth=e.px;cx.stroke(e.p)}
+  // la luce che scorre lungo i fili: dal tronco verso gli antenati
+  if(!RM&&age>3){cx.globalCompositeOperation='lighter';const q3=(P0,P1,P2,s)=>{const m=1-s;return [m*m*P0[0]+2*m*s*P1[0]+s*s*P2[0],m*m*P0[1]+2*m*s*P1[1]+s*s*P2[1],m*m*P0[2]+2*m*s*P1[2]+s*s*P2[2]]};
+   for(let n=0;n<LK.length;n+=3){const L=LK[n];if(L.c<3)continue;const s=(age*.35+fh(n,150)*9)%3;if(s>1)continue;const X=q3(FP[L.b],L.k,FP[L.a],s);if(!project(X,o1))continue;if(o1[0]<0||o1[0]>Wd||o1[1]<0||o1[1]>Hd)continue;
+    const r=Math.max(1.2,Math.min(5,L.w*.6*F/o1[2]));glow(o1[0],o1[1],r*3,'#ffc4dc',.55);glow(o1[0],o1[1],r,'#fff',.9)}
+   for(let n=0;n<RSEG.length;n++){const R=RSEG[n],s=(age*.3+fh(n,151)*5)%2;if(s>1)continue;const X=q3(R.A,R.k,R.B,s);if(!project(X,o1))continue;const r=Math.max(1.2,Math.min(4,R.w*.5*F/o1[2]));glow(o1[0],o1[1],r*3,'#ffd9a0',.5);glow(o1[0],o1[1],r,'#fff',.85)}
+   cx.globalCompositeOperation='source-over'}
+  // un bagliore dentro il tronco
+  {const c=TP(.45);if(project(c,o1)){const r=Math.max(20,900*F/o1[2]);cx.globalCompositeOperation='lighter';glow(o1[0],o1[1],r,'#ff9cc4',.18);glow(o1[0],o1[1],r*.35,'#ffe3ef',.22);cx.globalCompositeOperation='source-over'}}
+  // le opere in fondo alle radici: un punto rosa con il titolo
+  if(gr(1.2,.4)>=1){cx.textBaseline='middle';cx.textAlign='center';
+   for(const T of WT){if(!project(T.p,o1))continue;if(o1[0]<-40||o1[0]>Wd+40||o1[1]<-40||o1[1]>Hd+40)continue;const r=Math.max(2.5,Math.min(7,60*F/o1[2]));
+    cx.globalAlpha=.95;cx.fillStyle='#ff6f9f';cx.beginPath();cx.arc(o1[0],o1[1],r,0,6.283);cx.fill();const fz=Math.min(PH?11:12,3600*F/o1[2]/D0*12/3.6);if(fz<6)continue;cx.font='600 '+fz.toFixed(1)+'px Helvetica Neue,Helvetica,Arial,sans-serif';cx.fillStyle='#fff';cx.fillText(W[T.i].t||'',o1[0],o1[1]+r+fz)}cx.textAlign='left'}
+  cx.restore()}
+ // la linea di chi hai scelto, fino agli antenati più antichi, lungo i rami
+ if(famSel>=0){const st=[famSel],seen=new Set(st),P=new Path2D;cx.save();cx.lineCap='round';
+  while(st.length){const c=st.pop();for(const p of PAR[c]||[]){const L=LKM.get(c*65536+p);if(L)qd(FP[c],L.k,FP[p],1,P);if(!seen.has(p)){seen.add(p);st.push(p)}}}
+  cx.globalAlpha=.95;cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.stroke(P);cx.restore()}
+ // nomi: prima tu, i genitori, i nonni; più ti avvicini, più nomi; da dentro, prima i più vicini
+ const away=Math.hypot(cam.x,cam.y,cam.z)>200,maxL=Math.round(Math.min(220,(away?40:10)*Math.pow(ZM,1.1))),box=[],cand=[];
+ if(Math.hypot(cam.x,cam.y,cam.z)<=1500)CS.forEach((S,ci)=>S.forEach((st,j)=>{if(!project(st.p,o))return;if(o[0]<-20||o[0]>Wd+20||o[1]<-20||o[1]>Hd+20)return;box.push([o[0]-16,o[1]-12,o[0]+16,o[1]+12]);if(j===W[ci].main)box.push([o[0],o[1]-12,o[0]+260,o[1]+12])}));
+ for(const id of ['who','top','info','back']){const e=$(id);if(!e)continue;if(+getComputedStyle(e).opacity<.3)continue;const q=e.getBoundingClientRect();if(q.width)box.push([q.left-8,q.top-4,q.right+8,q.bottom+4])}
+ for(let i=0;i<n;i++){const x=FPP[i*3],y=FPP[i*3+1],z=FPP[i*3+2];if(z>0&&x>6&&x<Wd-40&&y>10&&y<Hd-10)cand.push([FBASE[i]+(away?z/500:0),i])}
+ cand.sort((a,b)=>a[0]-b[0]);cx.textBaseline='middle';cx.textAlign='left';let k=0;
+ const put=i=>{const x=FPP[i*3],y=FPP[i*3+1];if(FPP[i*3+2]<=0)return false;const s=FAM.s[i],t=s[7]+(s[9]?' 🐾':''),zf=Math.pow(Math.max(1,ZM),.45),fs=i===FAM.r?15:i===famSel?15:Math.min(17,(s[6]<=1?12:s[6]<=2?11:10.5*Math.pow(1-.75*s[10],1.3))*(s[4]?1:.85)*zf*(away?Math.max(.6,Math.min(2,900/FPP[i*3+2])):1));if(fs<5.5&&i!==famSel)return false;
+  cx.font=(s[4]||i===FAM.r?'600 ':'400 ')+fs+'px Helvetica Neue,Helvetica,Arial,sans-serif';
+  const tw=cx.measureText(t).width,w=tw+(s[8]?fs*2.6:0),hit=r=>box.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);let r=[x+6,y-fs*.62,x+12+w,y+fs*.62],L=false;
+  if(i!==famSel&&hit(r)){r=[x-12-w,y-fs*.62,x-6,y+fs*.62];L=true;if(r[0]<4||hit(r))return false}box.push(r);const x0=L?r[0]+3:x+9;
+  cx.globalAlpha=i===famSel?1:s[4]?.95:.75;cx.fillStyle='#fff';cx.fillText(t,x0,y);
+  if(s[8]){cx.font='400 '+(fs*.8).toFixed(1)+'px Helvetica Neue,Helvetica,Arial,sans-serif';cx.globalAlpha*=.7;cx.fillText(s[8],x0+5+tw,y+1)}
+  cx.globalAlpha=1;cx.fillStyle=s[4]||i===FAM.r?'#f0628f':'#fff';cx.beginPath();cx.arc(x,y,i===FAM.r?4.5:s[4]?2.4:1.6,0,6.283);cx.fill();return true};
+ if(famSel>=0)put(famSel);
+ for(const [,i] of cand){if(k>=maxL)break;if(i===famSel)continue;if(put(i))k++}
+ const rx=FPP[FAM.r*3],ry=FPP[FAM.r*3+1];if(FPP[FAM.r*3+2]>0){cx.globalAlpha=.9;cx.strokeStyle='#f0628f';cx.lineWidth=1.5;cx.beginPath();cx.arc(rx,ry,9,0,6.283);cx.stroke()}
+ cx.globalAlpha=1}
+// ---- le ispirazioni: altri corpi celesti nell'emisfero davanti, tra le costellazioni delle opere ----
+// tipo: quasar, galassia, pulsar, nebulosa, supernova, magnetar, doppia (le coppie di lottatori); [az, alt] in gradi
+const INS=[
+ ['Ludwig van Beethoven','quasar',-28,24,'#fff1c8'],['George Gershwin','galassia',28,18,'#cfe0ff'],['Charles Ives','galassia',-32,-10,'#ffe2c4'],['Olivier Messiaen','galassia',30,-12,'#f4d6ff'],
+ ['Juan Tamariz','pulsar',0,38,'#bfe9ff'],['Lennart Green','pulsar',18,54,'#d7f3ff'],['Dai Vernon','pulsar',-18,54,'#e6f0ff'],
+ ['Mark Rothko','nebulosa',-40,-50,'#ff6a3d'],['Joan Miró','nebulosa',40,-56,'#ffd23f'],
+ ['Lucio Fontana','supernova',-84,-34,'#ffd9f0'],['Alberto Burri','supernova',84,22,'#ff9a4d'],
+ ['Kazuchika Okada','magnetar',-48,10,'#ffd36b'],['Chris Hero','magnetar',48,6,'#c7b6ff'],['Super Dragon','magnetar',-40,70,'#ff7a7a'],['Stan Hansen','magnetar',40,72,'#ffcf9e'],
+ ['Shinsuke Nakamura','magnetar',-20,-38,'#e7a6ff'],['Roman Reigns','magnetar',22,-40,'#ffe08a'],['Jon Moxley','magnetar',-82,-62,'#ff9db0'],['Zack Sabre Jr.','magnetar',82,-62,'#a9f0ff'],
+ ['The New Level','doppia',-84,12,'#ffe7b0'],['FTR','doppia',84,-12,'#d9e4ff']].map(([n,k,az,al,c],i)=>{const a=az*Math.PI/180,b=al*Math.PI/180,d=2300+fh(i,40)*500;
+ return {n,k,c,p:[Math.sin(a)*Math.cos(b)*d,-Math.sin(b)*d,Math.cos(a)*Math.cos(b)*d],R:(k==='nebulosa'?170:k==='supernova'?120:k==='galassia'?130:k==='quasar'?90:70)*1.7,ph:fh(i,41)*6.283,sc:[0,0,0]}});
+const INSD={quasar:'quasar: il nucleo più luminoso di una galassia lontana',galassia:'galassia a spirale',pulsar:'pulsar: una stella che gira e lampeggia con precisione',nebulosa:'nebulosa: una nuvola di gas colorato',
+ supernova:'resto di supernova: un guscio esploso',magnetar:'magnetar: la stella con il campo magnetico più forte',doppia:'stella doppia: due stelle che girano insieme'};
+let insSel=-1;
+function showIns(i){insSel=i;famSel=-1;const o=INS[i];document.querySelector('#info h2').textContent=o.n;document.querySelector('#info p').textContent='ispirazione · '+INSD[o.k];document.body.classList.add('in')}
+function insPick(x,y){let b=-1,bd=1e9;INS.forEach((o,i)=>{if(o.sc[2]<=0)return;const d=Math.hypot(o.sc[0]-x,o.sc[1]-y);if(d<Math.max(18,o.sc[3])&&d<bd){bd=d;b=i}});return b}
+function glow(x,y,r,c,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=a;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill()}
+function drawIns(t){const T=RM?0:t/1000,o=[0,0,0],IB=[];const far=false;
+ INS.forEach((s,i)=>{s.sc[2]=-1;if(far||!project(s.p,o))return;const x=o[0],y=o[1],r=s.R*F/o[2];s.sc=[x,y,o[2],r];if(x<-r-50||x>Wd+r+50||y<-r-50||y>Hd+r+50)return;
+  cx.save();cx.globalCompositeOperation='lighter';const c=s.c,ph=s.ph;
+  if(s.k==='quasar'){glow(x,y,r*1.4,c,.5);glow(x,y,r*.35,'#fff',.9);cx.globalAlpha=.55;cx.strokeStyle=c;cx.lineWidth=Math.max(1,r*.04);cx.beginPath();cx.moveTo(x,y-r*1.8);cx.lineTo(x,y+r*1.8);cx.stroke()}
+  else if(s.k==='galassia'){const G=GS[14+i%10];cx.globalAlpha=.95;cx.translate(x,y);cx.rotate(ph+T*.01);cx.scale(1,.6);cx.drawImage(G.c,-r,-r,r*2,r*2);cx.setTransform(dpr,0,0,dpr,0,0);glow(x,y,r*.25,'#fff6e0',.7)}
+  else if(s.k==='pulsar'){const a=ph+T*1.6,L=r*2.2,pu=.55+.45*Math.max(0,Math.sin(T*6+ph));cx.globalAlpha=.35*pu;cx.fillStyle=c;
+   for(const sg of [0,Math.PI]){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+Math.cos(a+sg-.12)*L,y+Math.sin(a+sg-.12)*L);cx.lineTo(x+Math.cos(a+sg+.12)*L,y+Math.sin(a+sg+.12)*L);cx.closePath();cx.fill()}
+   glow(x,y,r*.6,c,.6*pu);glow(x,y,r*.18,'#fff',1)}
+  else if(s.k==='nebulosa'){cx.globalCompositeOperation='source-over';
+   if(s.n==='Mark Rothko'){[['#c8321e',-.35],['#ff8a3d',.3],['#5a1020',.9]].forEach(([cc,dy],k)=>{cx.globalAlpha=.42;cx.filter='blur('+Math.max(2,r*.12).toFixed(0)+'px)';cx.fillStyle=cc;cx.fillRect(x-r*.9,y+r*(dy-.3),r*1.8,r*.5)});cx.filter='none'}
+   else{[['#e8322a',-.4,-.2],['#1d4fd6',.35,.25],['#ffd23f',.1,-.45],['#111',-.15,.35]].forEach(([cc,dx,dy])=>{glow(x+dx*r,y+dy*r,r*.5,cc,.55)});cx.globalAlpha=.7;cx.strokeStyle='#111';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x-r*.6,y+r*.1);cx.bezierCurveTo(x-r*.2,y-r*.5,x+r*.2,y+r*.6,x+r*.7,y-r*.1);cx.stroke();
+    [[.5,-.5],[-.6,-.45],[.65,.4]].forEach(([dx,dy])=>{cx.fillStyle='#fff';cx.globalAlpha=.9;cx.beginPath();cx.arc(x+dx*r,y+dy*r,Math.max(1.2,r*.04),0,6.283);cx.fill()})}}
+  else if(s.k==='supernova'){const pr=.9+.06*Math.sin(T*.4+ph);glow(x,y,r*1.2*pr,c,.25);cx.globalAlpha=.7;cx.strokeStyle=c;
+   for(let k=0;k<26;k++){const a=k/26*6.283+ph,j=.85+.25*fh(i*31+k,42);cx.lineWidth=Math.max(.8,r*.03);cx.beginPath();cx.arc(x,y,r*j*pr,a,a+.22);cx.stroke()}
+   cx.globalCompositeOperation='source-over';if(s.n==='Lucio Fontana'){cx.globalAlpha=.8;cx.strokeStyle='#14123a';cx.lineWidth=Math.max(1.5,r*.05);cx.beginPath();cx.moveTo(x-r*.15,y-r*.5);cx.quadraticCurveTo(x+r*.05,y,x-r*.05,y+r*.5);cx.stroke()}
+   else{for(let k=0;k<5;k++){glow(x+(fh(i,50+k)-.5)*r,y+(fh(i,60+k)-.5)*r,r*.22,'#2a1408',.6)}}}
+  else if(s.k==='magnetar'){cx.globalAlpha=.45;cx.strokeStyle=c;cx.lineWidth=1;const tl=.2*Math.sin(T*.5+ph);cx.translate(x,y);cx.rotate(ph+tl);
+   for(const k of [.5,.8,1.1]){for(const sg of [1,-1]){cx.beginPath();cx.ellipse(sg*r*k*.55,0,r*k*.55,r*k*.32,0,0,6.283);cx.stroke()}}cx.setTransform(dpr,0,0,dpr,0,0);
+   glow(x,y,r*.55,c,.75);glow(x,y,r*.15,'#fff',1)}
+  else if(s.k==='doppia'){const a=ph+T*.7,dd=r*.45;for(const sg of [1,-1]){const X=x+Math.cos(a)*dd*sg,Y=y+Math.sin(a)*dd*sg*.5;glow(X,Y,r*.45,c,.7);glow(X,Y,r*.12,'#fff',1)}}
+  cx.restore();
+  const fz=Math.max(0,Math.min(PH?12:13,4200*F/o[2]/D0*13/4.2));if(fz<6&&i!==insSel)return;const ly=y+Math.max(r*1.05,6)+fz*.8;cx.font='600 '+fz.toFixed(1)+'px Helvetica Neue,Helvetica,Arial,sans-serif';const tw=cx.measureText(s.n).width,bx=[x-tw/2-3,ly-fz*.6,x+tw/2+3,ly+fz*(fz>9?1.9:.6)];
+  if(IB.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])&&i!==insSel)return;IB.push(bx);
+  cx.globalAlpha=i===insSel?1:.85;cx.fillStyle='#fff';cx.textBaseline='middle';cx.textAlign='center';
+  cx.fillText(s.n,x,ly);if(fz>9){cx.globalAlpha*=.6;cx.font='400 '+(fz*.82).toFixed(1)+'px Helvetica Neue,Helvetica,Arial,sans-serif';cx.fillText(s.k,x,ly+fz*1.15)}cx.textAlign='left'});
+ cx.globalAlpha=1}
+// ---- la forma dei rami: quanti antenati porta ogni ramo (lo spessore) e come si piega ----
+let YT0=0;
+const SUB=new Float64Array(FAM.s.length).fill(-1);{const vis=new Uint8Array(FAM.s.length);
+ const sz=i=>{if(SUB[i]>=0)return SUB[i];if(vis[i])return 1;vis[i]=1;let s=1;for(const p of PAR[i]||[])s+=sz(p);SUB[i]=Math.min(s,1e9);return SUB[i]};for(let i=0;i<FAM.s.length;i++)sz(i)}
+// ogni ramo continua la curva del ramo da cui nasce, come in un albero vero; lo spessore segue quanti antenati porta
+const LK=(()=>{const DIR={},nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};DIR[FAM.r]=[0,-1,0];
+ const L0=FAM.l.map(([a,b,c])=>({a,b,c,g:Math.max(0,FAM.s[a][6]-1)})).sort((x,y)=>x.g-y.g);
+ for(const L of L0){const A=FP[L.a],B=FP[L.b],v=[A[0]-B[0],A[1]-B[1],A[2]-B[2]],d=Math.hypot(...v)||1,di=DIR[L.b]||[0,-1,0],
+  t=nrm([di[0]*.5+v[0]/d*.5,di[1]*.5+v[1]/d*.5-.15,di[2]*.5+v[2]/d*.5]);L.k=[B[0]+t[0]*d*.5,B[1]+t[1]*d*.5,B[2]+t[2]*d*.5];L.w=5*Math.sqrt(SUB[L.a]);
+  L.ta=di;L.tb=nrm([v[0]/d*.75+t[0]*.25,v[1]/d*.75+t[1]*.25-.12,v[2]/d*.75+t[2]*.25]);if(!DIR[L.a])DIR[L.a]=L.tb}return L0})();
+const LKM=new Map(LK.map(L=>[L.b*65536+L.a,L]));
+// le radici: cinque radici grosse (opere, musica, magia, arte, lotta) che si dividono fino a ognuna
+// le radici: si dividono come i rami, ma verso il basso e larghe; ogni divisione separa i gruppi (opere, musica, magia, arte, lotta) e poi le singole cose
+const WT=[],RSEG=[];(()=>{const grp={opere:[],musica:[],magia:[],arte:[],lotta:[]};
+ W.forEach((w,i)=>{if(CS[i]&&CS[i][w.main])grp.opere.push({w:i})});
+ const cat={quasar:'musica',galassia:'musica',pulsar:'magia',nebulosa:'arte',supernova:'arte',magnetar:'lotta',doppia:'lotta'};INS.forEach(o=>{o.R/=1.7;grp[cat[o.k]].push({o})});
+ const tree=Object.values(grp).filter(v=>v.length),cnt=x=>Array.isArray(x)?x.reduce((s,y)=>s+cnt(y),0):1,cT=1-Math.cos(1.45);
+ const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+ const at=(a,b,r)=>{const ph=a*6.283+.7,ct=1-b*cT,st=Math.sqrt(Math.max(0,1-ct*ct));return [X0+st*Math.cos(ph)*r,YB+ct*r*.7+r*.18,Z0+st*Math.sin(ph)*r]};
+ const seg=(A,B,c,d,din)=>{const v=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],L=Math.hypot(...v)||1,t=nrm([din[0]*.3+v[0]/L*.7,din[1]*.3+v[1]/L*.7+.12,din[2]*.3+v[2]/L*.7]),k=[A[0]+t[0]*L*.5,A[1]+t[1]*L*.5,A[2]+t[2]*L*.5];
+  const dout=nrm([v[0]/L*.8+t[0]*.2,v[1]/L*.8+t[1]*.2+.15,v[2]/L*.8+t[2]*.2]);RSEG.push({A,B,k,w:58*Math.sqrt(c),d,ta:din,tb:dout});return dout};
+ const bend=(from,T,din)=>{const v=[T[0]-from[0],T[1]-from[1],T[2]-from[2]],L=Math.hypot(...v)||1,g=v.map(x=>x/L),q=nrm([din[0]*.5+g[0]*.5,din[1]*.5+g[1]*.5+.1,din[2]*.5+g[2]*.5]);return [from[0]+q[0]*L*.85,from[1]+q[1]*L*.85,from[2]+q[2]*L*.85]};
+ let tipN=0;const go=(items,R,from,d,r0,din)=>{if(items.length===1&&Array.isArray(items[0]))items=items[0];
+  if(items.length===1){const it=items[0],k=tipN++,p=bend(from,at((R[0]+R[1])/2,(R[2]+R[3])/2,Math.max(r0+420,1700+fh(k,72)*600)),din);seg(from,p,1,d,din);if(it.o)it.o.p=p;else WT.push({i:it.w,p});return}
+  const tw=cnt(items);let h=0,acc=0;while(h<items.length-1&&acc+cnt(items[h])<=tw/2)acc+=cnt(items[h++]);if(h===0){acc=cnt(items[0]);h=1}
+  const alongA=(R[1]-R[0])*1.6>(R[3]-R[2]);[[items.slice(0,h),0,acc/tw],[items.slice(h),acc/tw,1]].forEach(([part,f0,f1])=>{
+   const S=alongA?[R[0]+(R[1]-R[0])*f0,R[0]+(R[1]-R[0])*f1,R[2],R[3]]:[R[0],R[1],R[2]+(R[3]-R[2])*f0,R[2]+(R[3]-R[2])*f1],c=cnt(part),r=r0+330+fh(tipN*7+d,73)*160;
+   if(c===1){go(part,S,from,d,r0,din);return}const p=bend(from,at((S[0]+S[1])/2,(S[2]+S[3])/2,r),din);const dout=seg(from,p,c,d,din);go(part,S,p,d+1,r,dout)})};
+ go(tree,[0,1,0,1],YGB,0,120,[0,1,0])})();
+// direzione in ogni nodo = metà strada tra il ramo che arriva e quelli che partono: la curva si divide la svolta tra i due pezzi, così non ci sono angoli
+{const nv=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},ch=(A,B)=>nv([B[0]-A[0],B[1]-A[1],B[2]-A[2]]),add=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
+ const out={},inc={};LK.forEach(L=>{const c=ch(FP[L.b],FP[L.a]);inc[L.a]=c;(out[L.b]=out[L.b]||[]).push(c)});inc[FAM.r]=[0,-1,0];
+ const T=p=>{const i=inc[p]||[0,-1,0],o=out[p];if(!o)return i;let m=[0,0,0];o.forEach(c=>m=add(m,c,1/o.length));return nv(add(i,m,1))};
+ const TT={};LK.forEach(L=>{L.ta=TT[L.b]||(TT[L.b]=T(L.b));L.tb=TT[L.a]||(TT[L.a]=T(L.a))});
+ const ro=new Map(),ri=new Map();RSEG.forEach(R=>{const c=ch(R.A,R.B);ri.set(R.B,c);if(!ro.has(R.A))ro.set(R.A,[]);ro.get(R.A).push(c)});ri.set(YGB,[0,1,0]);
+ const RT=P=>{const i=ri.get(P)||[0,1,0],o=ro.get(P);if(!o)return i;let m=[0,0,0];o.forEach(c=>m=add(m,c,1/o.length));return nv(add(i,m,1))};
+ RSEG.forEach(R=>{R.ta=RT(R.A);R.tb=RT(R.B)})}
+// i fili del tronco non finiscono: in alto ognuno prosegue dentro un ramo, e poi in uno dei due genitori, fino in fondo alla chioma; in basso prosegue in una radice
+const TFIB=(()=>{const byC={},byA=new Map();LK.forEach(L=>{(byC[L.b]=byC[L.b]||[]).push(L)});RSEG.forEach(R=>{if(!byA.has(R.A))byA.set(R.A,[]);byA.get(R.A).push(R)});
+ const pick=(arr,wf,h)=>{const t=arr.reduce((x,y)=>x+wf(y),0);let r=h*t;for(const y of arr){r-=wf(y);if(r<=0)return y}return arr[arr.length-1]};
+ return Array.from({length:64},(_,k)=>{const up=[],dn=[];let c=FAM.r;for(let d=0;d<9;d++){const L=byC[c];if(!L||!L.length)break;const x=pick(L,y=>y.w+40,fh(k,160+d));up.push(x);c=x.a}
+  let a=YGB;for(let d=0;d<6;d++){const R=byA.get(a);if(!R||!R.length)break;const x=pick(R,y=>y.w*y.w,fh(k,180+d));dn.push(x);a=x.B}
+  return {ph:k/64*6.283+(fh(k,142)-.5)*.08,jr:.35+.65*Math.sqrt(fh(k,140)),sp:.55+(fh(k,141)-.5)*.06,up,dn}})})();
+
+
+function frame(t){const dt=Math.min(.05,(t-tPrev)/1000);tPrev=t;
+ if(fly){const k=Math.min(1,(t-fly.t0)/fly.ms),e=ease(k);for(const key of ['x','y','z'])tgt[key]=fly.from[key]+(fly.to[key]-fly.from[key])*e;if(fly.to.yaw!=null){dyaw=fly.from.yaw+(fly.to.yaw-fly.from.yaw)*e;dpit=fly.from.pitch+(fly.to.pitch-fly.from.pitch)*e}if(k>=1)fly=null}
+ if(!fly&&!document.body.classList.contains('bio')){
+  if(ZM>1.7){let bi=-1,bd=1e9;CS.forEach((S,j)=>{const c=[0,0,0];let n=0,sx=0,sy=0;S.forEach(st=>{if(project(st.p,c)){sx+=c[0];sy+=c[1];n++}});if(!n)return;const d=Math.hypot(sx/n-Wd/2,sy/n-Hd/2);if(d<bd){bd=d;bi=j}});
+   if(bi>=0&&bd<Math.min(Wd,Hd)*.28&&bi!==cur)focus(bi)}
+  if(cur!=null&&ZM<focusZ*.55)unfocus()}
+ if(!drag){if(Math.abs(vx)+Math.abs(vy)>.0005){dyaw+=vx*dt;dpit=Math.max(-1.35,Math.min(1.35,dpit+vy*dt));const f=Math.pow(.06,dt);vx*=f;vy*=f}
+  if(sv){scrollY=Math.max(0,Math.min(maxScroll(),scrollY+sv*dt));tgt.y=home.y+scrollY;sv*=Math.pow(.04,dt);if(Math.abs(sv)<1)sv=0}
+  }
+ if(!RM)spin+=dt;
+ ZM+=(zt-ZM)*Math.min(1,dt*8);F=F0*ZM;
+ // anche da fermo la telecamera respira: le stelle vicine si spostano più di quelle lontane
+ const bx=0,by=0;
+ const ox=0,oy=0;
+ const sw=dyaw,sp=-dpit;
+ const L=1-Math.pow(.001,dt);cam.x+=(tgt.x+ox-cam.x)*L;cam.y+=(tgt.y+oy-cam.y)*L;cam.z+=(tgt.z-cam.z)*L;cam.yaw+=(sw-cam.yaw)*L;cam.pitch+=(sp-cam.pitch)*L;
+ const sig=[cam.x,cam.y,cam.z,cam.yaw,cam.pitch,ZM].map(v=>v.toFixed(4)).join()+'|'+cur+'|'+famSel+'|'+insSel+'|'+showLinks+'|'+(RM?0:Math.floor(t/66))+'|'+hover+'|'+isN()+'|'+imA.map(v=>v.toFixed(2)).join()+'|'+Wd+'x'+Hd+'|'+imgReady;
+ if(sig===lastSig){requestAnimationFrame(frame);return}lastSig=sig;const t0=performance.now();
+ cx.clearRect(0,0,Wd,Hd);
+ const tw=t/1000;
+ let lc='';const stp=QL>.7?1:QL>.45?2:3;if(GL){drawGas(t);glStars();cx.drawImage(gv,0,0,Wd,Hd)}else for(let i=0;i<BG.length;i+=stp){const b=BG[i];if(!project(b,P))continue;if(P[0]<-4||P[0]>Wd+4||P[1]<-4||P[1]>Hd+4)continue;
+  const s=Math.min(2.8,b[3]*Math.sqrt(D0/P[2])*.95+.6);let a=Math.min(1,b[4]*Math.min(1,2600/P[2]+.5));cx.globalAlpha=a;if(b[5]!==lc){cx.fillStyle=b[5];lc=b[5]}
+  if(s>2.2){cx.beginPath();cx.arc(P[0],P[1],s/2,0,6.283);cx.fill()}else cx.fillRect(P[0]-s/2,P[1]-s/2,s,s)}
+ // i disegni di Simone: compaiono quando entri nella costellazione
+ W.forEach((w,i)=>{if(!w.img)return;imA[i]+=((cur===i?1:0)-imA[i])*Math.min(1,dt*(cur===i?1.6:.55));if(imA[i]<.01)return;const im=IMG[w.img[0]],PL=PLANE[i];if(!im||!im.complete||!im.naturalWidth||!PL)return;
+  const [n,ix,iy,iw,ih]=w.img,N=10,G=[];for(let a=0;a<=N;a++){G.push([]);for(let b=0;b<=N;b++){const X=ix+iw*b/N,Y=iy+ih*a/N,o=[0,0,0];G[a].push(project([PL[0][0]*X+PL[0][1]*Y+PL[0][2],PL[1][0]*X+PL[1][1]*Y+PL[1][2],PL[2][0]*X+PL[2][1]*Y+PL[2][2]],o)?o:null)}}
+  const src=isN()&&n!=='quadrante'?nightImg(im):im;cx.save();cx.globalAlpha=imA[i]*.85;const sw=im.naturalWidth/N,sh=im.naturalHeight/N;
+  for(let a=0;a<N;a++)for(let b=0;b<N;b++){const A=G[a][b],B=G[a][b+1],C=G[a+1][b];if(!A||!B||!C||!G[a+1][b+1])continue;
+   if(Math.max(Math.abs(B[0]-A[0]),Math.abs(C[1]-A[1]),Math.abs(B[1]-A[1]),Math.abs(C[0]-A[0]))>Wd*1.5)continue;
+   cx.setTransform(dpr*(B[0]-A[0])/sw,dpr*(B[1]-A[1])/sw,dpr*(C[0]-A[0])/sh,dpr*(C[1]-A[1])/sh,dpr*A[0],dpr*A[1]);cx.drawImage(src,b*sw,a*sh,sw+.6,sh+.6,0,0,sw+.6,sh+.6)}
+  cx.restore()});
+ drawDeep();drawFam(t);drawIns(t);
+ const ac=isN()?'#62e39a':'#f0628f';
+ CS.forEach((S,i)=>{if(Math.hypot(cam.x,cam.y,cam.z)>1500)return;const w=W[i],dim=false,on=cur===i||hover===i;
+  const Pp=S.map(s=>{const o=[0,0,0];return project(s.p,o)?o:null});
+  if(!Pp.some(p=>p&&p[0]>-300&&p[0]<Wd+300&&p[1]>-300&&p[1]<Hd+300))return;
+  cx.globalAlpha=on?.85:.6;cx.strokeStyle='#fff';cx.lineWidth=1;cx.beginPath();
+  w.l.forEach(([a,b])=>{const A=Pp[a],B=Pp[b];if(!A||!B)return;cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1])});cx.stroke();
+  S.forEach((s,j)=>{const A=Pp[j];if(!A)return;const anc=w.img&&ANC[w.img[0]]&&(j in ANC[w.img[0]]);const r=Math.max(anc?3.2:.9,(s.main?4.2:1+s.m*.55)*D0/A[2]*(cur===i?1.25:1)*(anc?1.6:1));cx.globalAlpha=dim?.15:1;cx.fillStyle=s.main?ac:'#fff';cx.beginPath();cx.arc(A[0],A[1],Math.min(r,PH?(cur===i?6:4.5):(cur===i?9:7)),0,6.283);cx.fill()});
+  const m=Pp[w.main];if(m&&!dim&&cur!==i){cx.globalAlpha=1;cx.fillStyle='#fff';cx.font='600 '+(PH?13:14)+'px Helvetica Neue,Helvetica,Arial,sans-serif';cx.textBaseline='middle';cx.textAlign='left';cx.fillText(w.t,m[0]+11,m[1])}
+  if(cur===i){const Lb=LAB[i];cx.font='400 '+(PH?13:15)+'px Helvetica Neue,Helvetica,Arial,sans-serif';cx.textBaseline='middle';
+   for(const j in Lb){const A=Pp[j];if(!A)continue;const left=(w.lal||[]).includes(+j);cx.globalAlpha=1;cx.fillStyle='#fff';cx.textAlign=left?'right':'left';const tx=A[0]+(left?-10:10);cx.fillText(Lb[j].t,tx,A[1]);
+    if(Lb[j].u){const twd=cx.measureText(Lb[j].t).width;cx.fillRect(left?tx-twd:tx,A[1]+9,twd,1)}}cx.textAlign='left'}});
+ cx.globalAlpha=1;const ms=performance.now()-t0;avgMs=avgMs*.9+ms*.1;const iv=t-tLD;tLD=t;if(iv<200)avgIv=avgIv*.85+iv*.15;if((avgMs>22||avgIv>30)&&QL>.3){QL*=.85;avgIv=22}else if(avgMs<9&&avgIv<20&&QL<1)QL=Math.min(1,QL*1.03);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+// bio: le due definizioni e il CV, accanto ai due emisferi del cielo
+$('defs').innerHTML=BIO.it.map(p=>'<li><span>'+p.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span></li>').join('');
+function fitBio(){const cv=document.querySelector('#bio .cv');if(PH){cv.style.fontSize='';return}const cs=document.querySelector('#bio .sky').getBoundingClientRect().height,lim=cs*1.5776-cs*.05;let lo=.5,hi=1.3;for(let k=0;k<14;k++){const m=(lo+hi)/2;cv.style.fontSize=m+'em';if(cv.scrollHeight>lim)hi=m;else lo=m}cv.style.fontSize=lo+'em'}
+function openBio(){document.body.classList.add('bio');fitBio();requestAnimationFrame(drawHemis);setTimeout(drawHemis,60);const rv=document.querySelector('#bio .river');if(PH&&rv)setTimeout(()=>rv.scrollLeft=rv.scrollWidth,30)}
+function closeBio(){document.body.classList.remove('bio')}
+$('who').onclick=()=>{location.href='../'};$('bx').onclick=closeBio;
+// carta di un emisfero: proiezione azimutale, come le carte del cielo
+const TH=Math.max(...W.flatMap(w=>w.s.map(v=>Math.acos(D0/Math.hypot(v[0]-VW/2,v[1]-VH/2,D0)))))*1.12;
+function drawHemis(){if(!document.getElementById('hn'))return;[['hn',1]].forEach(([id,sg])=>{const c=$(id),r=c.getBoundingClientRect(),S=Math.round(r.width*Math.min(2,devicePixelRatio||1));if(!S)return;c.width=c.height=S;
+ const g=c.getContext('2d'),R=S/2*.96,X0=S/2,Y0=S/2,k=S/500;g.clearRect(0,0,S,S);
+ g.save();g.beginPath();g.arc(X0,Y0,R,0,6.283);g.clip();
+ const toDisk=v=>{const L=Math.hypot(v[0],v[1],v[2]),z=v[2]/L*sg;if(z<=-.6)return null;const th=Math.acos(Math.max(-1,Math.min(1,z))),ph=Math.atan2(v[1],v[0]*sg),rr=th/(Math.PI*.72)*R;if(rr>R)return null;return [X0+rr*Math.cos(ph),Y0+rr*Math.sin(ph)]};
+ let s2=99;const r2=()=>{s2=(s2*16807)%2147483647;return (s2-1)/2147483646};
+ g.fillStyle='#fff';
+ for(let i=0;i<2600;i++){const z=r2(),a=r2()*6.283,rr=Math.sqrt(1-z*z),p=toDisk([rr*Math.cos(a),rr*Math.sin(a),z*sg]);if(!p)continue;const m=Math.pow(r2(),3);g.globalAlpha=.25+m*.6;const sz=(.6+m*1.8)*k;g.fillRect(p[0]-sz/2,p[1]-sz/2,sz,sz)}
+ g.globalAlpha=.22;for(let i=0;i<MW.length;i+=2){const p=toDisk(mwDir(MW[i][0],MW[i][1]));if(p)g.fillRect(p[0],p[1],.7*k,.7*k)}
+ if(sg>0){const dirOf=(X,Y)=>[X-VW/2,Y-VH/2,D0];
+  W.forEach((w,wi)=>{const Q=CS[wi].map(st=>toDisk(st.p));if(Q.some(x=>!x))return;const im=w.img&&IMG[w.img[0]];if(im&&im.complete&&im.naturalWidth){const T=fitAff(w.s,Q);if(T){g.save();g.globalAlpha=.62;if(isN()&&w.img[0]!=='quadrante')g.filter='brightness(0) invert(.9)';g.setTransform(T[0],T[3],T[1],T[4],T[2],T[5]);g.drawImage(im,w.img[1],w.img[2],w.img[3],w.img[4]);g.restore()}}
+   g.globalAlpha=.75;g.strokeStyle='#fff';g.lineWidth=Math.max(1,S/700);g.beginPath();w.l.forEach(([a,b])=>{g.moveTo(Q[a][0],Q[a][1]);g.lineTo(Q[b][0],Q[b][1])});g.stroke();
+   w.s.forEach((v,j)=>{g.globalAlpha=1;g.fillStyle=j===w.main?(isN()?'#62e39a':'#f0628f'):'#fff';g.beginPath();g.arc(Q[j][0],Q[j][1],(j===w.main?3.4:1.3+v[2]*.4)*k,0,6.283);g.fill()})})}
+ g.restore();g.globalAlpha=.55;g.strokeStyle='#fff';g.lineWidth=Math.max(1,S/600);g.beginPath();g.arc(X0,Y0,R,0,6.283);g.stroke();
+ g.globalAlpha=.14;[1/3,2/3].forEach(f=>{g.beginPath();g.arc(X0,Y0,R*f,0,6.283);g.stroke()});g.globalAlpha=1})}
+Object.values(IMG).forEach(im=>im.addEventListener('load',()=>{if(document.body.classList.contains('bio'))drawHemis()}));
+if(q.get('in'))setTimeout(()=>enter(+q.get('in')),300);if(q.get('mx')){mx=+q.get('mx');my=+(q.get('my')||0)}
+if(q.get('yaw')){dyaw=+q.get('yaw');dpit=+(q.get('pit')||0);lastTouch=1e12}
+if(q.get('bio'))setTimeout(openBio,300);
+if(q.get('test'))setTimeout(()=>{document.title='T3D bg:'+BG.length+' cons:'+CS.length},800);
+</script></body></html>
