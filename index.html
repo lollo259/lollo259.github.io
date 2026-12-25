@@ -224,7 +224,7 @@ body.phone nav #qb{flex-basis:100%;width:100%}body.phone nav a{font-size:18px}bo
 body.in h1,body.in nav{opacity:0;pointer-events:none}
 body.in #back,body.in #info{opacity:1;pointer-events:auto}
 @media (max-width:760px){h1{font-size:46px;top:5vh}#top{top:5vh}}
-#c3{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:0}body.in #c3{touch-action:pan-y}#c3.hand{cursor:pointer}#c3.grabbing{cursor:grabbing}#sky,#scale{opacity:0!important;pointer-events:none!important}
+#c3{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:0}body.in #c3{touch-action:none}#c3.hand{cursor:pointer}#c3.grabbing{cursor:grabbing}#sky,#scale{opacity:0!important;pointer-events:none!important}
 #bio .cov,#bio #tl,#bio #tlh,#bio #b2,#bio .sig{display:none!important}
 #bio{overflow-x:hidden}#bio .w ol{list-style:none;padding:0!important;margin:0!important}#bio .w ol li{margin:0!important;padding:0!important}#bio .w ol li::before{content:none!important;display:none!important}
 #bio .g{--cs:min(44vw,86vh);display:grid;grid-template-columns:var(--cs) var(--cs);grid-template-rows:var(--cs) var(--cs);row-gap:calc(var(--cs)*.12);justify-content:center}
@@ -334,7 +334,7 @@ function unfocus(){cur=null;window.L2&&L2.leave(1)}
 function leave(){cur=null;goTo({x:0,y:0,z:0},1700)}
 // trascinare gira la cupola in ogni direzione; sul telefono, su e giù col dito scorre
 let downAt=null,drag=false,lastX=0,lastY=0,lastT=0,axis=null;
-cv.addEventListener('pointerdown',e=>{if(PT.size>=1&&e.isPrimary===false)return;downAt=[e.clientX,e.clientY];lastX=e.clientX;lastY=e.clientY;lastT=performance.now();drag=true;axis=null;vx=vy=0;sv=0});
+cv.addEventListener('pointerdown',e=>{if(PT.size>=1&&e.isPrimary===false)return;if(e.pointerType==='touch'&&document.body.classList.contains('in')&&e.clientY>innerHeight*.78&&PT.size<2)return;downAt=[e.clientX,e.clientY];lastX=e.clientX;lastY=e.clientY;lastT=performance.now();drag=true;axis=null;vx=vy=0;sv=0});
 addEventListener('pointermove',e=>{if(!drag||!downAt)return;const now=performance.now(),dxp=e.clientX-lastX,dyp=e.clientY-lastY;
  if(PT.size>=2)return;if(!axis&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>8)axis='turn';
  if(axis)cv.classList.add('grabbing');
@@ -676,7 +676,7 @@ C.forEach(g=>{g.querySelectorAll('line').forEach(l=>{const L=Math.hypot(l.x2.bas
  const goUp=()=>{if(Date.now()-busy<1200)return;busy=Date.now();const y=B0.scrollTop,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/480),e=1-Math.pow(1-k,3);B0.scrollTop=y*(1-e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
  addEventListener('wheel',e=>{if(!B0.classList.contains('in'))return;if(atTop()&&e.deltaY>4){e.preventDefault();goDown()}else if(e.deltaY<-4&&B0.scrollTop>innerHeight*.5&&B0.scrollTop<=innerHeight*1.02&&$('proj').getBoundingClientRect().top>-5){e.preventDefault();goUp()}},{passive:false});
  addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
- addEventListener('touchmove',e=>{if(y0==null||!B0.classList.contains('in'))return;const dy=y0-e.touches[0].clientY;if(atTop()&&dy>30){e.preventDefault();y0=null;goDown()}},{passive:false});
+ addEventListener('touchmove',e=>{if(y0==null||!B0.classList.contains('in'))return;const dy=y0-e.touches[0].clientY;if(atTop()&&y0<innerHeight*.78){if(e.cancelable)e.preventDefault();return}if(atTop()&&dy>30){e.preventDefault();y0=null;goDown()}},{passive:false});
  addEventListener('touchend',()=>{y0=null},{passive:true});
  addEventListener('keydown',e=>{if((e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')&&atTop()&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();goDown()}})}
 // portfolio
