@@ -136,8 +136,10 @@ ol{margin:10px 0 0 20px;color:var(--soft);font-size:14px}ol li{margin:4px 0}
 <input type="file" id="fin" class="hide">
 <script>
 (()=>{
-const REPO='lollo259/lollo259.github.io',BR='main',q=new URLSearchParams(location.search),API=q.get('api')||'https://api.github.com';
-const SITE=q.get('site')||'/';
+const REPO='lollo259/lollo259.github.io',BR='main',q0=new URLSearchParams(location.search);
+// i parametri di prova (finto GitHub) valgono solo sul computer di prova, mai sul sito vero: la chiave va solo a GitHub
+const LOCAL=/^(127\.0\.0\.1|localhost)$/.test(location.hostname),q=LOCAL?q0:new URLSearchParams();
+const API=q.get('api')||'https://api.github.com',SITE='/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let TOK=localStorage.getItem('lw-editor-token')||'',D=null,ORIG='',FILES={},DOS=new Set(),cur=-1,mode='stelle',sel=-1,lineA=-1,IMG={};
