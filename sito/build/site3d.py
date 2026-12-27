@@ -16,7 +16,7 @@ def rep(src, a, b, n=1):
     return src.replace(a, b, n)
 
 # ---------- motore 3D, senza la sua interfaccia ----------
-W = json.load(open(D + '/cielo3d-W.json', encoding='utf-8'))
+W = json.load(open(TMP + '/W3.json', encoding='utf-8'))
 for w in W:
     if w.get('img') and w['img'][0] == 'libro':
         w['img'][0] = 'quadrante'

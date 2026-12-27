@@ -1,0 +1,1117 @@
+{
+ "nota": "Le opere del sito. Si modificano con l'editor (laurencewho.com/editor/).",
+ "opere": [
+  {
+   "id": "lapide",
+   "titolo": "…a lapide ad astra",
+   "sottotitolo": {
+    "it": "per pianoforte, contrabbasso, arpa, danzatrice e scultura",
+    "en": "for piano, double bass, harp, dancer and sculpture"
+   },
+   "persone": [
+    {
+     "nome": "Stefano Sciascia"
+    },
+    {
+     "nome": "Lorenzo Flori"
+    },
+    {
+     "nome": "Milica Horvat"
+    },
+    {
+     "nome": "Marta Chiusso"
+    },
+    {
+     "nome": "Andrew Quinn"
+    }
+   ],
+   "dossier": "lapide",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     610,
+     40,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      713.6,
+      58.7,
+      2.4
+     ],
+     [
+      726.0,
+      56.8,
+      2.9
+     ],
+     [
+      698.7,
+      97.8,
+      3.4
+     ],
+     [
+      742.2,
+      95.3,
+      2.4
+     ],
+     [
+      702.4,
+      221.1,
+      2.9
+     ],
+     [
+      740.3,
+      221.1,
+      3.4
+     ],
+     [
+      682.5,
+      297.8,
+      2.4
+     ],
+     [
+      765.2,
+      299.7,
+      2.9
+     ],
+     [
+      722.9,
+      320.8,
+      0.6
+     ],
+     [
+      824.8,
+      216.5,
+      2.4
+     ],
+     [
+      635.3,
+      323.6,
+      2.9
+     ],
+     [
+      778.2,
+      256.8,
+      3.4
+     ]
+    ],
+    "linee": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      6,
+      10
+     ]
+    ],
+    "principale": 8,
+    "disegno": [
+     "water",
+     610.5,
+     42.5,
+     241.0,
+     301.0
+    ],
+    "lal": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "viola",
+   "titolo": "Rapsodia in Viola",
+   "sottotitolo": {
+    "it": "per viola e fiori",
+    "en": "for viola and flowers"
+   },
+   "persone": [
+    {
+     "nome": "Duo Morpheus"
+    },
+    {
+     "nome": "Milena Petković"
+    }
+   ],
+   "dossier": "viola",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     852,
+     40,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      1022.1,
+      133.5,
+      0.03
+     ],
+     [
+      975.7,
+      158.5,
+      4.34
+     ],
+     [
+      1003.6,
+      103.7,
+      4.59
+     ],
+     [
+      934.2,
+      282.3,
+      3.52
+     ],
+     [
+      918.3,
+      173.5,
+      4.22
+     ],
+     [
+      868.9,
+      277.6,
+      3.25
+     ]
+    ],
+    "linee": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "principale": 0
+   }
+  },
+  {
+   "id": "freeland",
+   "titolo": "Freeland",
+   "sottotitolo": {
+    "it": "installazione per violino, violoncello, pianoforte e pittura",
+    "en": "installation for violin, cello, piano and painting"
+   },
+   "persone": [
+    {
+     "nome": "Tijana Drinić"
+    },
+    {
+     "nome": "Emanuele F. Ruzzier"
+    }
+   ],
+   "dossier": "freeland",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     1094,
+     40,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      1178.7,
+      167.5,
+      1.25
+     ],
+     [
+      1218.2,
+      213.9,
+      2.23
+     ],
+     [
+      1179.6,
+      271.0,
+      2.48
+     ],
+     [
+      1264.1,
+      150.8,
+      2.86
+     ],
+     [
+      1263.5,
+      245.0,
+      3.89
+     ],
+     [
+      1110.9,
+      306.9,
+      3.21
+     ],
+     [
+      1256.1,
+      79.1,
+      3.76
+     ]
+    ],
+    "linee": [
+     [
+      5,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "principale": 0
+   }
+  },
+  {
+   "id": "modern",
+   "titolo": "Modern Times",
+   "sottotitolo": {
+    "it": "per due pianoforti",
+    "en": "for two pianos"
+   },
+   "persone": [
+    {
+     "nome": "Duo En Blanc Et Noir"
+    },
+    {
+     "nome": "Matteo Di Bella"
+    }
+   ],
+   "dossier": "modern",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     610,
+     346,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      629.0,
+      414.6,
+      1.16
+     ],
+     [
+      675.9,
+      367.4,
+      1.58
+     ],
+     [
+      663.1,
+      471.0,
+      4.06
+     ],
+     [
+      727.7,
+      423.1,
+      4.41
+     ],
+     [
+      679.1,
+      533.7,
+      3.5
+     ],
+     [
+      778.0,
+      516.7,
+      3.06
+     ],
+     [
+      645.4,
+      630.6,
+      3.58
+     ]
+    ],
+    "linee": [
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      6
+     ]
+    ],
+    "principale": 0
+   }
+  },
+  {
+   "id": "asombros",
+   "titolo": "Asombros",
+   "sottotitolo": {
+    "it": "concerto per mago ed ensemble",
+    "en": "concerto for magician and ensemble"
+   },
+   "persone": [
+    {
+     "nome": "Diego Allegri",
+     "link": "https://www.instagram.com/diegoallegri/"
+    },
+    {
+     "nome": "Nicolò Tosin"
+    },
+    {
+     "nome": "Isacco Lenhardt"
+    },
+    {
+     "nome": "Gabinete radiofónico de ilusiones"
+    },
+    {
+     "nome": "Trio Ives"
+    },
+    {
+     "nome": "Duo Morpheus"
+    }
+   ],
+   "dossier": "asombros",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     731,
+     652,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      869.2,
+      891.6,
+      0.18
+     ],
+     [
+      847.6,
+      854.2,
+      3.35
+     ],
+     [
+      825.7,
+      837.3,
+      2.25
+     ],
+     [
+      826.7,
+      782.3,
+      1.64
+     ],
+     [
+      808.8,
+      838.2,
+      1.69
+     ],
+     [
+      765.5,
+      795.1,
+      0.45
+     ],
+     [
+      812.5,
+      770.9,
+      3.39
+     ],
+     [
+      901.1,
+      754.5,
+      4.64
+     ],
+     [
+      798.8,
+      861.5,
+      1.74
+     ],
+     [
+      747.9,
+      778.6,
+      4.12
+     ],
+     [
+      876.5,
+      718.4,
+      4.06
+     ]
+    ],
+    "linee": [
+     [
+      9,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      8,
+      4
+     ]
+    ],
+    "principale": 0
+   }
+  },
+  {
+   "id": "water",
+   "titolo": "Be Water",
+   "sottotitolo": {
+    "it": "cortometraggio per illustratore, pianoforte, voce barocca e narratore",
+    "en": "short film for illustrator, piano, baroque voice and narrator"
+   },
+   "persone": [
+    {
+     "nome": "Simone Pinna",
+     "link": "https://www.instagram.com/sime1art/"
+    },
+    {
+     "nome": "Evita Bertolini"
+    },
+    {
+     "nome": "Isacco Lenhardt"
+    }
+   ],
+   "dossier": "water",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     852,
+     346,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      903.3,
+      432.3,
+      2.4
+     ],
+     [
+      1043.9,
+      433.2,
+      2.9
+     ],
+     [
+      929.6,
+      474.7,
+      3.4
+     ],
+     [
+      1017.6,
+      477.2,
+      2.4
+     ],
+     [
+      978.7,
+      465.4,
+      0.6
+     ],
+     [
+      897.4,
+      513.7,
+      3.4
+     ],
+     [
+      1047.3,
+      511.1,
+      2.4
+     ],
+     [
+      936.3,
+      508.6,
+      2.9
+     ],
+     [
+      974.4,
+      544.1,
+      3.4
+     ],
+     [
+      967.7,
+      556.8,
+      2.4
+     ]
+    ],
+    "linee": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "principale": 4,
+    "disegno": [
+     "mare",
+     852.5,
+     425.6,
+     241.0,
+     146.9
+    ],
+    "lab": {
+     "0": 0,
+     "2": 1,
+     "3": 2,
+     "9": 3
+    }
+   }
+  },
+  {
+   "id": "libro",
+   "titolo": "Il Quadrante delle emozioni",
+   "sottotitolo": {
+    "it": "libro d’arte",
+    "en": "art book"
+   },
+   "persone": [
+    {
+     "nome": "Simone Pinna",
+     "link": "https://www.instagram.com/sime1art/"
+    }
+   ],
+   "dossier": "",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     1094,
+     346,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      1190.9,
+      396.9,
+      0.6
+     ],
+     [
+      1206.4,
+      420.7,
+      2.9
+     ],
+     [
+      1232.2,
+      412.9,
+      3.4
+     ],
+     [
+      1246.9,
+      426.7,
+      2.4
+     ],
+     [
+      1289.9,
+      462.0,
+      2.9
+     ],
+     [
+      1141.0,
+      446.5,
+      3.4
+     ],
+     [
+      1125.5,
+      468.9,
+      2.4
+     ],
+     [
+      1146.1,
+      498.1,
+      2.9
+     ],
+     [
+      1131.5,
+      502.6,
+      3.4
+     ],
+     [
+      1305.4,
+      501.6,
+      2.4
+     ],
+     [
+      1250.3,
+      501.6,
+      2.9
+     ],
+     [
+      1168.5,
+      517.9,
+      3.4
+     ],
+     [
+      1280.4,
+      548.1,
+      2.4
+     ],
+     [
+      1240.8,
+      567.9,
+      2.9
+     ]
+    ],
+    "linee": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      13,
+      11
+     ],
+     [
+      11,
+      7
+     ]
+    ],
+    "principale": 0,
+    "disegno": [
+     "libro",
+     1094.5,
+     350.1,
+     241.0,
+     297.9
+    ]
+   },
+   "definizione": {
+    "it": [
+     "Un quadrato in cui collocare le emozioni: l’arte come incontro di quattro domini, l’artista, l’opera, il pubblico e il luogo, e la bolla che si forma dove si toccano.",
+     "Lo squared circle, il ring del wrestling: il cerchio diventato quadrato, dove le emozioni diventano un luogo e le storie restano."
+    ],
+    "en": [
+     "A square in which to place the emotions: art as the meeting of four domains, the artist, the work, the audience and the place, and the bubble that forms where they touch.",
+     "The squared circle, the wrestling ring: the circle turned square, where emotions become a place and the stories remain."
+    ]
+   }
+  },
+  {
+   "id": "papa",
+   "titolo": "Papatūānuku",
+   "sottotitolo": {
+    "it": "libro e partitura concettuale",
+    "en": "book and conceptual score"
+   },
+   "persone": [],
+   "dossier": "papa",
+   "visibile": false,
+   "cielo": {
+    "riquadro": [
+     610,
+     652,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      691.2,
+      795.3,
+      3.64
+     ],
+     [
+      663.8,
+      758.3,
+      3.77
+     ],
+     [
+      780.1,
+      851.7,
+      4.03
+     ],
+     [
+      655.7,
+      802.4,
+      4.43
+     ],
+     [
+      626.9,
+      787.0,
+      5.15
+     ]
+    ],
+    "linee": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "principale": 0
+   }
+  },
+  {
+   "id": "road",
+   "titolo": "The Road",
+   "sottotitolo": {
+    "it": "recital pianistico attraverso l’America",
+    "en": "a piano recital across America"
+   },
+   "persone": [],
+   "dossier": "road",
+   "visibile": false,
+   "cielo": {
+    "riquadro": [
+     852,
+     652,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      945.1,
+      811.7,
+      1.76
+     ],
+     [
+      922.2,
+      813.4,
+      2.23
+     ],
+     [
+      965.5,
+      812.9,
+      3.32
+     ],
+     [
+      868.9,
+      810.5,
+      1.85
+     ],
+     [
+      1022.1,
+      796.6,
+      1.81
+     ]
+    ],
+    "linee": [
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "principale": 0
+   }
+  },
+  {
+   "id": "planets",
+   "titolo": "The Planets",
+   "sottotitolo": {
+    "it": "per due pianoforti e video",
+    "en": "for two pianos and video"
+   },
+   "persone": [
+    {
+     "nome": "Duo En Blanc Et Noir"
+    },
+    {
+     "nome": "Lorenzo Bosich"
+    },
+    {
+     "nome": "Andrew Quinn"
+    }
+   ],
+   "dossier": "planets",
+   "visibile": true,
+   "cielo": {
+    "riquadro": [
+     973,
+     652,
+     242,
+     306
+    ],
+    "stelle": [
+     [
+      1047.3,
+      787.4,
+      1.06
+     ],
+     [
+      1038.9,
+      790.3,
+      2.82
+     ],
+     [
+      1088.6,
+      783.1,
+      2.9
+     ],
+     [
+      989.9,
+      862.9,
+      2.29
+     ],
+     [
+      1129.3,
+      732.8,
+      2.29
+     ],
+     [
+      1008.3,
+      926.2,
+      3
+     ],
+     [
+      1108.1,
+      683.8,
+      2.56
+     ],
+     [
+      1143.1,
+      756.1,
+      2.89
+     ]
+    ],
+    "linee": [
+     [
+      7,
+      4
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "principale": 0
+   }
+  }
+ ]
+}

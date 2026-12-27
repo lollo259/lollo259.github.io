@@ -5,28 +5,19 @@ D=B+'../dati/'
 ROOT=B+'../../'
 SD=None
 OUT=os.environ.get('OUT2D',B+'../tmp/cielo2d.html')
-sh=json.load(open(D+'final.json')); bio=json.load(open(D+'bio2.json',encoding='utf-8')); tl=json.load(open(D+'timeline.json',encoding='utf-8'))
-works={
- 'lapide':['…a lapide ad astra',['per pianoforte, contrabbasso, arpa, danzatrice e scultura','for piano, double bass, harp, dancer and sculpture'],['Stefano Sciascia','Lorenzo Flori','Milica Horvat','Marta Chiusso','Andrew Quinn'],'lapide'],
- 'viola':['Rapsodia in Viola',['per viola e fiori','for viola and flowers'],['Duo Morpheus','Milena Petković'],'viola'],
- 'freeland':['Freeland',['installazione per violino, violoncello, pianoforte e pittura','installation for violin, cello, piano and painting'],['Tijana Drinić','Emanuele F. Ruzzier'],'freeland'],
- 'modern':['Modern Times',['per due pianoforti','for two pianos'],['Duo En Blanc Et Noir','Matteo Di Bella'],'modern'],
- 'asombros':['Asombros',['concerto per mago ed ensemble','concerto for magician and ensemble'],[['Diego Allegri','https://www.instagram.com/diegoallegri/'],'Nicolò Tosin','Isacco Lenhardt','Gabinete radiofónico de ilusiones','Trio Ives','Duo Morpheus'],'asombros'],
- 'water':['Be Water',['cortometraggio per illustratore, pianoforte, voce barocca e narratore','short film for illustrator, piano, baroque voice and narrator'],[['Simone Pinna','https://www.instagram.com/sime1art/'],'Evita Bertolini','Isacco Lenhardt'],'water'],
- 'libro':['Il Quadrante delle emozioni',['libro d’arte','art book'],[['Simone Pinna','https://www.instagram.com/sime1art/']],''],
- 'papa':['Papatūānuku',['libro e partitura concettuale','book and conceptual score'],[],'papa'],
- 'road':['The Road',['recital pianistico attraverso l’America','a piano recital across America'],[],'road'],
- 'planets':['The Planets',['per due pianoforti e video','for two pianos and video'],['Duo En Blanc Et Noir','Lorenzo Bosich','Andrew Quinn'],'planets']}
-DEF=[['Un quadrato in cui collocare le emozioni: l’arte come incontro di quattro domini, l’artista, l’opera, il pubblico e il luogo, e la bolla che si forma dove si toccano.','Lo squared circle, il ring del wrestling: il cerchio diventato quadrato, dove le emozioni diventano un luogo e le storie restano.'],['A square in which to place the emotions: art as the meeting of four domains, the artist, the work, the audience and the place, and the bubble that forms where they touch.','The squared circle, the wrestling ring: the circle turned square, where emotions become a place and the stories remain.']]
-cells={w['id']:w['cell'] for w in json.load(open(D+'works.json'))}
+bio=json.load(open(D+'bio2.json',encoding='utf-8')); tl=json.load(open(D+'timeline.json',encoding='utf-8'))
+OP=json.load(open(D+'opere.json',encoding='utf-8'))['opere']
 W=[]
-HIDE={'papa','road'}  # nascosti per ora, vedi esperimenti/nascosti.md
 PG=json.load(open(D+'pages.json'))
 exec(open(B+'pf.py',encoding='utf-8').read())
 VID=json.load(open(ROOT+'shorts/videos.json',encoding='utf-8'))['videos']
-for o in sh:
-    if o['id'] in HIDE: continue
-    t,d,p,dos=works[o['id']]; W.append({'t':t,'d':d,'p':p,'dos':dos,'cell':cells[o['id']],'pg':{l:PG[dos+'-'+l] for l in ('it','en') if dos+'-'+l in PG},**({'def':DEF} if o['id']=='libro' else {}),**o})
+for e in OP:
+    if not e.get('visibile',True): continue
+    c=e['cielo'];dos=e.get('dossier') or ''
+    p=[[x['nome'],x['link']] if x.get('link') else x['nome'] for x in e.get('persone',[])]
+    o={'s':c['stelle'],'l':c['linee'],**({'img':c['disegno']} if c.get('disegno') else {}),'main':c.get('principale',0),**({'lal':c['lal']} if c.get('lal') else {}),**({'lab':c['lab']} if c.get('lab') else {}),'id':e['id']}
+    W.append({'t':e['titolo'],'d':[e['sottotitolo']['it'],e['sottotitolo']['en']],'p':p,'dos':dos,'cell':c['riquadro'],'pg':{l:PG[dos+'-'+l] for l in ('it','en') if dos+'-'+l in PG},**({'def':[e['definizione']['it'],e['definizione']['en']]} if e.get('definizione') else {}),**o})
+json.dump(W,open(os.path.dirname(OUT)+'/W3.json','w',encoding='utf-8'),ensure_ascii=False)
 data=json.dumps(W,ensure_ascii=False,separators=(',',':')); bj=json.dumps(bio,ensure_ascii=False)
 html=r'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2440d8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Laurence Who"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="img/app-180.png"><link rel="icon" href="img/app-192.png">
 <title>Laurence Who · costellazioni</title>
