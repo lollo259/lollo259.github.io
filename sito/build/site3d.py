@@ -116,6 +116,17 @@ _sp=_iu.spec_from_file_location('phoneapp',B+'/phoneapp.py');PA=_iu.module_from_
 # sul telefono la costellazione sta al centro dello spazio sopra la scheda
 js = rep(js, "fill=PH?.36:.30", "fill=PH?.32:.30")
 js = rep(js, "sy=PH?c.R*.25:0", "sy=PH?c.R*.17*Hd/(fill*Wd):0")
+# dezoomando si esce dal progetto: quando la costellazione sullo schermo è meno della metà di com'era quando ci sei entrato
+js = rep(js, "function enter(i){cur=i;zt=1;focusZ=1;", "function enter(i){cur=i;zt=1;focusZ=1;entered=true;")
+js = rep(js, "fill=PH?.32:.30,dist=", "fill=PH?.32:.30;focusR=fill*Math.min(Wd,Hd);const dist=")
+js = rep(js, "function focus(i){cur=i;focusZ=ZM;window.L2&&L2.show(i,1)}",
+         "let focusR=0,entered=false;\nfunction scrR(i){const c=[0,0,0],pts=[];CS[i].forEach(st=>{if(project(st.p,c))pts.push([c[0],c[1]])});if(pts.length<2)return 0;const mx=pts.reduce((a,q)=>a+q[0],0)/pts.length,my=pts.reduce((a,q)=>a+q[1],0)/pts.length;if(mx<-Wd*.2||mx>Wd*1.2||my<-Hd*.2||my>Hd*1.2)return 0;return Math.max(...pts.map(q=>Math.hypot(q[0]-mx,q[1]-my)))}\nfunction focus(i){cur=i;focusZ=ZM;entered=false;focusR=scrR(i);window.L2&&L2.show(i,1)}")
+js = rep(js, "function unfocus(){cur=null;", "function unfocus(){cur=null;entered=false;")
+js = rep(js, "function leave(){cur=null;", "function leave(){cur=null;entered=false;")
+js = rep(js, "if(cur!=null&&ZM<focusZ*.55)unfocus()}", "if(cur!=null&&(ZM<focusZ*.55||(focusR>0&&scrR(cur)<focusR*.6)))unfocus()}")
+# un clic su qualunque stella di una costellazione apre il progetto (anche se è solo messa a fuoco con lo zoom); bersaglio più largo
+js = rep(js, "if(i>=0&&i!==cur)L2.enter(i)", "if(i>=0&&(i!==cur||!entered))L2.enter(i)")
+js = rep(js, "return bd<(PH?46:38)?best:-1}", "return bd<(PH?54:44)?best:-1}")
 # rotella: fuori da un progetto zooma; dentro un progetto scorre la pagina (lo zoom resta col pizzico, ctrl+rotella e +/-)
 js = rep(js, "addEventListener('wheel',e=>{if(!!document.querySelector('#bio.on,.ov.on'))return;e.preventDefault();",
          "addEventListener('wheel',e=>{if(!!document.querySelector('#bio.on,.ov.on'))return;if(document.body.classList.contains('in')&&!e.ctrlKey)return;e.preventDefault();")

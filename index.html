@@ -367,12 +367,14 @@ function centroid(i){const S=CS[i],B=DIRS[i];let d=0;S.forEach(s=>{d+=s.p[0]*B.f
 const CEN=W.map((w,i)=>centroid(i));
 const imA=W.map(()=>0);
 const nearAng=a=>{let v=a;while(v-dyaw>Math.PI)v-=2*Math.PI;while(v-dyaw<-Math.PI)v+=2*Math.PI;return v};
-function enter(i){cur=i;zt=1;focusZ=1;const c=CEN[i],B=DIRS[i],fill=PH?.32:.30,dist=c.R*F/(fill*Math.min(Wd,Hd)),back=c.d-dist,sx=PH?0:-c.R*.35,sy=PH?c.R*.17*Hd/(fill*Wd):0;
+function enter(i){cur=i;zt=1;focusZ=1;entered=true;const c=CEN[i],B=DIRS[i],fill=PH?.32:.30;focusR=fill*Math.min(Wd,Hd);const dist=c.R*F/(fill*Math.min(Wd,Hd)),back=c.d-dist,sx=PH?0:-c.R*.35,sy=PH?c.R*.17*Hd/(fill*Wd):0;
  vx=vy=0;goTo({x:B.f[0]*back+B.r[0]*sx+B.dn[0]*sy,y:B.f[1]*back+B.r[1]*sx+B.dn[1]*sy,z:B.f[2]*back+B.r[2]*sx+B.dn[2]*sy,yaw:nearAng(B.az),pitch:B.al},1900)}
 let focusZ=1;
-function focus(i){cur=i;focusZ=ZM;window.L2&&L2.show(i,1)}
-function unfocus(){cur=null;window.L2&&L2.leave(1)}
-function leave(){cur=null;goTo({x:0,y:0,z:0},1700)}
+let focusR=0,entered=false;
+function scrR(i){const c=[0,0,0],pts=[];CS[i].forEach(st=>{if(project(st.p,c))pts.push([c[0],c[1]])});if(pts.length<2)return 0;const mx=pts.reduce((a,q)=>a+q[0],0)/pts.length,my=pts.reduce((a,q)=>a+q[1],0)/pts.length;if(mx<-Wd*.2||mx>Wd*1.2||my<-Hd*.2||my>Hd*1.2)return 0;return Math.max(...pts.map(q=>Math.hypot(q[0]-mx,q[1]-my)))}
+function focus(i){cur=i;focusZ=ZM;entered=false;focusR=scrR(i);window.L2&&L2.show(i,1)}
+function unfocus(){cur=null;entered=false;window.L2&&L2.leave(1)}
+function leave(){cur=null;entered=false;goTo({x:0,y:0,z:0},1700)}
 // trascinare gira la cupola in ogni direzione; sul telefono, su e giù col dito scorre
 let downAt=null,drag=false,lastX=0,lastY=0,lastT=0,axis=null;
 cv.addEventListener('pointerdown',e=>{if(PT.size>=1&&e.isPrimary===false)return;if(e.pointerType==='touch'&&document.body.classList.contains('in')&&e.clientY>innerHeight*.78&&PT.size<2)return;downAt=[e.clientX,e.clientY];lastX=e.clientX;lastY=e.clientY;lastT=performance.now();drag=true;axis=null;vx=vy=0;sv=0});
@@ -386,7 +388,7 @@ addEventListener('pointermove',e=>{if(!drag||!downAt)return;const now=performanc
 addEventListener('pointerup',e=>{const was=axis;drag=false;cv.classList.remove('grabbing');axis=null;
  if(!downAt)return;const moved=Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1]);downAt=null;if(was||moved>10||e.target!==cv){if(!was)sv=0;return}
  sv=0;const u=pickLink(e.clientX,e.clientY);if(u){open(u,'_blank','noopener');return}
- const i=pick(e.clientX,e.clientY);if(i>=0&&i!==cur)L2.enter(i);else if(i<0&&cur!=null)L2.leave()});
+ const i=pick(e.clientX,e.clientY);if(i>=0&&(i!==cur||!entered))L2.enter(i);else if(i<0&&cur!=null)L2.leave()});
 addEventListener('wheel',e=>{if(!!document.querySelector('#bio.on,.ov.on'))return;if(document.body.classList.contains('in')&&!e.ctrlKey)return;e.preventDefault();zt=Math.max(.45,Math.min(80,zt*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015))));if(!e.ctrlKey&&e.deltaX)dyaw-=e.deltaX*.002/ZM;lastTouch=performance.now()},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zt=Math.min(80,zt*1.25);if(e.key==='-'||e.key==='_')zt=Math.max(.45,zt/1.25)});
 // pizzico con due dita
@@ -398,7 +400,7 @@ const ANC={'mare':{3:1,2:2}};
 const LAB=W.map(w=>{const S=w.s,items=w.p.map(t=>Array.isArray(t)?{t:t[0],u:t[1]}:{t});const order=S.map((v,j)=>j).filter(j=>j!==w.main).sort((a,b)=>S[a][2]-S[b][2]);
  const lab={},used=[w.main];let n=0;const fx=w.img&&ANC[w.img[0]];if(fx){for(const j in fx){lab[j]=items[fx[j]];used.push(+j)}items.forEach((it,ii)=>{if(!Object.values(fx).includes(ii)&&!Object.values(lab).includes(it)){const jj=order.find(j=>!(j in lab)&&!used.some(u=>Math.hypot(S[u][0]-S[j][0],S[u][1]-S[j][1])<26));if(jj!=null){lab[jj]=it;used.push(jj)}}});n=items.length}order.forEach(j=>{if(n<items.length&&!used.some(u=>Math.hypot(S[u][0]-S[j][0],S[u][1]-S[j][1])<26)){lab[j]=items[n++];used.push(j)}});return lab});
 let hover=-1;
-function pick(x,y){let best=-1,bd=1e9;CS.forEach((S,i)=>S.forEach(s=>{if(!project(s.p,P))return;const d=Math.hypot(P[0]-x,P[1]-y);if(d<bd){bd=d;best=i}}));return bd<(PH?46:38)?best:-1}
+function pick(x,y){let best=-1,bd=1e9;CS.forEach((S,i)=>S.forEach(s=>{if(!project(s.p,P))return;const d=Math.hypot(P[0]-x,P[1]-y);if(d<bd){bd=d;best=i}}));return bd<(PH?54:44)?best:-1}
 function pickLink(x,y){if(cur==null)return null;let r=null;CS[cur].forEach((s,j)=>{const L=LAB[cur][j];if(!L||!L.u||!project(s.p,P))return;if(Math.hypot(P[0]-x,P[1]-y)<30)r=L.u});return r}
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||drag)return;hover=cur==null?pick(e.clientX,e.clientY):-1;cv.classList.toggle('hand',hover>=0||!!pickLink(e.clientX,e.clientY))});
 // galassie disegnate una volta sola, a puntini fitti: ellittiche, spirali, di taglio, irregolari
@@ -447,7 +449,7 @@ function frame(t){const dt=Math.min(.05,(t-tPrev)/1000);tPrev=t;
  if(!fly&&!!!document.querySelector('#bio.on,.ov.on')){
   if(ZM>1.7){let bi=-1,bd=1e9;CS.forEach((S,j)=>{const c=[0,0,0];let n=0,sx=0,sy=0;S.forEach(st=>{if(project(st.p,c)){sx+=c[0];sy+=c[1];n++}});if(!n)return;const d=Math.hypot(sx/n-Wd/2,sy/n-Hd/2);if(d<bd){bd=d;bi=j}});
    if(bi>=0&&bd<Math.min(Wd,Hd)*.28&&bi!==cur)focus(bi)}
-  if(cur!=null&&ZM<focusZ*.55)unfocus()}
+  if(cur!=null&&(ZM<focusZ*.55||(focusR>0&&scrR(cur)<focusR*.6)))unfocus()}
  if(!drag){if(Math.abs(vx)+Math.abs(vy)>.0005){dyaw+=vx*dt;dpit=Math.max(-1.35,Math.min(1.35,dpit+vy*dt));const f=Math.pow(.06,dt);vx*=f;vy*=f}
   if(sv){scrollY=Math.max(0,Math.min(maxScroll(),scrollY+sv*dt));tgt.y=home.y+scrollY;sv*=Math.pow(.04,dt);if(Math.abs(sv)<1)sv=0}
   }
