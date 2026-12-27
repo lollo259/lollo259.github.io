@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#2440d8">
+<title>Editor · Laurence Who</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#2440d8;--ac:#f0628f;--ink:#fff;--soft:rgba(255,255,255,.72);--line:rgba(255,255,255,.28);--card:#1d35b8}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding:16px 5vw 12px;border-bottom:1px solid var(--line)}
+header h1{font-size:26px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--ac);flex:1}
+header h1 small{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:4px}
+main{max-width:860px;margin:0 auto;padding:20px 5vw}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;background:#fff;color:var(--bg);font-weight:600;white-space:nowrap}
+.btn.ac{background:var(--ac);color:#fff}
+.btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{min-height:34px;padding:0 13px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.f{display:block;margin:18px 0 0}
+label.f>span{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+input[type=text],input[type=url],input[type=password],textarea{width:100%;background:rgba(0,0,0,.14);border:0;border-bottom:2px solid var(--line);border-radius:6px 6px 0 0;padding:10px 12px;outline:0}
+input:focus,textarea:focus{border-color:#fff}
+textarea{min-height:76px;resize:vertical}
+h2{font-size:22px;margin:28px 0 4px;font-weight:700;letter-spacing:-.01em}
+h2:first-child{margin-top:4px}
+p.note{color:var(--soft);font-size:14px;margin-top:6px}
+.list{margin-top:14px;border-top:1px solid var(--line)}
+.it{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .t{flex:1;min-width:0;cursor:pointer}
+.it .t b{display:block;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .t i{display:block;font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.off .t{opacity:.45}
+.ic{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.ic:hover{background:rgba(255,255,255,.12)}
+.ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chg{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none}
+.pers{display:flex;gap:8px;margin-top:8px}
+.pers input:first-child{flex:1.1}.pers input:nth-child(2){flex:1.4}
+.box{margin-top:12px;padding:14px;border-radius:14px;background:rgba(0,0,0,.14)}
+.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}
+.file b{min-width:92px;font-weight:600}
+.file .st{flex:1;font-size:14px;color:var(--soft);min-width:120px}
+.file .st.new{color:#fff}
+#sky{width:100%;max-width:420px;aspect-ratio:242/306;display:block;margin:12px auto 0;background:var(--bg);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);touch-action:none}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.tools button{min-height:36px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px}
+.tools button.on{background:#fff;color:var(--bg);box-shadow:none;font-weight:600}
+.sz{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px;font-size:14px;color:var(--soft)}
+input[type=range]{accent-color:var(--ac);width:180px}
+#dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:10px;max-width:836px;margin:0 auto;padding:8px 8px 8px 18px;border-radius:999px;background:#5a55d8}
+#dock .msg{flex:1;font-size:14px;line-height:1.25;min-width:0}
+#login{max-width:520px}
+ol{margin:10px 0 0 20px;color:var(--soft);font-size:14px}ol li{margin:4px 0}
+.hide{display:none!important}
+.danger{color:#ffd0dc}
+.back{font-size:15px;color:var(--soft);display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><h1>laurence who<small>editor del sito</small></h1><button class="btn ghost sm hide" id="out">Esci</button></header>
+<main>
+ <section id="login" class="hide">
+  <h2>Entra</h2>
+  <p class="note">L'editor salva direttamente sul sito, con la tua chiave GitHub. La chiave resta solo su questo dispositivo.</p>
+  <label class="f"><span>Chiave GitHub</span><input type="password" id="tok" autocomplete="off" placeholder="github_pat_…"></label>
+  <div class="row" style="margin-top:16px"><button class="btn ac" id="enter">Entra</button><span class="note" id="lmsg"></span></div>
+  <h2 style="font-size:17px">Non hai la chiave? Si fa una volta sola</h2>
+  <ol>
+   <li>Apri <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+   <li>Nome: <b>editor sito</b>. Scadenza: quella che preferisci (es. 1 anno)</li>
+   <li>Repository access: <b>Only select repositories</b> → <b>lollo259.github.io</b></li>
+   <li>Permissions → Repository permissions: <b>Contents</b> = <b>Read and write</b>, <b>Actions</b> = <b>Read-only</b></li>
+   <li>Generate token, copia la chiave e incollala qui sopra</li>
+  </ol>
+ </section>
+
+ <section id="home" class="hide">
+  <h2>Opere</h2>
+  <p class="note">Tocca un'opera per cambiarla. L'occhio la mostra o la nasconde, le frecce cambiano l'ordine.</p>
+  <div class="list" id="ops"></div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="add">Nuova opera</button></div>
+  <h2>File</h2>
+  <div class="box">
+   <div class="file"><b>CV italiano</b><span class="st" id="cv-it-st">cielo/cv/laurence-who-cv-it.pdf</span><button class="btn ghost sm" data-cv="it">Carica PDF</button></div>
+   <div class="file"><b>CV inglese</b><span class="st" id="cv-en-st">cielo/cv/laurence-who-cv-en.pdf</span><button class="btn ghost sm" data-cv="en">Carica PDF</button></div>
+  </div>
+ </section>
+
+ <section id="ed" class="hide">
+  <button class="back" id="bk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Opere</button>
+  <h2 id="edt">Opera</h2>
+  <label class="f"><span>Titolo</span><input type="text" id="e-t"></label>
+  <label class="f"><span>Sottotitolo in italiano</span><input type="text" id="e-it" placeholder="per pianoforte e …"></label>
+  <label class="f"><span>Sottotitolo in inglese</span><input type="text" id="e-en" placeholder="for piano and …"></label>
+  <div id="e-def" class="hide">
+   <label class="f"><span>Definizione in italiano (una frase per riga)</span><textarea id="e-dit"></textarea></label>
+   <label class="f"><span>Definizione in inglese (una frase per riga)</span><textarea id="e-den"></textarea></label>
+  </div>
+
+  <h2>Persone</h2>
+  <p class="note">Il link è facoltativo (Instagram, sito…). Compaiono sulle stelle della costellazione.</p>
+  <div id="e-p"></div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="addp">Aggiungi persona</button></div>
+
+  <h2>Dossier</h2>
+  <p class="note">Il PDF diventa le pagine che scorrono sotto la costellazione e il file da scaricare.</p>
+  <div class="box">
+   <div class="file"><b>Italiano</b><span class="st" id="d-it"></span><button class="btn ghost sm" data-pdf="it">Carica PDF</button></div>
+   <div class="file"><b>Inglese</b><span class="st" id="d-en"></span><button class="btn ghost sm" data-pdf="en">Carica PDF</button></div>
+  </div>
+
+  <h2>Costellazione</h2>
+  <p class="note" id="hint"></p>
+  <canvas id="sky"></canvas>
+  <div class="tools" id="tools">
+   <button data-m="stelle" class="on">Stelle</button><button data-m="linee">Linee</button><button data-m="principale">Stella rosa</button><button data-m="disegno">Disegno</button>
+  </div>
+  <div class="sz" id="szw"><span>Grandezza</span><input type="range" id="sz" min="0.4" max="4" step="0.1"><button class="btn ghost sm" id="del">Togli stella</button></div>
+  <div class="sz hide" id="dzw"><span>Disegno</span><input type="range" id="dz" min="0.3" max="2" step="0.02"><button class="btn ghost sm" id="dimg">Carica disegno</button><button class="btn ghost sm" id="dno">Togli</button></div>
+
+  <h2>Altro</h2>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sm danger" id="rm">Elimina opera</button></div>
+  <p class="note">Se vuoi solo toglierla dal sito per un po', usa l'occhio nella lista: resta salvata.</p>
+ </section>
+</main>
+<div id="dock" class="hide"><span class="msg" id="msg">Nessuna modifica</span><button class="btn ac" id="save" disabled>Salva sul sito</button></div>
+<input type="file" id="fin" class="hide">
+<script>
+(()=>{
+const REPO='lollo259/lollo259.github.io',BR='main',q=new URLSearchParams(location.search),API=q.get('api')||'https://api.github.com';
+const SITE=q.get('site')||'/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let TOK=localStorage.getItem('lw-editor-token')||'',D=null,ORIG='',FILES={},DOS=new Set(),cur=-1,mode='stelle',sel=-1,lineA=-1,IMG={};
+const show=id=>{['login','home','ed'].forEach(s=>$(s).classList.toggle('hide',s!==id));$('dock').classList.toggle('hide',id==='login');$('out').classList.toggle('hide',id==='login');scrollTo(0,0)};
+async function gh(path,opt={}){
+ const r=await fetch(API+path,{...opt,headers:{'Authorization':'Bearer '+TOK,'Accept':'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(!r.ok){const t=await r.text();const e=new Error(r.status+' '+t.slice(0,160));e.status=r.status;throw e}
+ return r.status===204?null:r.json()}
+const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64enc=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const txt=s=>new TextEncoder().encode(s);
+
+async function load(){
+ $('lmsg').textContent='Apro…';
+ const f=await gh(`/repos/${REPO}/contents/sito/dati/opere.json?ref=${BR}`);
+ const raw=b64dec(f.content);D=JSON.parse(raw);ORIG=JSON.stringify(D);
+ try{(await gh(`/repos/${REPO}/contents/dossiers?ref=${BR}`)).forEach(x=>DOS.add(x.name))}catch(e){}
+ FILES={};list();show('home');status()}
+
+function status(){
+ const n=Object.keys(FILES).length,ch=JSON.stringify(D)!==ORIG;
+ $('save').disabled=!(n||ch);
+ $('msg').textContent=(n||ch)?'Modifiche non ancora sul sito'+(n?' · '+n+' file':''):'Tutto salvato sul sito';
+ if(!$('home').classList.contains('hide'))list()}
+
+const eye='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const eyeoff='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const up='<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',dn='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+function list(){
+ const O=D.opere,o0=JSON.parse(ORIG).opere;
+ $('ops').innerHTML=O.map((e,i)=>{const was=o0.find(x=>x.id===e.id),ch=!was||JSON.stringify(was)!==JSON.stringify(e)||Object.keys(FILES).some(k=>k.includes('/'+e.id+'-')||k.includes('/'+e.id+'.'));
+  return `<div class="it${e.visibile===false?' off':''}" data-i="${i}">${ch?'<span class="chg"></span>':''}<div class="t"><b>${esc(e.titolo||'senza titolo')}</b><i>${esc(e.sottotitolo?.it||'')}${e.visibile===false?' · nascosta':''}</i></div>
+  <button class="ic" data-a="v" title="mostra o nascondi">${e.visibile===false?eyeoff:eye}</button><button class="ic" data-a="u" title="su">${up}</button><button class="ic" data-a="d" title="giù">${dn}</button></div>`}).join('')}
+$('ops').onclick=ev=>{const r=ev.target.closest('.it');if(!r)return;const i=+r.dataset.i,b=ev.target.closest('button'),O=D.opere;
+ if(!b){open_(i);return}
+ const a=b.dataset.a;if(a==='v')O[i].visibile=O[i].visibile===false;
+ if(a==='u'&&i>0)[O[i-1],O[i]]=[O[i],O[i-1]];if(a==='d'&&i<O.length-1)[O[i+1],O[i]]=[O[i],O[i+1]];status()};
+
+const slug=s=>(s||'opera').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'opera';
+function freeCell(){const C=D.opere.map(e=>e.cielo.riquadro);for(let r=0;r<40;r++)for(const x of [610,852,1094]){const y=40+306*r;if(!C.some(c=>x<c[0]+c[2]&&c[0]<x+242&&y<c[1]+c[3]&&c[1]<y+306))return [x,y,242,306]}return [610,40+306*40,242,306]}
+$('add').onclick=()=>{let id=slug('opera nuova'),k=2;while(D.opere.some(e=>e.id===id))id=slug('opera nuova '+k++);
+ const c=freeCell(),cx=c[0]+121,cy=c[1]+153;
+ D.opere.push({id,titolo:'',sottotitolo:{it:'',en:''},persone:[],dossier:id,visibile:true,cielo:{riquadro:c,stelle:[[cx-60,cy-40,2.4],[cx,cy-70,3],[cx+55,cy-20,2.4],[cx+20,cy+50,2.6],[cx-50,cy+40,2]],linee:[[0,1],[1,2],[2,3],[3,4],[4,0]],principale:1}});
+ status();open_(D.opere.length-1)};
+
+// ---------- scheda opera ----------
+function open_(i){cur=i;sel=-1;lineA=-1;const e=D.opere[i];
+ $('edt').textContent=e.titolo||'Opera nuova';$('e-t').value=e.titolo||'';$('e-it').value=e.sottotitolo?.it||'';$('e-en').value=e.sottotitolo?.en||'';
+ $('e-def').classList.toggle('hide',!e.definizione);if(e.definizione){$('e-dit').value=e.definizione.it.join('\n');$('e-den').value=e.definizione.en.join('\n')}
+ pers();dosSt();setMode('stelle');show('ed');requestAnimationFrame(draw)}
+const E=()=>D.opere[cur];
+$('e-t').oninput=ev=>{E().titolo=ev.target.value;$('edt').textContent=ev.target.value||'Opera nuova';status()};
+$('e-it').oninput=ev=>{E().sottotitolo.it=ev.target.value;status()};$('e-en').oninput=ev=>{E().sottotitolo.en=ev.target.value;status()};
+$('e-dit').oninput=ev=>{E().definizione.it=ev.target.value.split('\n').filter(Boolean);status()};$('e-den').oninput=ev=>{E().definizione.en=ev.target.value.split('\n').filter(Boolean);status()};
+$('bk').onclick=()=>{cur=-1;list();show('home')};
+function pers(){const P=E().persone;$('e-p').innerHTML=P.map((p,j)=>`<div class="pers" data-j="${j}"><input type="text" placeholder="nome" value="${esc(p.nome)}" data-k="nome"><input type="url" placeholder="link (facoltativo)" value="${esc(p.link||'')}" data-k="link"><button class="ic" title="togli" data-x="${j}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
+$('e-p').oninput=ev=>{const r=ev.target.closest('.pers'),p=E().persone[+r.dataset.j],k=ev.target.dataset.k,v=ev.target.value.trim();if(k==='link'&&!v)delete p.link;else p[k]=k==='link'?v:ev.target.value;status()};
+$('e-p').onclick=ev=>{const b=ev.target.closest('[data-x]');if(!b)return;E().persone.splice(+b.dataset.x,1);pers();status()};
+$('addp').onclick=()=>{E().persone.push({nome:''});pers();$('e-p').lastElementChild.querySelector('input').focus();status()};
+function dosSt(){const e=E();if(!e.dossier)e.dossier=e.id;for(const l of ['it','en']){const p=`dossiers/${e.dossier}-${l}.pdf`,el=$('d-'+l);
+ if(FILES[p]){el.textContent='nuovo: '+FILES[p].name+' ('+(FILES[p].bytes.length/1048576).toFixed(1)+' MB)';el.className='st new'}
+ else{el.innerHTML=DOS.has(`${e.dossier}-${l}.pdf`)?`c'è già · <a href="${SITE}dossiers/${e.dossier}-${l}.pdf" target="_blank" rel="noopener">apri</a>`:'manca';el.className='st'}}}
+
+// file
+let pick=null;$('fin').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(f&&pick)pick(f,new Uint8Array(await f.arrayBuffer()))};
+const choose=(acc,cb)=>{pick=cb;$('fin').accept=acc;if(!q.get('api'))$('fin').click()};
+document.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>choose('application/pdf,.pdf',(f,u)=>{const e=E();FILES[`dossiers/${e.dossier}-${b.dataset.pdf}.pdf`]={name:f.name,bytes:u};dosSt();status()}));
+document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>choose('application/pdf,.pdf',(f,u)=>{const p=`cielo/cv/laurence-who-cv-${b.dataset.cv}.pdf`;FILES[p]={name:f.name,bytes:u};$('cv-'+b.dataset.cv+'-st').textContent='nuovo: '+f.name;$('cv-'+b.dataset.cv+'-st').className='st new';status()}));
+
+// ---------- disegno della costellazione ----------
+const cv=$('sky'),cx=cv.getContext('2d');let K=1,DPR=1;
+const C=()=>E().cielo;
+// come sul sito: inchiostro chiaro su trasparente (se la carta non è trasparente, il chiaro sparisce)
+function ink(im){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);
+ const d=g.getImageData(0,0,c.width,c.height),p=d.data;let op=true;for(let i=3;i<p.length;i+=4)if(p[i]<255){op=false;break}
+ for(let i=0;i<p.length;i+=4){const L=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i+3]=op?Math.max(0,Math.min(255,(235-L)*255/175)):p[i+3];p[i]=p[i+1]=p[i+2]=255}
+ g.putImageData(d,0,0);return c}
+function imgFor(name){if(IMG[name])return IMG[name];const im=new Image();im.onload=()=>{IMG[name]=ink(im);draw()};
+ const nf=Object.entries(FILES).find(([k])=>k.startsWith('sito/disegni/'+name+'.'));
+ im.src=nf?URL.createObjectURL(new Blob([nf[1].bytes])):`${SITE}cielo/img/${name}.webp`;IMG[name]=im;return im}
+function draw(){if(cur<0)return;const c=C(),R=c.riquadro,w=cv.clientWidth,h=cv.clientHeight;DPR=devicePixelRatio||1;cv.width=w*DPR;cv.height=h*DPR;K=w/R[2];
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,w,h);const X=x=>(x-R[0])*K,Y=y=>(y-R[1])*K;
+ if(c.disegno){const [n,x,y,dw,dh]=c.disegno,im=imgFor(n);if(im instanceof HTMLCanvasElement){cx.save();cx.globalAlpha=.8;cx.drawImage(im,X(x),Y(y),dw*K,dh*K);cx.restore()}}
+ cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1;cx.beginPath();for(const [a,b] of c.linee){const A=c.stelle[a],B=c.stelle[b];if(!A||!B)continue;cx.moveTo(X(A[0]),Y(A[1]));cx.lineTo(X(B[0]),Y(B[1]))}cx.stroke();
+ c.stelle.forEach((s,i)=>{cx.beginPath();cx.arc(X(s[0]),Y(s[1]),Math.max(1.6,s[2]*K*.9),0,7);cx.fillStyle=i===(c.principale||0)?'#f0628f':'#fff';cx.fill();
+  if(i===sel||i===lineA){cx.beginPath();cx.arc(X(s[0]),Y(s[1]),Math.max(1.6,s[2]*K*.9)+7,0,7);cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke()}});
+ cx.fillStyle='#fff';cx.font='600 13px Helvetica Neue,Helvetica,Arial';const m=c.stelle[c.principale||0];if(m)cx.fillText(E().titolo||'',X(m[0])+10,Y(m[1])+4)}
+addEventListener('resize',draw);
+const HINT={stelle:'Tocca un punto vuoto per aggiungere una stella. Tocca una stella per sceglierla, trascinala per spostarla.',linee:'Tocca due stelle: se sono unite la linea sparisce, se no compare.',principale:'Tocca la stella che porta il nome dell\'opera (quella rosa).',disegno:'Carica un disegno: la carta bianca diventa trasparente. Trascinalo per spostarlo, usa la barra per la grandezza.'};
+function setMode(m){mode=m;sel=-1;lineA=-1;document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('hint').textContent=HINT[m];
+ $('szw').classList.toggle('hide',m!=='stelle');$('dzw').classList.toggle('hide',m!=='disegno');$('dno').disabled=!C().disegno;if(C().disegno)$('dz').value=(C().disegno[3]/242).toFixed(2);draw()}
+$('tools').onclick=ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.m)};
+const at=ev=>{const r=cv.getBoundingClientRect(),R=C().riquadro;return [R[0]+(ev.clientX-r.left)/K,R[1]+(ev.clientY-r.top)/K]};
+const hit=p=>{let best=-1,bd=1e9;C().stelle.forEach((s,i)=>{const d=Math.hypot(s[0]-p[0],s[1]-p[1]);if(d<bd){bd=d;best=i}});return bd*K<22?best:-1};
+let drag=null;
+cv.onpointerdown=ev=>{const p=at(ev),c=C();cv.setPointerCapture(ev.pointerId);
+ if(mode==='disegno'){if(c.disegno)drag={k:'img',x0:p[0],y0:p[1],ox:c.disegno[1],oy:c.disegno[2]};return}
+ const i=hit(p);
+ if(mode==='stelle'){if(i>=0){sel=i;drag={k:'star',i,moved:false};$('sz').value=c.stelle[i][2]}else{c.stelle.push([+p[0].toFixed(1),+p[1].toFixed(1),2.4]);sel=c.stelle.length-1;$('sz').value=2.4;status()}}
+ else if(mode==='linee'&&i>=0){if(lineA<0)lineA=i;else if(lineA!==i){const L=c.linee,k=L.findIndex(([a,b])=>a===lineA&&b===i||a===i&&b===lineA);if(k>=0)L.splice(k,1);else L.push([lineA,i]);lineA=-1;status()}else lineA=-1}
+ else if(mode==='principale'&&i>=0){c.principale=i;status()}
+ draw()};
+cv.onpointermove=ev=>{if(!drag)return;const p=at(ev),c=C(),R=c.riquadro;
+ if(drag.k==='star'){const s=c.stelle[drag.i];s[0]=+Math.min(R[0]+R[2],Math.max(R[0],p[0])).toFixed(1);s[1]=+Math.min(R[1]+R[3],Math.max(R[1],p[1])).toFixed(1);drag.moved=true}
+ else{c.disegno[1]=+(drag.ox+p[0]-drag.x0).toFixed(1);c.disegno[2]=+(drag.oy+p[1]-drag.y0).toFixed(1)}draw()};
+cv.onpointerup=cv.onpointercancel=()=>{if(drag)status();drag=null};
+$('sz').oninput=ev=>{if(sel<0)return;C().stelle[sel][2]=+ev.target.value;draw();status()};
+$('del').onclick=()=>{if(sel<0)return;const c=C(),i=sel;c.stelle.splice(i,1);c.linee=c.linee.filter(l=>l[0]!==i&&l[1]!==i).map(l=>l.map(v=>v>i?v-1:v));
+ if((c.principale||0)===i)c.principale=0;else if(c.principale>i)c.principale--;
+ if(c.lab){const nl={};for(const [k,v] of Object.entries(c.lab)){const n=+k;if(n===i)continue;nl[n>i?n-1:n]=v}c.lab=nl}
+ if(c.lal)c.lal=c.lal.filter(v=>v!==i).map(v=>v>i?v-1:v);sel=-1;draw();status()};
+$('dz').oninput=ev=>{const d=C().disegno;if(!d)return;const s=+ev.target.value,cxm=d[1]+d[3]/2,cym=d[2]+d[4]/2,r=d[4]/d[3];d[3]=+(242*s).toFixed(1);d[4]=+(d[3]*r).toFixed(1);d[1]=+(cxm-d[3]/2).toFixed(1);d[2]=+(cym-d[4]/2).toFixed(1);draw();status()};
+$('dimg').onclick=()=>choose('image/png,image/jpeg,image/webp',(f,u)=>{const e=E(),ext=(f.name.split('.').pop()||'png').toLowerCase().replace('jpeg','jpg');
+ for(const k of Object.keys(FILES))if(k.startsWith('sito/disegni/'+e.id+'.'))delete FILES[k];
+ FILES[`sito/disegni/${e.id}.${ext}`]={name:f.name,bytes:u};delete IMG[e.id];
+ const im=new Image();im.onload=()=>{const R=e.cielo.riquadro,s=Math.min(R[2]/im.naturalWidth,R[3]/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+  e.cielo.disegno=[e.id,+(R[0]+(R[2]-w)/2).toFixed(1),+(R[1]+(R[3]-h)/2).toFixed(1),+w.toFixed(1),+h.toFixed(1)];setMode('disegno');status()};
+ im.src=URL.createObjectURL(new Blob([u]))});
+$('dno').onclick=()=>{const e=E();delete e.cielo.disegno;for(const k of Object.keys(FILES))if(k.startsWith('sito/disegni/'+e.id+'.'))delete FILES[k];setMode('disegno');status()};
+$('rm').onclick=()=>{const e=E();if(!confirm(`Eliminare «${e.titolo||'questa opera'}» dal sito?\n\nI suoi PDF restano nella cartella dossiers. Se vuoi solo nasconderla, usa l'occhio.`))return;
+ D.opere.splice(cur,1);for(const k of Object.keys(FILES))if(k.includes('/'+e.id+'-')||k.includes('/'+e.id+'.'))delete FILES[k];cur=-1;status();list();show('home')};
+
+// ---------- salvataggio: un solo commit con tutto ----------
+$('save').onclick=async()=>{
+ const bad=D.opere.find(e=>!e.titolo.trim());if(bad){alert('Un\'opera non ha il titolo.');return}
+ $('save').disabled=true;$('msg').textContent='Salvo…';
+ try{
+  const ref=await gh(`/repos/${REPO}/git/ref/heads/${BR}`),head=ref.object.sha,base=(await gh(`/repos/${REPO}/git/commits/${head}`)).tree.sha;
+  const items=[];const put=async(path,u8)=>{const b=await gh(`/repos/${REPO}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64enc(u8),encoding:'base64'})});items.push({path,mode:'100644',type:'blob',sha:b.sha})};
+  if(JSON.stringify(D)!==ORIG)await put('sito/dati/opere.json',txt(JSON.stringify(D,null,1)));
+  let k=0;for(const [p,f] of Object.entries(FILES)){$('msg').textContent='Carico '+(++k)+' di '+Object.keys(FILES).length+'…';await put(p,f.bytes)}
+  const tree=await gh(`/repos/${REPO}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:base,tree:items})});
+  const cm=await gh(`/repos/${REPO}/git/commits`,{method:'POST',body:JSON.stringify({message:'Editor: '+summary(),tree:tree.sha,parents:[head]})});
+  await gh(`/repos/${REPO}/git/refs/heads/${BR}`,{method:'PATCH',body:JSON.stringify({sha:cm.sha})});
+  Object.keys(FILES).filter(p=>p.startsWith('dossiers/')).forEach(p=>DOS.add(p.slice(9)));
+  ORIG=JSON.stringify(D);FILES={};status();if(cur>=0)dosSt();
+  $('msg').textContent='Salvato. Il sito si aggiorna in un paio di minuti…';watch(cm.sha)
+ }catch(e){$('msg').textContent=e.status===401?'La chiave non funziona più: esci e rientra.':e.status===403||e.status===404?'La chiave non ha il permesso di scrivere (Contents: Read and write).':'Non salvato: '+e.message;$('save').disabled=false}};
+function summary(){const o0=JSON.parse(ORIG).opere,ids=new Set(o0.map(e=>e.id)),n=D.opere.filter(e=>!ids.has(e.id)).map(e=>'nuova '+e.titolo),c=D.opere.filter(e=>{const w=o0.find(x=>x.id===e.id);return w&&JSON.stringify(w)!==JSON.stringify(e)}).map(e=>e.titolo),r=o0.filter(e=>!D.opere.some(x=>x.id===e.id)).map(e=>'tolta '+e.titolo);
+ const f=Object.keys(FILES).map(p=>p.split('/').pop());return [...n,...c,...r,...f].join(', ').slice(0,200)||'modifiche'}
+async function watch(sha){for(let t=0;t<40;t++){await new Promise(r=>setTimeout(r,8000));
+ try{const r=await gh(`/repos/${REPO}/actions/runs?head_sha=${sha}&per_page=5`),w=r.workflow_runs.find(x=>x.name==='Costruisci il sito');
+  if(w&&w.status==='completed'){$('msg').textContent=w.conclusion==='success'?'Fatto: il sito è aggiornato (ricarica la pagina del sito).':'Il sito non si è ricostruito: dimmelo e lo sistemo.';return}}catch(e){return}}}
+
+$('enter').onclick=async()=>{TOK=$('tok').value.trim();if(!TOK)return;try{await load();localStorage.setItem('lw-editor-token',TOK)}catch(e){$('lmsg').textContent=e.status===401?'Chiave sbagliata o scaduta.':e.status===404||e.status===403?'La chiave non vede il sito: controlla «Only select repositories».':'Non riesco: '+e.message}};
+$('tok').onkeydown=ev=>{if(ev.key==='Enter')$('enter').click()};
+$('out').onclick=()=>{if((Object.keys(FILES).length||JSON.stringify(D)!==ORIG)&&!confirm('Hai modifiche non salvate. Uscire lo stesso?'))return;localStorage.removeItem('lw-editor-token');TOK='';D=null;$('tok').value='';$('lmsg').textContent='';show('login')};
+addEventListener('beforeunload',ev=>{if(D&&(Object.keys(FILES).length||JSON.stringify(D)!==ORIG)){ev.preventDefault();ev.returnValue=''}});
+if(TOK)load().catch(()=>show('login'));else show('login');
+})();
+</script>
+</body>
+</html>
