@@ -1,0 +1,26 @@
+name: Costruisci il sito
+# Parte quando l'editor (o chiunque) cambia le opere, i disegni, i dossier o le istruzioni del sito.
+on:
+  push:
+    branches: [main]
+    paths: ['sito/dati/**', 'sito/disegni/**', 'sito/build/**', 'dossiers/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: sito, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pymupdf pillow
+      - run: python sito/build/media.py
+      - run: python sito/build/build.py
+      - name: Salva il sito costruito
+        run: |
+          git config user.name "sito-bot"
+          git config user.email "sito-bot@users.noreply.github.com"
+          git add -A index.html cielo sito/dati
+          git diff --cached --quiet || (git commit -m "Sito ricostruito dall'editor" && git pull --rebase && git push)
