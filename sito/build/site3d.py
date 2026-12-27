@@ -21,6 +21,10 @@ for w in W:
     if w.get('img') and w['img'][0] == 'libro':
         w['img'][0] = 'quadrante'
 js = t3[t3.index('<script>') + 8: t3.rindex('</script>')]
+# posto nel cielo di ogni costellazione: i primi 8 come sempre, poi posti liberi (o quello scelto nell'editor)
+POS0 = [[0,6],[-62,-28],[60,-32],[-66,40],[62,38],[-102,2],[102,-4],[4,-64],[-34,66],[36,-80],[-140,-30],[140,30],[-150,44],[152,-44],[180,0],[-36,-82],[34,64],[-178,-40]]
+POS = [w.get('pos') or POS0[i % len(POS0)] for i, w in enumerate(W)]
+js = rep(js, "const POS=[[0,6],[-62,-28],[60,-32],[-66,40],[62,38],[-102,2],[102,-4],[4,-64]];", "const POS=" + json.dumps(POS, separators=(",", ":")) + ";")
 js = js.replace('__DATA__', json.dumps(W, ensure_ascii=False)).replace(',BIO=__BIO__', '')
 
 if FAMMODE:

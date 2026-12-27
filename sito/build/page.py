@@ -15,7 +15,7 @@ for e in OP:
     if not e.get('visibile',True): continue
     c=e['cielo'];dos=e.get('dossier') or ''
     p=[[x['nome'],x['link']] if x.get('link') else x['nome'] for x in e.get('persone',[])]
-    o={'s':c['stelle'],'l':c['linee'],**({'img':c['disegno']} if c.get('disegno') else {}),'main':c.get('principale',0),**({'lal':c['lal']} if c.get('lal') else {}),**({'lab':c['lab']} if c.get('lab') else {}),'id':e['id']}
+    o={'s':c['stelle'],'l':c['linee'],**({'img':c['disegno']} if c.get('disegno') else {}),'main':c.get('principale',0),**({'lal':c['lal']} if c.get('lal') else {}),**({'lab':c['lab']} if c.get('lab') else {}),**({'pos':c['posizione']} if c.get('posizione') else {}),'id':e['id']}
     W.append({'t':e['titolo'],'d':[e['sottotitolo']['it'],e['sottotitolo']['en']],'p':p,'dos':dos,'cell':c['riquadro'],'pg':{l:PG[dos+'-'+l] for l in ('it','en') if dos+'-'+l in PG},**({'def':[e['definizione']['it'],e['definizione']['en']]} if e.get('definizione') else {}),**o})
 json.dump(W,open(os.path.dirname(OUT)+'/W3.json','w',encoding='utf-8'),ensure_ascii=False)
 data=json.dumps(W,ensure_ascii=False,separators=(',',':')); bj=json.dumps(bio,ensure_ascii=False)
