@@ -142,12 +142,12 @@ css3 = ("#rami{background:none;border:0;color:inherit;font:inherit;cursor:pointe
 
 # ---------- bio 2x2 ----------
 css_bio = """
-#bio .cov,#bio #tl,#bio #tlh,#bio #b2,#bio .sig{display:none!important}
+#bio .cov,#bio #tl,#bio #tlh,#bio .sig{display:none!important}
 #bio{overflow-x:hidden}#bio .w ol{list-style:none;padding:0!important;margin:0!important}#bio .w ol li{margin:0!important;padding:0!important}#bio .w ol li::before{content:none!important;display:none!important}
 #bio .g{--cs:min(44vw,86vh);display:grid;grid-template-columns:var(--cs) var(--cs);grid-template-rows:var(--cs) var(--cs);row-gap:calc(var(--cs)*.12);justify-content:center}
 #bio .w{max-width:none!important;width:var(--cs);grid-column:1;grid-row:1/3;padding:0 3vw 0 0;font-size:17px;align-self:start}
 #bio .w h2{font-size:61px!important}#bio .w .k{font-size:14px!important;margin:.9em 0 1.4em!important}
-#bio .w li{font-size:1em!important;line-height:1.5!important;margin-bottom:1.1em}
+#bio .w li{font-size:1em!important;line-height:1.5!important}#bio .w li+li{margin-top:.9em!important}#bio .w .pb{display:block;height:.9em}
 #bio .w .sig{width:7em!important;margin:.4em 0 0 2.2em!important}
 #bio .w .cvl{display:inline-block;margin:1.4em 1.4em 0 0;font-size:15px;color:#fff;font-weight:700;border-bottom:2px solid var(--ac);text-decoration:none;padding-bottom:2px}
 #bio .cell{width:var(--cs);height:var(--cs);position:relative}#bio .cell img{display:block}
@@ -172,7 +172,8 @@ new = ('<div id="bio"><button class="x">×</button><div class="g"><div class="w"
 s = s[:a] + new + s[b:]
 fit = """<script>(()=>{const B=document.getElementById('bio'),PH=document.body.classList.contains('phone');
 function fit(){const w=B.querySelector('.w'),cv=document.getElementById('cvb'),bc=document.getElementById('bcv');if(cv&&bc){bc.textContent=cv.textContent||'scarica il CV';bc.href=cv.href}const bf=document.getElementById('bfam');if(bf)bf.textContent=/download/i.test(bc.textContent)?'family tree':'albero di famiglia';
- if(PH){w.querySelector('ol').style.fontSize='';const rv=B.querySelector('.river'),pc=B.querySelector('.pascoli');rv.scrollLeft=0;rv.scrollLeft=pc.getBoundingClientRect().left-rv.getBoundingClientRect().left-innerWidth*.06;return}
+ if(PH){const b2p=document.getElementById('b2');if(b2p&&!b2p.querySelector('.pb'))b2p.innerHTML=b2p.innerHTML.replace(/\. (Lorenzo Ritacco )/,'.<span class="pb"></span>$1');w.querySelector('ol').style.fontSize='';const rv=B.querySelector('.river'),pc=B.querySelector('.pascoli');rv.scrollLeft=0;rv.scrollLeft=pc.getBoundingClientRect().left-rv.getBoundingClientRect().left-innerWidth*.06;return}
+ const b2=document.getElementById('b2');if(b2&&!b2.querySelector('.pb'))b2.innerHTML=b2.innerHTML.replace(/\. (Lorenzo Ritacco )/,'.<span class="pb"></span>$1');
  const cs=B.querySelector('.sky').getBoundingClientRect().height,lim=cs*(1+.12+.530-.04);const t=w.querySelector('ol');let lo=10,hi=60;for(let k=0;k<16;k++){const m=(lo+hi)/2;t.style.fontSize=m+'px';if(w.scrollHeight>lim)hi=m;else lo=m}t.style.fontSize=lo+'px'}
 new MutationObserver(()=>{if(B.classList.contains('on'))requestAnimationFrame(fit)}).observe(B,{attributes:true,attributeFilter:['class']});
 addEventListener('resize',()=>{if(B.classList.contains('on'))fit()});document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(B.classList.contains('on'))fit()},50)))})()</script>"""
